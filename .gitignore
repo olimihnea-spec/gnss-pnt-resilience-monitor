@@ -1,0 +1,11 @@
+# doar codul, aplicatia si exportul public; restul ramane pe laptop
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/ruleaza_zilnic.py
+!/app/
+!/scripturi/
+!/publicare/
+!/date_referinta/
+__pycache__/
