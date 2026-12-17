@@ -1,9 +1,14 @@
 # s01: descarca arhiva zilnica adsb.lol (prod) in bucati paralele cu curl -r, apoi le uneste
 # Utilizare: python -I s01_descarca_paralel.py AAAA-LL-ZZ director_iesire [conexiuni]
-import sys,os,subprocess,json,urllib.request,concurrent.futures as cf
+import sys,os,subprocess,json,urllib.request,urllib.error,concurrent.futures as cf
 zi,out=sys.argv[1],sys.argv[2]; N=int(sys.argv[3]) if len(sys.argv)>3 else 16
 tag=f"v{zi.replace('-','.')}-planes-readsb-prod-0"; CH=64*1024*1024
-rel=json.load(urllib.request.urlopen(f"https://api.github.com/repos/adsblol/globe_history_{zi[:4]}/releases/tags/{tag}",timeout=60))
+import time
+for incercare in range(25):  # arhiva apare de obicei ~03:30 UTC, uneori mai tarziu: asteapta pana la 12 h
+    try: rel=json.load(urllib.request.urlopen(f"https://api.github.com/repos/adsblol/globe_history_{zi[:4]}/releases/tags/{tag}",timeout=60)); break
+    except urllib.error.HTTPError as e:
+        if e.code!=404 or incercare==24: raise
+        print('arhiva inca nepublicata, astept 30 min',flush=True); time.sleep(1800)
 os.makedirs(out,exist_ok=True)
 def get(job):
     url,fn,a,b=job
