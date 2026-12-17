@@ -2,6 +2,8 @@
 
 Research prototype: daily monitoring of possible GNSS radio-frequency interference affecting civil aviation, computed from crowdsourced ADS-B data, with the **PNT Recovery and Integrity Index (PRII)** and an LLM-drafted daily report.
 
+**Live app:** https://gnss-pnt-resilience-monitor-cjeaiv4mbmpn3g7synxker.streamlit.app
+
 **Not for operational use.** Events are *possible* GNSS interference inferred from ADS-B quality indicators (NACp/NIC); they are not confirmed jamming or spoofing, and no cause is attributed.
 
 ## Method (summary)
