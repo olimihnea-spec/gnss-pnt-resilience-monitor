@@ -26,6 +26,11 @@ def proceseaza(zi):
         pas('s02 extragere',PY+[os.path.join(S,'s02_extrage_puncte.py'),brut,rez,'8'])
         pas('s03 GPSJam',PY+[os.path.join(S,'s03_hex_gpsjam.py'),rez,gj,os.path.join(rez,'s03')])
         pas('s04 PRII',PY+[os.path.join(S,'s04_prii.py'),rez,os.path.join(rez,'s03'),os.path.join(R,'date_referinta','ne_110m_admin_0_countries.geojson'),os.path.join(rez,'s04')])
+        try:   # PRII v2: calcul separat (rezultate/ZI/s04_v2), nu alimenteaza publicarea; o eroare aici nu opreste rularea
+            pas('s04 v2 PRII (separat)',PY+[os.path.join(S,'s04_prii_v2.py'),rez,os.path.join(rez,'s03'),os.path.join(R,'date_referinta','ne_110m_admin_0_countries.geojson'),os.path.join(rez,'s04_v2')])
+            zz=sorted(z for z in os.listdir(os.path.join(R,'rezultate')) if z>=PRIMA_ZI and os.path.exists(os.path.join(R,'rezultate',z,'s04_v2','prii_hex_banda.csv')))
+            pas('s04c comparatie v1-v2',PY+[os.path.join(S,'s04c_compara_v1_v2.py'),os.path.join(R,'rezultate')]+zz)
+        except Esec as e: log.write(f'(v2 separat, ignorat) {e}\n'); log.flush()
         pas('s05 serie si alerte',PY+[os.path.join(S,'s05_serie_alerte.py'),zi,os.path.join(rez,'s04'),os.path.join(R,'serie_istorica')])
         pas('s06 export',PY+[os.path.join(S,'s06_export_publicare.py'),zi,rez,pub]+([] if '--pastreaza-arhiva' in sys.argv else [brut]))
         if '--fara-raport' not in sys.argv: pas('s07 raport',PY+[os.path.join(S,'s07_raport_claude.py'),zi,pub,'en'])
