@@ -14,11 +14,11 @@ def zi_prii(sub,z): b=os.path.join(PUB,sub,'zile'); return par(os.path.join(b,f'
 def harta(m,tip,lat=45,lon=20,zoom=2.5):
     st.pydeck_chart(pdk.Deck(layers=[pdk.Layer('H3HexagonLayer',m,get_hexagon='hex',get_fill_color='[r,g,40,170]',pickable=True,extruded=False)],
         initial_view_state=pdk.ViewState(latitude=lat,longitude=lon,zoom=zoom),tooltip={'text':tip},map_style=None))
-STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)']
+STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)']
 st.title('GNSS Interference & PNT Resilience Monitor')
 st.markdown('*Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania. Non-commercial academic research; not an official position of the University or of any other institution.*')
 with st.sidebar:
-    strat=st.radio('Data layer',STRAT,help='The three layers are computed and shown separately; they are not merged.')
+    strat=st.radio('Data layer',STRAT,help='The layers are computed and shown separately; they are not merged.')
 LEGAL="""**Institutional framework.** This platform is a research study carried out at the "Constantin Brâncuși" University of Târgu Jiu, Romania. It is non-commercial academic research. Results and interpretations belong to the author and are not an official position of the University or of any other institution.
 
 **No endorsement.** The platform is not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO; their names are used only to cite data and sources.
@@ -41,9 +41,9 @@ def autor():
                 '- Gămulescu, O.-M. (2026). GNSS Behaviour Under Extreme Altitude Conditions: From +11,439 m (Commercial Aviation) to −30 m (Tourist Submarine, Atlantic Ocean) – Implications for Data Integrity in High-Risk AI Systems Under GDPR and Regulation (EU) 2024/1689. Preprint, *Zenodo*. [doi:10.5281/zenodo.19829463](https://doi.org/10.5281/zenodo.19829463) · [Zenodo record](https://zenodo.org/records/19829463)')
         with st.expander('About · data protection · disclaimer'):
             st.markdown(LEGAL)
-        st.caption('Licences: derived ADS-B data – ODbL 1.0 (as required by adsb.lol); reports, texts and figures – CC BY 4.0. AIS layer: aggregated indicators only, contains data from the Danish Maritime Authority.')
+        st.caption('Licences: derived ADS-B data – ODbL 1.0 (as required by adsb.lol); reports, texts and figures – CC BY 4.0. AIS layer: aggregated indicators only, contains data from the Danish Maritime Authority. Satellite layer: Powered by Global Fishing Watch, CC BY-NC 4.0.')
 # ---------------- ADS-B (v1 sau v2) ----------------
-if strat!=STRAT[2]:
+if strat in STRAT[:2]:
     v2=strat==STRAT[1]; sub='v2' if v2 else ''; Z=idx(sub)
     st.caption('Research prototype. Daily analysis of crowdsourced ADS-B data (adsb.lol, ODbL) with the PNT Recovery and Integrity Index (PRII: 1 = no degradation). Events are possible GNSS interference, not confirmed jamming or spoofing. Not for operational use.')
     if v2: st.info('PRII v2 (experimental, computed separately from v1): aircraft degraded for ≥90% of the day are excluded as likely equipment faults; recovery R is computed only from corroborated episodes (≥3 per cell), otherwise PRII = (I·T)^½; confirmation levels 0–3; false-alarm rate on GPSJAM-green cells.')
@@ -86,7 +86,7 @@ if strat!=STRAT[2]:
                 cm=pd.read_csv(p); st.markdown('AUC against GPSJAM by two independent methods (rank statistic and trapezoidal ROC) and false alarms on GPSJAM-green cells (PRII < 0.9).')
                 st.dataframe(cm,width='stretch'); st.line_chart(cm.pivot(index='zi',columns='versiune',values='AUC_ranguri'))
 # ---------------- AIS ----------------
-else:
+elif strat==STRAT[2]:
     Z=idx('ais')
     st.caption('Maritime pilot, separate from the aviation layers. Behavioural indicators from AIS vessel reports (Danish waters), aggregated to H3 cells (resolution 4) per UTC hour; vessel positions are not published. Preliminary definition (v0): impossible jump = implied speed > max(3·SOG, 60 kn) over > 1 NM; disappearance = gap > 15 min for a vessel under way (may also be coverage loss or AIS switched off). Not evidence of GNSS interference on its own. Contains data from the Danish Maritime Authority.')
     if not Z: st.warning('No AIS days published yet.'); st.stop()
@@ -112,4 +112,32 @@ else:
         st.download_button('Cell-hours of the day (CSV)',f.to_csv(index=False).encode(),f'ais_{z}.csv','text/csv')
         st.caption('Aggregated indicators only. Source: Danish Maritime Authority AIS data (aisdata.ais.dk) – contains data from the Danish Maritime Authority.')
 
+# ---------------- GFW: detectii de nave din satelit ----------------
+else:
+    st.caption('Separate layer. Vessels detected in satellite imagery by Global Fishing Watch (Sentinel-1 radar and Sentinel-2 optical, deep learning; Paolo et al. 2024, Nature), aggregated to H3 cells (resolution 4) per day. "Without AIS" = detection not matched to any AIS-transmitting vessel (small vessels, coverage limits or AIS switched off); it is not evidence of GNSS interference on its own. Cells with fewer than 3 detections are not shown; no vessel identifiers are published. November 2026 = baseline period; December data will be added.')
+    st.markdown('[Powered by Global Fishing Watch](https://globalfishingwatch.org). Licence: CC BY-NC 4.0 (non-commercial). Global Fishing Watch. 2024, updated daily. SAR vessel detections pipev5; Sentinel-2 vessel detections pipev5. Data sets accessed 2026-12-20.')
+    pf=os.path.join(PUB,'gfw','index_fisiere.json'); F=json.load(open(pf)) if os.path.exists(pf) else []
+    if not F: st.warning('No GFW data published yet.'); st.stop()
+    with st.sidebar:
+        sursa=st.radio('Satellite',['sar','s2'],format_func=lambda k:{'sar':'Sentinel-1 radar (day/night, clouds)','s2':'Sentinel-2 optical (daylight, cloud-free)'}[k])
+        fs=[x for x in F if x.startswith(f'gfw_{sursa}_')]; fis=st.selectbox('Period',fs[::-1],format_func=lambda x:x.split('_')[-1].replace('.parquet',''))
+        g=par(os.path.join(PUB,'gfw',fis)); zile=sorted(g.zi.unique())
+        zz=st.select_slider('Days',zile,value=(zile[0],zile[-1]))
+        cont=st.multiselect('Continent',sorted(g.continent.unique()),default=sorted(g.continent.unique()))
+        prag=st.slider('Minimum share without AIS (%)',0,100,0)
+    f=g[g.zi.between(*zz)&g.continent.isin(cont)]
+    m=f.groupby(['hex','continent']).agg(detectii=('detectii','sum'),cu_ais=('cu_ais','sum'),fara_ais=('fara_ais','sum'),zile=('zi','nunique')).reset_index()
+    m['pct_fara_ais']=(100*m.fara_ais/m.detectii).round(1); m=m[m.pct_fara_ais>=prag]
+    c=st.columns(4); c[0].metric('Detections',f"{int(m.detectii.sum()):,}"); c[1].metric('Matched to AIS',f"{int(m.cu_ais.sum()):,}"); c[2].metric('Without AIS',f"{int(m.fara_ais.sum()):,}")
+    c[3].metric('Share without AIS',f"{(100*m.fara_ais.sum()/max(m.detectii.sum(),1)):.1f}%")
+    t1,t2,t3=st.tabs(['Map','By continent','Data export'])
+    with t1:
+        mm=m.copy(); s=(mm.pct_fara_ais/100).clip(0,1); mm['r']=(60+195*s).astype(int); mm['g']=(180*(1-s)).astype(int)
+        harta(mm,'detections {detectii}\nmatched to AIS {cu_ais}, without AIS {fara_ais} ({pct_fara_ais}%)\n{continent}, days {zile}',lat=30,lon=20,zoom=1.5)
+    with t2:
+        k=f.groupby('continent')[['detectii','cu_ais','fara_ais']].sum(); k['% without AIS']=(100*k.fara_ais/k.detectii).round(1); st.dataframe(k.sort_values('detectii',ascending=False),width='stretch')
+        st.line_chart(f.groupby('zi')[['cu_ais','fara_ais']].sum())
+    with t3:
+        st.download_button('Cells (CSV)',m.to_csv(index=False).encode(),f'gfw_{sursa}_cells.csv','text/csv')
+        st.caption('Powered by Global Fishing Watch – CC BY-NC 4.0, non-commercial use only. Attribution must be kept by downstream users.')
 autor()

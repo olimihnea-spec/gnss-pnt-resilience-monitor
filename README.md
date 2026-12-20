@@ -32,3 +32,6 @@ Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu
 
 ## Maritime pilot (separate layer)
 Aggregated AIS indicators for Danish waters. Contains data from the Danish Maritime Authority.
+
+## Satellite vessel detections (separate layer)
+Vessel detections from Sentinel-1 radar and Sentinel-2 optical imagery by Global Fishing Watch (Paolo et al. 2024, *Nature* 625, 85–91, doi:10.1038/s41586-023-06825-8), aggregated per H3 cell and day; no vessel identifiers. [Powered by Global Fishing Watch](https://globalfishingwatch.org) – CC BY-NC 4.0, non-commercial use only. Global Fishing Watch. 2024, updated daily. SAR / Sentinel-2 vessel detections pipev5. Data sets accessed 2026-12-20.
