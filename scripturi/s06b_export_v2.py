@@ -3,7 +3,7 @@
 import sys,os,json,shutil,pandas as pd
 zi,r,pub=sys.argv[1:4]; o=os.path.join(pub,'v2'); os.makedirs(os.path.join(o,'zile'),exist_ok=True)
 x=pd.read_csv(os.path.join(r,'s04_v2','prii_hex_banda.csv'))
-a=x[(x.PRII<0.999)|(x.nivel_confirmare>=1)]
+a=x[((x.PRII<0.999)|(x.nivel_confirmare>=1))&(x.avioane>=10)]   # protectia datelor: fara celule cu putine avioane
 a.insert(0,'zi',zi)
 a[['zi','hex','banda','continent','avioane','I','T','R','PRII','episoade','episoade_coroborate','ore_coroborate','nivel_confirmare','n_ep_R','refacere_mediana_s']].round(4).to_parquet(os.path.join(o,'zile',f'{zi}.parquet'),index=False)
 s=json.load(open(os.path.join(r,'s04_v2','sumar_prii.json')))

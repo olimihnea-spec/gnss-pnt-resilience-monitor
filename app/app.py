@@ -16,8 +16,20 @@ def harta(m,tip,lat=45,lon=20,zoom=2.5):
         initial_view_state=pdk.ViewState(latitude=lat,longitude=lon,zoom=zoom),tooltip={'text':tip},map_style=None))
 STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)']
 st.title('GNSS Interference & PNT Resilience Monitor')
+st.markdown('*Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania. Non-commercial academic research; not an official position of the University or of any other institution.*')
 with st.sidebar:
     strat=st.radio('Data layer',STRAT,help='The three layers are computed and shown separately; they are not merged.')
+LEGAL="""**Institutional framework.** This platform is a research study carried out at the "Constantin Brâncuși" University of Târgu Jiu, Romania. It is non-commercial academic research. Results and interpretations belong to the author and are not an official position of the University or of any other institution.
+
+**No endorsement.** The platform is not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO; their names are used only to cite data and sources.
+
+**No attribution, no operational use.** Results show *possible* GNSS interference inferred from broadcast quality indicators. The platform does not locate or identify interference sources and does not attribute them to any state, organisation or person. It must not be used for navigation, flight or voyage planning, or security decisions.
+
+**Personal data (GDPR – Regulation (EU) 2016/679).** Published files contain no aircraft identifiers (ICAO 24-bit address, call sign, registration) and no vessel identifiers (MMSI, name, call sign, IMO number). Only aggregated indicators per H3 cell are published: ADS-B cells with at least 10 aircraft and AIS cell-hours with at least 3 vessels. Raw ADS-B archives are deleted after daily processing. AIS position data are kept locally only for the duration of the study, with pseudonymised vessel identifiers, and are not shared. Processing follows the principles of data minimisation (Art. 5(1)(c)) and the safeguards for scientific research (Art. 89).
+
+**Visitors.** The app has no forms, user accounts, analytics or cookies of its own and does not collect visitor data. It is hosted on Streamlit Community Cloud and GitHub, which apply their own privacy policies.
+
+**Corrections.** Requests for correction or removal can be sent to the author through the "Constantin Brâncuși" University of Târgu Jiu."""
 def autor():
     with st.sidebar:
         st.divider()
@@ -27,6 +39,8 @@ def autor():
             st.markdown('- Șchiopu, E.-C., Gămulescu, O.-M., Grofu, F., Popa, R.-G., Pecingină, I.-R., Runceanu, A. (2026). GNSS Metadata Integrity in Consumer Smartphones During Commercial Flights: GPS Spoofing Artifacts, JPEG Tampering Detection, and Implications for UAV Precision Agriculture. *Geomatics*, 6(5), 94. [doi:10.3390/geomatics6050094](https://doi.org/10.3390/geomatics6050094)\n'
                 '- Gămulescu, O.-M. (2026). Agricultural Risk Assessment Using UAV Imagery and Deep Learning: A Case Study of the AgroVision Application in Gorj County, Romania. *Scientific Papers Series Management, Economic Engineering in Agriculture and Rural Development*, 26(3), 351–356. [PDF](https://managementjournal.usamv.ro/pdf/vol.26_3/volume_26_3_2026.pdf)\n'
                 '- Gămulescu, O.-M. (2026). GNSS Behaviour Under Extreme Altitude Conditions: From +11,439 m (Commercial Aviation) to −30 m (Tourist Submarine, Atlantic Ocean) – Implications for Data Integrity in High-Risk AI Systems Under GDPR and Regulation (EU) 2024/1689. Preprint, *Zenodo*. [doi:10.5281/zenodo.19829463](https://doi.org/10.5281/zenodo.19829463) · [Zenodo record](https://zenodo.org/records/19829463)')
+        with st.expander('About · data protection · disclaimer'):
+            st.markdown(LEGAL)
         st.caption('Licences: derived ADS-B data – ODbL 1.0 (as required by adsb.lol); reports, texts and figures – CC BY 4.0. AIS layer: aggregated indicators only, contains data from the Danish Maritime Authority.')
 # ---------------- ADS-B (v1 sau v2) ----------------
 if strat!=STRAT[2]:

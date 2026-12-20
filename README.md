@@ -21,5 +21,14 @@ Research prototype: daily monitoring of possible GNSS radio-frequency interferen
 Code: MIT. Derived data in `publicare/`: ODbL 1.0, derived from adsb.lol data (© adsb.lol contributors, ODbL 1.0).
 Country boundaries: Natural Earth (public domain).
 
-## Affiliation
-"Constantin Brâncuși" University of Târgu Jiu, Romania.
+## Institutional framework
+Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania (non-commercial academic research). Results and interpretations belong to the author and are not an official position of the University or of any other institution. Not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO.
+
+## Data protection (GDPR)
+- No aircraft identifiers (ICAO address, call sign, registration) and no vessel identifiers (MMSI, name, call sign, IMO) are published; only aggregated indicators per H3 cell (ADS-B: ≥ 10 aircraft per cell; AIS: ≥ 3 vessels per cell-hour).
+- Raw ADS-B archives are deleted after daily processing; AIS positions are kept locally for the duration of the study with pseudonymised vessel identifiers and are not shared.
+- The app collects no visitor data (no forms, accounts, analytics or own cookies).
+- No interference source is located, identified or attributed to any state, organisation or person. Not for operational use.
+
+## Maritime pilot (separate layer)
+Aggregated AIS indicators for Danish waters. Contains data from the Danish Maritime Authority.
