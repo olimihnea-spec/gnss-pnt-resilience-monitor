@@ -2,10 +2,10 @@
 import os,json,pandas as pd,streamlit as st,pydeck as pdk
 PUB=os.environ.get('PUBLICARE',os.path.join(os.path.dirname(__file__),'..','publicare'))
 st.set_page_config(page_title='GNSS Interference & PNT Resilience Monitor',layout='wide')
+def zile(): return json.load(open(os.path.join(PUB,'index_zile.json')))   # mic: citit la fiecare afisare, ca zilele noi sa apara imediat
 @st.cache_data(ttl=3600)
-def zile(): return json.load(open(os.path.join(PUB,'index_zile.json')))
-@st.cache_data(ttl=3600)
-def zi_date(z): return pd.read_parquet(os.path.join(PUB,'zile',f'{z}.parquet')),json.load(open(os.path.join(PUB,'zile',f'{z}_sumar.json'),encoding='utf-8'))
+def _zi_date(z,mt): return pd.read_parquet(os.path.join(PUB,'zile',f'{z}.parquet')),json.load(open(os.path.join(PUB,'zile',f'{z}_sumar.json'),encoding='utf-8'))
+def zi_date(z): return _zi_date(z,os.path.getmtime(os.path.join(PUB,'zile',f'{z}_sumar.json')))   # cache reinnoit cand fisierul se schimba
 Z=zile()
 st.title('GNSS Interference & PNT Resilience Monitor')
 st.caption('Research prototype. Daily analysis of crowdsourced ADS-B data (adsb.lol, ODbL) with the PNT Recovery and Integrity Index (PRII: 1 = no degradation). Events are possible GNSS interference, not confirmed jamming or spoofing. Not for operational use.')
