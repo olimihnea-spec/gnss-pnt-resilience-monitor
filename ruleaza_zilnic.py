@@ -30,6 +30,7 @@ def proceseaza(zi):
             pas('s04 v2 PRII (separat)',PY+[os.path.join(S,'s04_prii_v2.py'),rez,os.path.join(rez,'s03'),os.path.join(R,'date_referinta','ne_110m_admin_0_countries.geojson'),os.path.join(rez,'s04_v2')])
             zz=sorted(z for z in os.listdir(os.path.join(R,'rezultate')) if z>=PRIMA_ZI and os.path.exists(os.path.join(R,'rezultate',z,'s04_v2','prii_hex_banda.csv')))
             pas('s04c comparatie v1-v2',PY+[os.path.join(S,'s04c_compara_v1_v2.py'),os.path.join(R,'rezultate')]+zz)
+            pas('s06b export v2 (separat)',PY+[os.path.join(S,'s06b_export_v2.py'),zi,rez,pub])
         except Esec as e: log.write(f'(v2 separat, ignorat) {e}\n'); log.flush()
         pas('s05 serie si alerte',PY+[os.path.join(S,'s05_serie_alerte.py'),zi,os.path.join(rez,'s04'),os.path.join(R,'serie_istorica')])
         pas('s06 export',PY+[os.path.join(S,'s06_export_publicare.py'),zi,rez,pub]+([] if '--pastreaza-arhiva' in sys.argv else [brut]))

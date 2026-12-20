@@ -1,39 +1,101 @@
 # Aplicatia web: GNSS Interference & PNT Resilience Monitor (citeste doar folderul publicare/)
+# Trei straturi separate, alese din bara laterala: ADS-B PRII v1 (referinta), ADS-B PRII v2 (experimental), AIS maritim (pilot).
 import os,json,pandas as pd,streamlit as st,pydeck as pdk
 PUB=os.environ.get('PUBLICARE',os.path.join(os.path.dirname(__file__),'..','publicare'))
 st.set_page_config(page_title='GNSS Interference & PNT Resilience Monitor',layout='wide')
-def zile(): return json.load(open(os.path.join(PUB,'index_zile.json')))   # mic: citit la fiecare afisare, ca zilele noi sa apara imediat
+def idx(sub): p=os.path.join(PUB,sub,'index_zile.json'); return json.load(open(p)) if os.path.exists(p) else []   # citit la fiecare afisare
 @st.cache_data(ttl=3600)
-def _zi_date(z,mt): return pd.read_parquet(os.path.join(PUB,'zile',f'{z}.parquet')),json.load(open(os.path.join(PUB,'zile',f'{z}_sumar.json'),encoding='utf-8'))
-def zi_date(z): return _zi_date(z,os.path.getmtime(os.path.join(PUB,'zile',f'{z}_sumar.json')))   # cache reinnoit cand fisierul se schimba
-Z=zile()
-st.title('GNSS Interference & PNT Resilience Monitor')
-st.caption('Research prototype. Daily analysis of crowdsourced ADS-B data (adsb.lol, ODbL) with the PNT Recovery and Integrity Index (PRII: 1 = no degradation). Events are possible GNSS interference, not confirmed jamming or spoofing. Not for operational use.')
-with st.sidebar:
-    z=st.selectbox('Day (UTC)',Z[::-1]); d,s=zi_date(z)
-    cont=st.multiselect('Continent',sorted(d.continent.unique()),default=sorted(d.continent.unique()))
-    banda=st.multiselect('Altitude band',sorted(d.banda.unique()),default=sorted(d.banda.unique()))
-    doar=st.checkbox('Only corroborated episodes',value=True)
-f=d[d.continent.isin(cont)&d.banda.isin(banda)]
-if doar: f=f[f.episoade_coroborate>0]
-c=st.columns(5)
-c[0].metric('Cells with PRII',f"{s['hex_banda_cu_PRII']:,}"); c[1].metric('Degradation episodes',f"{s['episoade']:,}")
-c[2].metric('Corroborated',f"{s['episoade_coroborate']:,}"); c[3].metric('Median recovery (s)',s['refacere_mediana_s']); c[4].metric('AUC vs GPSJAM',s['AUC_PRII_vs_GPSJam'])
-t1,t2,t3,t4=st.tabs(['Map','Daily report','Time series','Data export'])
-with t1:
-    m=f.dropna(subset=['PRII']).copy(); m['r']=(255*(1-m.PRII)).clip(60,255).astype(int); m['g']=(180*m.PRII).astype(int)
+def _par(p,mt): return pd.read_parquet(p)
+@st.cache_data(ttl=3600)
+def _js(p,mt): return json.load(open(p,encoding='utf-8'))
+def par(p): return _par(p,os.path.getmtime(p))     # cache reinnoit cand fisierul se schimba
+def js(p): return _js(p,os.path.getmtime(p))
+def zi_prii(sub,z): b=os.path.join(PUB,sub,'zile'); return par(os.path.join(b,f'{z}.parquet')),js(os.path.join(b,f'{z}_sumar.json'))
+def harta(m,tip,lat=45,lon=20,zoom=2.5):
     st.pydeck_chart(pdk.Deck(layers=[pdk.Layer('H3HexagonLayer',m,get_hexagon='hex',get_fill_color='[r,g,40,170]',pickable=True,extruded=False)],
-        initial_view_state=pdk.ViewState(latitude=45,longitude=20,zoom=2.5),tooltip={'text':'PRII {PRII}\nI {I}  T {T}  R {R}\n{continent}, {banda}\naircraft {avioane}, corroborated episodes {episoade_coroborate}'},map_style=None))
-    st.dataframe(m.sort_values('PRII')[['hex','continent','banda','avioane','PRII','I','T','R','episoade_coroborate','alerta']].head(50),width='stretch')
-with t2:
-    p=os.path.join(PUB,'rapoarte',f'{z}_en.md')
-    st.markdown(open(p,encoding='utf-8').read() if os.path.exists(p) else 'No report for this day.')
-with t3:
-    rows=[]
-    for x in Z:
-        _,sx=zi_date(x); rows.append({'day':x,'corroborated episodes':sx['episoade_coroborate'],'AUC vs GPSJAM':sx['AUC_PRII_vs_GPSJam'],'cells PRII<0.9':sum(k['celule_PRII_sub_0_9'] for k in sx['continente'])})
-    ts=pd.DataFrame(rows).set_index('day'); st.line_chart(ts[['corroborated episodes','cells PRII<0.9']]); st.dataframe(ts,width='stretch')
-with t4:
-    st.download_button('Cells of the day (CSV)',f.to_csv(index=False).encode(),f'prii_{z}.csv','text/csv')
-    st.download_button('Daily summary (JSON)',json.dumps(s,indent=1).encode(),f'summary_{z}.json','application/json')
-    st.caption('Data: adsb.lol (ODbL 1.0) – derived database under the same licence. GPSJAM used only as an independent reference; its data are not redistributed.')
+        initial_view_state=pdk.ViewState(latitude=lat,longitude=lon,zoom=zoom),tooltip={'text':tip},map_style=None))
+STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)']
+st.title('GNSS Interference & PNT Resilience Monitor')
+with st.sidebar:
+    strat=st.radio('Data layer',STRAT,help='The three layers are computed and shown separately; they are not merged.')
+def autor():
+    with st.sidebar:
+        st.divider()
+        st.markdown('**Author**  \nOliviu Mihnea Gămulescu, PhD  \nAdjunct Professor, "Constantin Brâncuși" University of Târgu Jiu, Romania  \n'
+            'ORCID [0009-0002-3019-3790](https://orcid.org/0009-0002-3019-3790) · Web of Science ResearcherID RRY-8528-2026')
+        with st.expander('Related publications'):
+            st.markdown('- Șchiopu, E.-C., Gămulescu, O.-M., Grofu, F., Popa, R.-G., Pecingină, I.-R., Runceanu, A. (2026). GNSS Metadata Integrity in Consumer Smartphones During Commercial Flights: GPS Spoofing Artifacts, JPEG Tampering Detection, and Implications for UAV Precision Agriculture. *Geomatics*, 6(5), 94. [doi:10.3390/geomatics6050094](https://doi.org/10.3390/geomatics6050094)\n'
+                '- Gămulescu, O.-M. (2026). Agricultural Risk Assessment Using UAV Imagery and Deep Learning: A Case Study of the AgroVision Application in Gorj County, Romania. *Scientific Papers Series Management, Economic Engineering in Agriculture and Rural Development*, 26(3), 351–356. [PDF](https://managementjournal.usamv.ro/pdf/vol.26_3/volume_26_3_2026.pdf)\n'
+                '- Gămulescu, O.-M. (2026). GNSS Behaviour Under Extreme Altitude Conditions: From +11,439 m (Commercial Aviation) to −30 m (Tourist Submarine, Atlantic Ocean) – Implications for Data Integrity in High-Risk AI Systems Under GDPR and Regulation (EU) 2024/1689. Preprint, *Zenodo*. [doi:10.5281/zenodo.19829463](https://doi.org/10.5281/zenodo.19829463)')
+        st.caption('Licences: derived ADS-B data – ODbL 1.0 (as required by adsb.lol); reports, texts and figures – CC BY 4.0. AIS layer: aggregated indicators only, contains data from the Danish Maritime Authority.')
+# ---------------- ADS-B (v1 sau v2) ----------------
+if strat!=STRAT[2]:
+    v2=strat==STRAT[1]; sub='v2' if v2 else ''; Z=idx(sub)
+    st.caption('Research prototype. Daily analysis of crowdsourced ADS-B data (adsb.lol, ODbL) with the PNT Recovery and Integrity Index (PRII: 1 = no degradation). Events are possible GNSS interference, not confirmed jamming or spoofing. Not for operational use.')
+    if v2: st.info('PRII v2 (experimental, computed separately from v1): aircraft degraded for ≥90% of the day are excluded as likely equipment faults; recovery R is computed only from corroborated episodes (≥3 per cell), otherwise PRII = (I·T)^½; confirmation levels 0–3; false-alarm rate on GPSJAM-green cells.')
+    with st.sidebar:
+        z=st.selectbox('Day (UTC)',Z[::-1]); d,s=zi_prii(sub,z)
+        cont=st.multiselect('Continent',sorted(d.continent.unique()),default=sorted(d.continent.unique()))
+        banda=st.multiselect('Altitude band',sorted(d.banda.unique()),default=sorted(d.banda.unique()))
+        doar=st.checkbox('Only corroborated episodes',value=True)
+        if v2: niv=st.multiselect('Confirmation level',[0,1,2,3],default=[2,3],format_func=lambda k:{0:'0 – no episode',1:'1 – single-aircraft episode',2:'2 – corroborated',3:'3 – persistent (≥3 h)'}[k])
+    f=d[d.continent.isin(cont)&d.banda.isin(banda)]
+    if doar: f=f[f.episoade_coroborate>0]
+    if v2: f=f[f.nivel_confirmare.isin(niv)]
+    c=st.columns(6 if v2 else 5)
+    c[0].metric('Cells with PRII',f"{s['hex_banda_cu_PRII']:,}"); c[1].metric('Degradation episodes',f"{s['episoade']:,}")
+    c[2].metric('Corroborated',f"{s['episoade_coroborate']:,}"); c[3].metric('Median recovery (s)',s['refacere_mediana_s']); c[4].metric('AUC vs GPSJAM',s['AUC_PRII_vs_GPSJam'])
+    if v2: c[5].metric('False alarms (clean cells)',f"{100*s['alarma_falsa_zone_curate']:.2f}%")
+    tabs=st.tabs(['Map','Daily report','Time series','Data export']+(['v1 vs v2'] if v2 else []))
+    col=['hex','continent','banda','avioane','PRII','I','T','R','episoade_coroborate']+(['nivel_confirmare'] if v2 else ['alerta'])
+    with tabs[0]:
+        m=f.dropna(subset=['PRII']).copy(); m['r']=(255*(1-m.PRII)).clip(60,255).astype(int); m['g']=(180*m.PRII).astype(int)
+        harta(m,'PRII {PRII}\nI {I}  T {T}  R {R}\n{continent}, {banda}\naircraft {avioane}, corroborated episodes {episoade_coroborate}'+('\nconfirmation level {nivel_confirmare}' if v2 else ''))
+        st.dataframe(m.sort_values('PRII')[col].head(50),width='stretch')
+    with tabs[1]:
+        p=os.path.join(PUB,'rapoarte',f'{z}_en.md')
+        if v2: st.markdown('Daily reports are written for the reference layer (v1) only.')
+        st.markdown(open(p,encoding='utf-8').read() if os.path.exists(p) else 'No report for this day.')
+    with tabs[2]:
+        rows=[]
+        for x in Z:
+            _,sx=zi_prii(sub,x); rows.append({'day':x,'corroborated episodes':sx['episoade_coroborate'],'AUC vs GPSJAM':sx['AUC_PRII_vs_GPSJam'],'cells PRII<0.9':sum(k['celule_PRII_sub_0_9'] for k in sx['continente'])})
+        ts=pd.DataFrame(rows).set_index('day'); st.line_chart(ts[['corroborated episodes','cells PRII<0.9']]); st.dataframe(ts,width='stretch')
+    with tabs[3]:
+        st.download_button('Cells of the day (CSV)',f.to_csv(index=False).encode(),f"prii{'_v2' if v2 else ''}_{z}.csv",'text/csv')
+        st.download_button('Daily summary (JSON)',json.dumps(s,indent=1).encode(),f"summary{'_v2' if v2 else ''}_{z}.json",'application/json')
+        st.caption('Data: adsb.lol (ODbL 1.0) – derived database under the same licence. GPSJAM used only as an independent reference; its data are not redistributed.')
+    if v2:
+        with tabs[4]:
+            p=os.path.join(PUB,'v2','comparatie_v1_v2.csv')
+            if os.path.exists(p):
+                cm=pd.read_csv(p); st.markdown('AUC against GPSJAM by two independent methods (rank statistic and trapezoidal ROC) and false alarms on GPSJAM-green cells (PRII < 0.9).')
+                st.dataframe(cm,width='stretch'); st.line_chart(cm.pivot(index='zi',columns='versiune',values='AUC_ranguri'))
+# ---------------- AIS ----------------
+else:
+    Z=idx('ais')
+    st.caption('Maritime pilot, separate from the aviation layers. Behavioural indicators from AIS vessel reports (Danish waters), aggregated to H3 cells (resolution 4) per UTC hour; vessel positions are not published. Preliminary definition (v0): impossible jump = implied speed > max(3·SOG, 60 kn) over > 1 NM; disappearance = gap > 15 min for a vessel under way (may also be coverage loss or AIS switched off). Not evidence of GNSS interference on its own. Contains data from the Danish Maritime Authority.')
+    if not Z: st.warning('No AIS days published yet.'); st.stop()
+    with st.sidebar:
+        z=st.selectbox('Day (UTC)',Z[::-1]); g=par(os.path.join(PUB,'ais',f'ais_hex_ora_{z}.parquet')); s=js(os.path.join(PUB,'ais',f'ais_sumar_{z}.json'))
+        ore=st.slider('Hours (UTC)',0,23,(0,23)); minv=st.slider('Minimum vessels in cell-hour',1,50,5)
+        coro=st.checkbox('Only cell-hours with jumps from ≥2 vessels',value=False)
+    f=g[g.ora.between(*ore)&(g.nave>=minv)]
+    if coro: f=f[f.nave_cu_salt>=2]
+    c=st.columns(5)
+    c[0].metric('Vessels',f"{s['nave']:,}"); c[1].metric('Position reports',f"{s['pozitii']:,}"); c[2].metric('Impossible jumps',f"{s['salturi']:,}")
+    c[3].metric('Vessels with jumps',s['nave_cu_salt']); c[4].metric('Cell-hours, jumps ≥2 vessels',s['hex_ora_cu_salt_coroborat'])
+    t1,t2,t3=st.tabs(['Map','Time series','Data export'])
+    with t1:
+        m=f.groupby('hex').agg(nave=('nave','max'),salturi=('salturi','sum'),nave_cu_salt=('nave_cu_salt','max'),disparitii=('disparitii','sum')).reset_index()
+        m['scor']=(m.nave_cu_salt/m.nave.clip(lower=1)).clip(0,1); m['r']=(60+195*(m.scor*5).clip(0,1)).astype(int); m['g']=(180*(1-(m.scor*5).clip(0,1))).astype(int)
+        harta(m,'vessels (max per hour) {nave}\nimpossible jumps {salturi}, vessels with jumps {nave_cu_salt}\ndisappearances {disparitii}',lat=56,lon=10.5,zoom=5)
+        st.dataframe(f.sort_values(['nave_cu_salt','salturi'],ascending=False).head(50),width='stretch')
+    with t2:
+        ts=pd.DataFrame([js(os.path.join(PUB,'ais',f'ais_sumar_{x}.json')) for x in Z]).set_index('zi')
+        st.line_chart(ts[['salturi','disparitii']]); st.dataframe(ts,width='stretch')
+    with t3:
+        st.download_button('Cell-hours of the day (CSV)',f.to_csv(index=False).encode(),f'ais_{z}.csv','text/csv')
+        st.caption('Aggregated indicators only. Source: Danish Maritime Authority AIS data (aisdata.ais.dk) – contains data from the Danish Maritime Authority.')
+
+autor()
