@@ -1,0 +1,195 @@
+{
+ "updated": "2026-12-21",
+ "period_start": "2026-12-16",
+ "planned_review": "2027-01-15",
+ "note": "The log is extended as the exploration continues over 30 days; the research direction and the manuscript will be based on how these findings evolve over time. Entries are not rewritten: when a finding changes, a new dated entry is added.",
+ "entries": [
+  {
+   "id": "F01",
+   "date": "2026-12-20",
+   "domain": "Air (ADS-B)",
+   "kind": "Measured",
+   "title": "PRII v2 reduces false alarms",
+   "finding": "Compared with v1, PRII v2 (defective-aircraft exclusion, recovery only from corroborated episodes, confirmation levels) raised agreement with GPSJAM from AUC 0.947–0.952 to 0.970–0.977 and lowered the false-alarm rate on GPSJAM-green cells from 3.6–3.9% to 0.26–0.34% (16–19 Dec 2026, four days).",
+   "source": "Platform, PRII v1 vs v2 comparison",
+   "status": "Measured – short period",
+   "next": "Recompute weekly; report over 30 days."
+  },
+  {
+   "id": "F02",
+   "date": "2026-12-20",
+   "domain": "Air (ADS-B)",
+   "kind": "Measured",
+   "title": "Persistent cells (confirmation level 3 on all four days)",
+   "finding": "Cells with corroborated degradation in at least three distinct UTC hours on each of 16–19 Dec: Black Sea (30 cells), Persian Gulf (13), Korean Peninsula area (3), Gulf of Finland (1).",
+   "source": "Platform, PRII v2",
+   "status": "Measured – short period",
+   "next": "Check persistence over 30 days."
+  },
+  {
+   "id": "F03",
+   "date": "2026-12-20",
+   "domain": "Air (ADS-B)",
+   "kind": "Measured",
+   "title": "Noisy trajectory component T on 18 Dec",
+   "finding": "On 18 Dec, 27,066 cells had T < 0.999 versus 3,915 on 19 Dec; the daily export doubled. Cause not yet established.",
+   "source": "Platform, PRII v1/v2",
+   "status": "Open question",
+   "next": "See F09 (likely receiver-timing artefacts)."
+  },
+  {
+   "id": "F04",
+   "date": "2026-12-20",
+   "domain": "Sea (AIS)",
+   "kind": "Measured",
+   "title": "Danish AIS pilot: jumps are rare and mostly single-vessel",
+   "finding": "Impossible-jump indicator v0: 472 jumps / 49 vessels (16 Dec) and 228 / 31 (17 Dec); only 4 and 3 cell-hours had jumps from at least two vessels (Skagerrak, Fehmarn area). Interpreted for now as background noise of AIS.",
+   "source": "Platform, AIS pilot (Danish Maritime Authority data)",
+   "status": "Measured – preliminary indicator",
+   "next": "See F13 (duplicate identifiers) before interpretation."
+  },
+  {
+   "id": "F05",
+   "date": "2026-12-20",
+   "domain": "Sea (satellite)",
+   "kind": "Measured",
+   "title": "Share of satellite-detected vessels without AIS differs by region",
+   "finding": "November 2026, Global Fishing Watch detections: share without AIS (radar / optical) – Baltic 12% / 18%, North Sea 18% / 26%, Black Sea 33% / 21%, Persian Gulf 58% / 49%, Korean area 66% / 48%.",
+   "source": "Platform, GFW layer (Powered by Global Fishing Watch)",
+   "status": "Hypothesis only",
+   "next": "Not comparable yet: small vessels without AIS obligation, coverage not normalised, different month. Normalise with footprints; add December."
+  },
+  {
+   "id": "F06",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Multi-aircraft corroboration and hexagonal shares are not new",
+   "finding": "Event clustering across several aircraft (Liu et al., ION GNSS+ 2025) and hexagon-level shares of affected flights with an equipment check (Felux et al. 2024) already exist. PRII must cite them as adopted building blocks.",
+   "source": "Liu et al. 2025 (ION GNSS+), doi:10.33012/2025.20358; Felux et al. 2024, doi:10.33012/navi.657",
+   "status": "Accepted",
+   "next": "Reflect in the manuscript positioning."
+  },
+  {
+   "id": "F07",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Global detection and localisation already exist",
+   "finding": "A near real-time global pipeline (2022–2025) detects and localises interference from ADS-B and publishes events (rfi.stanford.edu, CC BY-NC 4.0). It does not report false-alarm rates or ROC/AUC, and does not measure recovery per cell.",
+   "source": "Liu et al. 2025 (ION GNSS+); rfi.stanford.edu",
+   "status": "Accepted",
+   "next": "Use their events as an external label set (locally, with attribution)."
+  },
+  {
+   "id": "F08",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Receivers may not recover after leaving a jammed area",
+   "finding": "Some receivers keep low accuracy after the interference ends. Our \"defective aircraft\" rule (degraded ≥ 90% of the day) may therefore remove some real victims.",
+   "source": "Felux et al. 2024 (citing Osechas et al. 2022)",
+   "status": "To test",
+   "next": "Sensitivity test of the rule at 80 / 90 / 95%."
+  },
+  {
+   "id": "F09",
+   "date": "2026-12-21",
+   "domain": "Air (ADS-B)",
+   "kind": "Literature",
+   "title": "Most position jumps in crowdsourced ADS-B are receiver-timing artefacts",
+   "finding": "In crowdsourced networks, unsynchronised receiver clocks create apparent speed spikes; more than 93% of jump candidates were removed by a local track-consistency test. Our T uses raw positions with a relative speed threshold, so it is probably dominated by such artefacts (likely explains F03).",
+   "source": "Park, Lee & Son, arXiv:2607.09700 (preprint); Liu et al. 2020, doi:10.3390/proceedings2020059010",
+   "status": "To test – high priority",
+   "next": "Separate variant: Kalman smoothing, 650 m/s threshold, track-consistency check; measure how many jumps remain."
+  },
+  {
+   "id": "F10",
+   "date": "2026-12-21",
+   "domain": "Air (ADS-B)",
+   "kind": "Literature",
+   "title": "Quality indicators miss most position anomalies",
+   "finding": "More than 99% of confirmed position anomalies kept high NIC/NACp values; GPS gaps often had NIC above 7. NACp-based intensity (I) sees jamming but not spoofing; a cleaned T is needed for the latter.",
+   "source": "arXiv:2607.09700 (preprint); Pik et al. 2025, doi:10.2514/1.i011527",
+   "status": "Accepted",
+   "next": "Keep a composite index, conditional on F09."
+  },
+  {
+   "id": "F11",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "NOTAMs as an independent temporal reference",
+   "finding": "GNSS-related NOTAMs were used as an external reference (events only inside the NOTAM validity window) and are associated with longer GPS gaps.",
+   "source": "arXiv:2607.09700 (preprint); Pik et al. 2025",
+   "status": "To test",
+   "next": "Find a public NOTAM source and its licence; compare with persistent cells."
+  },
+  {
+   "id": "F12",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Natural causes to rule out: satellite geometry and geomagnetic activity",
+   "finding": "NACp can be compared with HDOP from the GPS almanac to separate poor geometry from interference; ionospheric storms raise ROTI regionally and normalisation choices change composite-index contrast.",
+   "source": "Pleninger et al. 2024, doi:10.1017/aer.2024.67; Vallis et al. 2026, doi:10.3390/geomatics6060163",
+   "status": "To test",
+   "next": "Add daily Kp and almanac HDOP to the register of rejected hypotheses; weight-sensitivity test for PRII."
+  },
+  {
+   "id": "F13",
+   "date": "2026-12-21",
+   "domain": "Sea (AIS)",
+   "kind": "Literature",
+   "title": "AIS jumps can come from duplicate identifiers and stale retransmissions",
+   "finding": "Duplicate MMSI and stale-data retransmission are main sources of false AIS anomalies. Our v0 indicator does not yet remove them.",
+   "source": "Park, Cho & Son, arXiv:2603.11055 (preprint)",
+   "status": "To test – high priority",
+   "next": "Remove duplicates and retransmissions; vessel-specific gap threshold max(60 s, 3 × median interval); recompute 16–17 Dec."
+  },
+  {
+   "id": "F14",
+   "date": "2026-12-21",
+   "domain": "Sea (AIS)",
+   "kind": "Literature",
+   "title": "Persistence rule and graded evidence for maritime anomaly zones",
+   "finding": "A large-scale study confirms episodes only when ≥ 70% of points in 30 minutes are anomalous and closes them after 120 clean minutes; zones are graded by strength of evidence. It reproduced a zone near 55.4N 12.7E on public Danish data.",
+   "source": "Raymaker et al., arXiv:2609.37676 (preprint)",
+   "status": "To test",
+   "next": "Add persistence to the AIS indicator; check Danish data around 55.4N 12.7E."
+  },
+  {
+   "id": "F15",
+   "date": "2026-12-21",
+   "domain": "Air and sea",
+   "kind": "Literature",
+   "title": "Our persistent regions are consistent with regions reported by others",
+   "finding": "Anomaly zones reported in maritime AIS (2024–2025) lie in the same broad regions as our persistent ADS-B cells (Black Sea, Persian Gulf / Strait of Hormuz). Different periods and sensors; no common cause is claimed.",
+   "source": "Raymaker et al., arXiv:2609.37676 (preprint); platform",
+   "status": "Context only",
+   "next": "Compare in the same period once AIS is cleaned."
+  },
+  {
+   "id": "F16",
+   "date": "2026-12-21",
+   "domain": "Air (ADS-B)",
+   "kind": "Literature",
+   "title": "Independent RF measurements in the southern Baltic",
+   "finding": "A ground TDOA network on the Gulf of Gdańsk recorded jamming and spoofing, often lasting 6+ hours (April–June 2025). PRII did not mark persistent cells there during 16–19 Dec.",
+   "source": "Gattis et al. 2026, doi:10.1007/s10291-026-02061-5",
+   "status": "Open question",
+   "next": "Check cells around the Gulf of Gdańsk: traffic, threshold or period?"
+  },
+  {
+   "id": "F17",
+   "date": "2026-12-21",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "What may still be new (to our knowledge)",
+   "finding": "Recovery time measured per hexagonal cell and altitude band; systematic false-alarm rate on clean areas with a register of rejected hypotheses; air–sea comparison over the same regions and period. To be confirmed after full reading of remaining sources.",
+   "source": "Synthesis of the sources above",
+   "status": "Working hypothesis",
+   "next": "Revisit at the end of the 30 days."
+  }
+ ]
+}

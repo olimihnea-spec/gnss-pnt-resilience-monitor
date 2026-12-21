@@ -14,7 +14,7 @@ def zi_prii(sub,z): b=os.path.join(PUB,sub,'zile'); return par(os.path.join(b,f'
 def harta(m,tip,lat=45,lon=20,zoom=2.5):
     st.pydeck_chart(pdk.Deck(layers=[pdk.Layer('H3HexagonLayer',m,get_hexagon='hex',get_fill_color='[r,g,40,170]',pickable=True,extruded=False)],
         initial_view_state=pdk.ViewState(latitude=lat,longitude=lon,zoom=zoom),tooltip={'text':tip},map_style=None))
-STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)']
+STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)','Research log · findings over time']
 st.title('GNSS Interference & PNT Resilience Monitor')
 st.markdown('*Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania. Non-commercial academic research; not an official position of the University or of any other institution.*')
 with st.sidebar:
@@ -111,6 +111,29 @@ elif strat==STRAT[2]:
     with t3:
         st.download_button('Cell-hours of the day (CSV)',f.to_csv(index=False).encode(),f'ais_{z}.csv','text/csv')
         st.caption('Aggregated indicators only. Source: Danish Maritime Authority AIS data (aisdata.ais.dk) – contains data from the Danish Maritime Authority.')
+
+# ---------------- Jurnal de constatari (datat, completat pe parcursul celor 30 de zile) ----------------
+elif strat==STRAT[4]:
+    pj=os.path.join(PUB,'jurnal','constatari.json')
+    if not os.path.exists(pj): st.warning('The research log is not published yet.'); st.stop()
+    J=js(pj); E=pd.DataFrame(J['entries'])
+    st.info(f"**Findings identified up to {pd.Timestamp(J['updated']):%d %B %Y}.** {J['note']} Study period started on {pd.Timestamp(J['period_start']):%d %B %Y}; planned review: {pd.Timestamp(J['planned_review']):%d %B %Y}.")
+    st.caption('“Measured” = computed on this platform; “Literature” = read in published papers or preprints (preprints are not peer-reviewed). Statuses are working assessments, not conclusions.')
+    with st.sidebar:
+        dom=st.multiselect('Domain',sorted(E.domain.unique()),default=sorted(E.domain.unique()))
+        kd=st.multiselect('Kind',sorted(E.kind.unique()),default=sorted(E.kind.unique()))
+    f=E[E.domain.isin(dom)&E.kind.isin(kd)]
+    c=st.columns(3); c[0].metric('Findings',len(f)); c[1].metric('Measured on the platform',int((f.kind=='Measured').sum())); c[2].metric('To test',int(f.status.str.startswith('To test').sum()))
+    t1,t2=st.tabs(['Timeline','Table'])
+    with t1:
+        for d in sorted(f.date.unique(),reverse=True):
+            st.subheader(f'{pd.Timestamp(d):%d %B %Y}')
+            for _,r in f[f.date==d].iterrows():
+                with st.expander(f"{r.id} · {r.domain} · {r.title}  —  {r.status}"):
+                    st.markdown(f"{r.finding}\n\n**Source:** {r.source}  \n**Next step:** {r.next}")
+    with t2:
+        st.dataframe(f[['id','date','domain','kind','title','status','next']],width='stretch',hide_index=True)
+        st.download_button('Research log (JSON)',json.dumps(J,ensure_ascii=False,indent=1).encode('utf-8'),'research_log.json','application/json')
 
 # ---------------- GFW: detectii de nave din satelit ----------------
 else:
