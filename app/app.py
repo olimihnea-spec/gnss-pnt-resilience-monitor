@@ -118,7 +118,7 @@ elif strat==STRAT[4]:
     if not os.path.exists(pj): st.warning('The research log is not published yet.'); st.stop()
     J=js(pj); E=pd.DataFrame(J['entries'])
     st.info(f"**Findings identified up to {pd.Timestamp(J['updated']):%d %B %Y}.** {J['note']} Study period started on {pd.Timestamp(J['period_start']):%d %B %Y}; planned review: {pd.Timestamp(J['planned_review']):%d %B %Y}.")
-    st.caption('“Measured” = computed on this platform; “Literature” = read in published papers or preprints (preprints are not peer-reviewed). Statuses are working assessments, not conclusions.')
+    st.caption('“Measured” = computed on this platform; “Literature” = read in published papers or preprints (preprints are not peer-reviewed); “Context” = blogs, news, vendor or policy documents, kept for background only. Statuses are working assessments, not conclusions.')
     with st.sidebar:
         dom=st.multiselect('Domain',sorted(E.domain.unique()),default=sorted(E.domain.unique()))
         kd=st.multiselect('Kind',sorted(E.kind.unique()),default=sorted(E.kind.unique()))

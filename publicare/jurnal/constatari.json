@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "period_start": "2026-12-16",
  "planned_review": "2027-01-15",
  "note": "The log is extended as the exploration continues over 30 days; the research direction and the manuscript will be based on how these findings evolve over time. Entries are not rewritten: when a finding changes, a new dated entry is added.",
@@ -190,6 +190,17 @@
    "source": "Synthesis of the sources above",
    "status": "Working hypothesis",
    "next": "Revisit at the end of the 30 days."
+  },
+  {
+   "id": "F18",
+   "date": "2026-12-22",
+   "domain": "Governance and data protection",
+   "kind": "Context",
+   "title": "Trust beyond measurement: encryption, governance, long-term protection",
+   "finding": "Four non-peer-reviewed sources (a personal blog on LLM fact recall, a vendor announcement on TEE-encrypted inference, a news report on an undisclosed public-sector breach, a U.S. congressional commission issue brief on 'harvest now, decrypt later' and post-quantum migration) suggest a broader frame: trust in data should be measured, protected in processing, governed and protected over time. None of them addresses GNSS, ADS-B or AIS. TEE inference is not end-to-end (the routing service still sees plaintext). Harvest-now-decrypt-later concerns confidential stored data, not public broadcast positions; the relevant post-quantum question for GNSS is signal authentication [to verify in peer-reviewed literature].",
+   "source": "Barber, ianbarber.blog (21 Dec 2026); OpenRouter announcement (21 Dec 2026); The Record (18 Dec 2026) on the UK ICO reprimand; USCC issue brief (21 Dec 2026)",
+   "status": "Context only",
+   "next": "Outside PRII scope. At most one sentence in Discussion/Limitations on why only aggregates are published; possible frame for teaching material or a separate essay based on peer-reviewed sources."
   }
  ]
 }
