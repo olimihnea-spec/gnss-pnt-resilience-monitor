@@ -165,17 +165,25 @@ elif strat==STRAT[5]:
             cd={k:v for k,v in Q['control_days'].items() if k!='note'}
             st.dataframe(pd.DataFrame({d:{s:f"{x['ratio']:.2f} (p={x['p_higher']:.3f})" for s,x in v.items()} for d,v in cd.items()}),width='stretch')
             st.markdown('**By window** (degraded share):'); st.dataframe(pd.DataFrame(Q['by_window_degraded_share']).T,width='stretch')
+            if 'traffic_synchrony' in Q:
+                T=Q['traffic_synchrony']; st.markdown('**Aircraft with position reports versus ground L1 tracking.** '+T['note']+'.')
+                st.dataframe(pd.DataFrame(T['rows']).T.rename(columns={'L1_satellites':'GPS satellites on L1 C/A (ground)','aircraft_10dec':'aircraft, event day','aircraft_12dec':'aircraft, 12 Dec','aircraft_14dec':'aircraft, 14 Dec'}).astype(str),width='stretch')
+                st.markdown(f"Correlation in the window: r = {T['correlation_in_window']}. "+T['reading'])
+            if 'position_gap_test' in Q:
+                G=Q['position_gap_test']; st.caption(G['note']+': '+'; '.join(f"{k}: ratio {v['ratio']}" for k,v in G.items() if k!='note'))
+            if 'ground_mask' in Q: st.caption('Ground mask: '+Q['ground_mask'])
             st.caption(Q['caveat'])
             pd_=os.path.join(b,f"t1_directie_{Q['station']}_{Q['date']}.json")
             if os.path.exists(pd_):
-                R=js(pd_); st.markdown(f"**Direction of degraded aircraft** — first window {R['window_utc']} UTC, control day {R['control_date']}:")
+                R=js(pd_); st.markdown(f"**Direction of degraded aircraft** — window {R['window_utc']} UTC, control day {R['control_date']}:")
                 if os.path.exists(pd_[:-5]+'.png'): st.image(pd_[:-5]+'.png',width='stretch')
                 st.dataframe(pd.DataFrame(R['sectors']).T.rename(columns={'window':'degraded share in window','rest_of_day':'rest of the day','control_same_hours':'same hours, control day','aircraft_in_window':'aircraft in window'}),width='stretch')
                 st.markdown(R['reading']); st.caption(R['note'])
     with t1:
-        st.dataframe(d[['statie','regiune','rol','epoci_3dB','epoci_6dB','cel_mai_lung_min','p05_dB','compl_jos','n3',f'prii_min_{raza}km']].rename(columns={'statie':'station','regiune':'region','rol':'role',
+        st.dataframe(d[['statie','regiune','rol','epoci_3dB','epoci_6dB','cel_mai_lung_min','p05_dB','compl_jos','n3',f'prii_min_{raza}km']+(['epoci_pierdere_L1'] if 'epoci_pierdere_L1' in d else [])].rename(columns={'statie':'station','regiune':'region','rol':'role',
             'epoci_3dB':'epochs ≤ −3 dB','epoci_6dB':'epochs ≤ −6 dB','cel_mai_lung_min':'longest episode (min)','p05_dB':'5th percentile (dB)','compl_jos':'tracking 10–20° elevation',
-            'n3':f'PRII level-3 cells ≤{raza} km',f'prii_min_{raza}km':'lowest PRII nearby'}),width='stretch',hide_index=True)
+            'n3':f'PRII level-3 cells ≤{raza} km',f'prii_min_{raza}km':'lowest PRII nearby','epoci_pierdere_L1':'epochs with L1 tracking lost'}),width='stretch',hide_index=True)
+        st.caption('L1 tracking lost = fewer than 4 GPS satellites tracked on L1 C/A while at least 4 are still tracked on other signals. This complements the C/N0 drop, which only sees satellites that are still tracked (added 22 Dec 2026 after Haifa, 10 Dec).')
     with t2:
         st.markdown('For every station-day with at least 20 drop epochs, the drop is measured on several GPS signals. The signature is decided on L1, the civil L2C signal and L5. The semicodeless L2 value is shown for information only: its tracking is aided by L1, so it falls whenever L1 falls. Radio interference confined to the L1 band leaves L2C and L5 untouched, whereas snow, rain or obstruction at the antenna lowers all of them. Time windows are in GPS time (UTC + 18 s).')
         st.dataframe(EV.rename(columns={'statie':'station','data':'date','epoci_L1':'L1 drop epochs','ferestre_GPS':'windows (GPS time)','cadere_L1_dB':'L1 C/A (dB)','cadere_L2C_dB':'L2C civil (dB)','cadere_L2W_dB':'L2 semicodeless (dB, follows L1)','cadere_L5_dB':'L5 (dB)','semnatura':'signature'})

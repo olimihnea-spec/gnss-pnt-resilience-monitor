@@ -1,0 +1,64 @@
+{
+ "station_lat": 32.779,
+ "station_lon": 35.023,
+ "date": "2026-12-10",
+ "control_date": "2026-12-12",
+ "window_utc": "05:20-15:23",
+ "note": "Spatial distribution of degraded aircraft relative to the station; no source position is estimated. Sectors with fewer than 10 distinct aircraft in the window or on the control day are not shown.",
+ "sectors": {
+  "N": {
+   "window": 0.239,
+   "rest_of_day": 0.048,
+   "control_same_hours": 0.015,
+   "aircraft_in_window": 58
+  },
+  "NE": {
+   "window": 0.529,
+   "rest_of_day": 0.117,
+   "control_same_hours": 0.025,
+   "aircraft_in_window": 70
+  },
+  "E": {
+   "window": 0.515,
+   "rest_of_day": 0.038,
+   "control_same_hours": 0.016,
+   "aircraft_in_window": 44
+  },
+  "SE": {
+   "window": 0.417,
+   "rest_of_day": 0.01,
+   "control_same_hours": 0.017,
+   "aircraft_in_window": 49
+  },
+  "S": {
+   "window": 0.137,
+   "rest_of_day": 0.012,
+   "control_same_hours": 0.024,
+   "aircraft_in_window": 60
+  },
+  "SW": {
+   "window": 0.297,
+   "rest_of_day": 0.009,
+   "control_same_hours": 0.02,
+   "aircraft_in_window": 14
+  },
+  "W": {
+   "window": 0.302,
+   "rest_of_day": 0.007,
+   "control_same_hours": 0.006,
+   "aircraft_in_window": 63
+  },
+  "NW": {
+   "window": 0.184,
+   "rest_of_day": 0.021,
+   "control_same_hours": 0.001,
+   "aircraft_in_window": 108
+  }
+ },
+ "degraded_distance_km_quartiles": [
+  203,
+  260,
+  281
+ ],
+ "reading": "Aircraft that still reported positions were degraded in all eight sectors (14-53% of aircraft-minutes, highest to the north-east and east), against 0-8% at the same hours on the control day. This is a wide-area effect, not a single direction. Most aircraft seen in the window were 200-280 km away, partly because nearer aircraft had stopped reporting positions. Not a source location."
+}

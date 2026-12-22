@@ -1,0 +1,174 @@
+{
+ "station": "BSHM00ISR",
+ "date": "2026-12-10",
+ "ground_event_minutes": 604,
+ "windows_utc": [
+  "05:20-15:23"
+ ],
+ "reference_days": "2026-12-09..15 (leave-one-out)",
+ "ground_mask": "Minutes with a median GPS L1 C/N0 drop of 3 dB or more (65 min) OR loss of L1 C/A tracking: fewer than 4 GPS satellites with L1 C/A while at least 4 GPS satellites were still tracked on other signals (555 min). During 06-15 UTC the station tracked 0-1 GPS satellites on L1 C/A, while L5 tracking was normal.",
+ "permutation": "2000 circular shifts of the ground-event mask (60-1380 min)",
+ "sets": {
+  "0-300 km, all altitudes": {
+   "aircraft_minutes_in_event": 2752,
+   "distinct_aircraft_in_event": 327,
+   "degraded_share_in_event": 0.3012,
+   "degraded_share_outside": 0.0304,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  },
+  "0-100 km": {
+   "aircraft_minutes_in_event": 355,
+   "distinct_aircraft_in_event": 64,
+   "degraded_share_in_event": 0.1887,
+   "degraded_share_outside": 0.0107,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  },
+  "100-200 km": {
+   "aircraft_minutes_in_event": 401,
+   "distinct_aircraft_in_event": 91,
+   "degraded_share_in_event": 0.3541,
+   "degraded_share_outside": 0.0316,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  },
+  "200-300 km": {
+   "aircraft_minutes_in_event": 2042,
+   "distinct_aircraft_in_event": 262,
+   "degraded_share_in_event": 0.3095,
+   "degraded_share_outside": 0.0362,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  },
+  "above 25,000 ft, 0-300 km": {
+   "aircraft_minutes_in_event": 1469,
+   "distinct_aircraft_in_event": 187,
+   "degraded_share_in_event": 0.3737,
+   "degraded_share_outside": 0.04,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  }
+ },
+ "control_days": {
+  "note": "Same UTC window (ground mask of 10 Dec) applied to aircraft on other days; ratio = degraded share inside / outside the window",
+  "2026-12-12": {
+   "0-300 km": {
+    "ratio": 0.31,
+    "p_higher": 0.9585,
+    "aircraft_minutes": 15564
+   },
+   "0-100 km": {
+    "ratio": 1.44,
+    "p_higher": 0.3785,
+    "aircraft_minutes": 2989
+   },
+   "100-200 km": {
+    "ratio": 0.26,
+    "p_higher": 0.9985,
+    "aircraft_minutes": 4916
+   },
+   "200-300 km": {
+    "ratio": 0.29,
+    "p_higher": 0.889,
+    "aircraft_minutes": 8097
+   }
+  },
+  "2026-12-14": {
+   "0-300 km": {
+    "ratio": 0.37,
+    "p_higher": 0.854,
+    "aircraft_minutes": 18589
+   },
+   "0-100 km": {
+    "ratio": 3.54,
+    "p_higher": 0.1405,
+    "aircraft_minutes": 4096
+   },
+   "100-200 km": {
+    "ratio": 0.09,
+    "p_higher": 0.989,
+    "aircraft_minutes": 6241
+   },
+   "200-300 km": {
+    "ratio": 0.21,
+    "p_higher": 0.9795,
+    "aircraft_minutes": 8897
+   }
+  }
+ },
+ "aircraft_minutes_in_window_by_day": {
+  "2026-12-10": 2752,
+  "2026-12-12": 15564,
+  "2026-12-14": 18589
+ },
+ "position_gap_test": {
+  "note": "Share of aircraft-minutes inside a position gap (two consecutive reports within 300 km, 120-1800 s apart)",
+  "2026-12-10": {
+   "inside": 0.23,
+   "outside": 0.048,
+   "ratio": 4.8,
+   "p_higher": 0.0
+  },
+  "2026-12-12": {
+   "inside": 0.059,
+   "outside": 0.081,
+   "ratio": 0.73
+  },
+  "2026-12-14": {
+   "inside": 0.028,
+   "outside": 0.074,
+   "ratio": 0.38
+  }
+ },
+ "by_window_degraded_share": {
+  "05:20-15:23": {
+   "0-300 km": 0.3012,
+   "0-100 km": 0.1887
+  }
+ },
+ "caveat": "One event at one station. The ground mask is a single 10-hour block, so circular shifts are a weaker test than for short windows; control days carry most of the weight. Far fewer aircraft were seen in the window than on control days, partly because aircraft stopped reporting positions (position-gap test), possibly also for other reasons (traffic, receiver coverage) that we cannot rule out. The mask was extended to loss of L1 tracking after the C/N0-only analysis had been run (post hoc). Not a source location; no attribution.",
+ "traffic_synchrony": {
+  "note": "Mean number of aircraft with position reports within 300 km per minute (10-min bins, ranges taken over bins sampled every 20 min), compared with GPS satellites tracked on L1 C/A at the station; the correlation uses all 10-min bins in the window",
+  "rows": {
+   "05:10": {
+    "L1_satellites": 12.0,
+    "aircraft_10dec": 18.6,
+    "aircraft_12dec": 12.0,
+    "aircraft_14dec": 25.6
+   },
+   "05:30 (L1 lost)": {
+    "L1_satellites": 3.3,
+    "aircraft_10dec": 2.5,
+    "aircraft_12dec": 10.9,
+    "aircraft_14dec": 22.9
+   },
+   "06:10-11:50 (range)": {
+    "L1_satellites": "0-0.2",
+    "aircraft_10dec": "1.6-6.2",
+    "aircraft_12dec": "15.3-41.5",
+    "aircraft_14dec": "17.4-38.7"
+   },
+   "12:10-12:30 (L1 back briefly)": {
+    "L1_satellites": "10.4-10.8",
+    "aircraft_10dec": "19.8-26.2",
+    "aircraft_12dec": "25.0-26.4",
+    "aircraft_14dec": "34.5-37.2"
+   },
+   "12:50-15:10 (range)": {
+    "L1_satellites": "0-2.1",
+    "aircraft_10dec": "3.2-7.0",
+    "aircraft_12dec": "20.5-34.0",
+    "aircraft_14dec": "33.0-40.8"
+   },
+   "15:30 (L1 back)": {
+    "L1_satellites": 11.0,
+    "aircraft_10dec": 32.9,
+    "aircraft_12dec": 22.5,
+    "aircraft_14dec": 30.1
+   }
+  },
+  "correlation_in_window": 0.87,
+  "reading": "Aircraft disappear from the position data and reappear in the same minutes in which the station loses and regains L1 tracking. A common regional cause is the simplest reading: aircraft losing GNSS position stop reporting it. In the deepest part of such an event, indicators built on the NACp of reporting aircraft (PRII, GPSJam) see few aircraft, so the degraded share understates the event."
+ }
+}

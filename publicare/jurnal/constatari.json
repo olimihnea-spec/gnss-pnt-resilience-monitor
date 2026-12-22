@@ -267,6 +267,17 @@
    "source": "EPN (CC BY 4.0); IGS via the BKG data centre (open data, attribution required; Johnston, Riddell and Hausler 2017, doi:10.1007/978-3-319-42928-1); adsb.lol archives 20–21 Dec 2026 (ODbL), deleted after extraction",
    "status": "Measured – pilot",
    "next": "Minute analysis of aircraft around Haifa on 10 Dec with control days; Daejeon lacks a reference week and Dubai lacks data after 17 Dec at BKG."
+  },
+  {
+   "id": "F25",
+   "date": "2026-12-22",
+   "domain": "Air and ground",
+   "kind": "Measured",
+   "title": "Haifa, 10 Dec: about nine hours without GPS L1 tracking at the ground station; aircraft disappear and reappear in the same minutes",
+   "finding": "On 10 Dec the IGS station BSHM00ISR (Haifa) tracked 0–1 GPS satellites on L1 C/A between about 05:20 and 15:23 UTC, with a short recovery at 12:06–12:50, while GPS L5 and Galileo tracking stayed normal; the station was working and only the L1 band was lost. The C/N0 method alone saw 65 minutes of this; a second ground indicator (loss of L1 tracking) was added and run on all 400 station-days: only Haifa shows it (10 Dec, and 18 minutes on 14 Dec). Aircraft within 300 km: 30.1% of aircraft-minutes degraded in the ground window versus 3.0% for the rest of the day (327 distinct aircraft, p < 0.0005); at the same hours on 12 and 14 Dec the share was lower than outside (ratios 0.31 and 0.37). The number of aircraft with position reports fell from about 20 to 2–6 per minute when the station lost L1, rose to 20–26 during the 12:10–12:30 recovery and returned at 15:30 when L1 came back (correlation 0.87 within the window); position gaps were 4.8 times more frequent than outside the window, against 0.73 and 0.38 on control days. The simplest reading is a common regional cause that makes aircraft lose and stop reporting GNSS positions. It follows that in such deep events indicators built on the NACp of reporting aircraft (PRII, GPSJam) see few aircraft and understate the event. Degraded aircraft were found in all eight directions from the station. Not a source location; no attribution.",
+   "source": "IGS BSHM00ISR via the BKG data centre (attribution: IGS; Johnston, Riddell and Hausler 2017); adsb.lol archives 10, 12 and 14 Dec 2026 (ODbL), deleted after extraction",
+   "status": "Measured – single event",
+   "next": "The loss-of-L1 indicator now runs daily. The ground mask was extended after the C/N0-only analysis had been run (post hoc), and the control day 14 Dec itself contains an 18-minute loss; the traffic decrease may also have other causes (receiver coverage) that we cannot rule out."
   }
  ]
 }
