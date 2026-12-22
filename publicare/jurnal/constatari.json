@@ -234,6 +234,28 @@
    "source": "EPN station COST00ROU (CC BY 4.0); adsb.lol daily archives 19–21 Dec 2026 (ODbL), re-downloaded for this analysis and deleted after extraction",
    "status": "Measured – single event",
    "next": "Repeat the minute analysis for every new L1/L2-only ground event (Chișinău 15 Dec first); look at the direction of the degraded aircraft at 100–200 km; keep the result as a case study, not a general finding, until more events accumulate."
+  },
+  {
+   "id": "F22",
+   "date": "2026-12-22",
+   "domain": "Sea (satellite)",
+   "kind": "Context",
+   "title": "GFW SAR detections now come from Sentinel-1C/1D with recalibrated CFAR (data provenance)",
+   "finding": "Global Fishing Watch reports that its SAR vessel-detection feed resumed on Sentinel-1C and Sentinel-1D imagery, backfilled without gaps from 30 June 2026, after recalibrating the CFAR detector against Sentinel-1A on an overlap period of about two months; small-vessel detection is comparable or marginally better and the high-seas noise rate is consistent. Consequences for this platform: (1) the November 2026 baseline and the December data come from the same satellites and calibration, so they are comparable with each other; (2) shares of detections without AIS are not directly comparable with years before mid-2026; (3) GFW estimates its noise from small unmatched detections in quiet open ocean, an approach we can reuse as a negative control (a 'quiet ocean' reference for the without-AIS share); (4) parameters may be revised, so data versions and access dates must be checked again before any manuscript. The notice date is 14 September 2026 on the page and 12 August 2026 in the updates index [to verify].",
+   "source": "Global Fishing Watch platform update 'SAR Vessel Detection and Fixed Infrastructure Pipeline Restored' (globalfishingwatch.org/platform-update/sar-vessel-detection-and-fixed-infrastructure-datasets-issue/)",
+   "status": "Context only",
+   "next": "Add a quiet-open-ocean reference to the GFW layer when December SAR data arrive; re-check the GFW dataset version before writing."
+  },
+  {
+   "id": "F23",
+   "date": "2026-12-22",
+   "domain": "Air and ground",
+   "kind": "Measured",
+   "title": "Audit of 22 Dec: the Constanța drop is L1/E1-only (corrects F20); Chișinău inconclusive; what holds and what does not",
+   "finding": "Correction to F20 and F21: the earlier 'L1/L2' signature relied on semicodeless L2, whose tracking is aided by L1. The independently tracked civil L2C signal was unaffected at Constanța (−0.3 dB), as were GPS L5 (−0.5 dB) and Galileo E5a (−0.3 dB), while GPS L1 (−6.6 dB) and Galileo E1 (−6.1 dB) dropped: the interference signature is confined to the 1575 MHz band. Chișinău on 15 Dec shows the same L1-only signature, but only 6 aircraft were present in its ground windows (nearest 260 km) and the control day gives a similar ratio, so the air–ground test is inconclusive there and is not published per minute. What holds: the Constanța event is unique among all 218 station-days (98 epochs at −6 dB or lower versus at most 15 elsewhere), confirmed by three methods and insensitive to the sidereal shift; its first window coincides with aircraft degradation at 100–200 km (p < 0.003 after Bonferroni correction for six sets), and the same hours on control days show no excess. What does not: the general 0–300 km result is not significant after correction; the second window does not match; aircraft degradation peaks at 13:00 and 23:30 UTC have no ground counterpart. Open: aircraft counts in the ground windows of 20 Dec were 29–51% lower than in the same hours on control days, while daily totals were similar; position gaps do not explain it (p = 0.14).",
+   "source": "EPN COST00ROU and IGEO00MDA (CC BY 4.0); adsb.lol archives 14–16 and 19–21 Dec 2026 (ODbL), deleted after extraction",
+   "status": "Measured – single event",
+   "next": "Pre-specify 0–300 km as the primary test for future ground events; analyse the bearing of degraded aircraft in the first Constanța window; seek an explanation for the traffic dip."
   }
  ]
 }
