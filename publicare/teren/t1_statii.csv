@@ -1,0 +1,19 @@
+statie,regiune,rol,lat,lon,proprietar,licenta,doi
+COST00ROU,Western Black Sea,zona,44.1615,28.6575,NCC (National Center for Cartography),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-COST00ROU
+IGEO00MDA,North-west Black Sea (inland),zona,47.0304,28.8435,INGEOCAD,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-IGEO00MDA
+ISTA00TUR,Bosphorus,zona,41.1044,29.0193,BKG (Bundesamt fuer Kartographie und Geodaesie),CC-BY-4.0,
+DUTH00GRC,Northern Aegean,zona,41.1402,24.9168,DGS (Aristotle University of Thessaloniki),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-DUTH00GRC
+NICO00CYP,Eastern Mediterranean,zona,35.141,33.3964,BKG (Bundesamt fuer Kartographie und Geodaesie),CC-BY-4.0,
+ASGA00CYP,Eastern Mediterranean,zona,34.786,33.2488,CUT (Cyprus University of Technology),CC-BY-4.0,https://doi.org/10.1007/1345_2022_161
+VIR200FIN,Eastern Gulf of Finland,zona,60.5388,27.5549,FGI (National Land Survey of Finland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-VIR200FIN
+MET300FIN,Gulf of Finland,zona,60.2175,24.3945,FGI (National Land Survey of Finland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-MET300FIN
+SUR400EST,Gulf of Finland,zona,59.4636,24.3803,Estonian Land and Spatial Development Board,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-SUR400EST
+RIGA00LVA,Gulf of Riga,zona,56.9486,24.0588,Institute of Astronomy University of Latvia,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-RIGA00LVA
+VIS000SWE,Central Baltic,zona,57.6539,18.3673,Lantmateriet,CC-BY-4.0,https://doi.org/10.23701/swepos
+LAMA00POL,Southern Baltic (inland),zona,53.8924,20.6699,University of Warmia and Mazury in Olsztyn,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-LAMA00POL
+BUDD00DNK,Copenhagen,zona,55.7389,12.5,The Danish Agency for Climate Data,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-BUDD00DNK
+BUCU00ROU,Inland Romania,intermediar,44.4639,26.1257,Technical University of Civil Engineering Bucharest,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-BUCU00ROU
+ACOR00ESP,Atlantic,martor,43.3644,-8.3989,Instituto Geografico Nacional de Espana,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-ACOR00ESP
+VLN100IRL,Atlantic,martor,51.9396,-10.2417,Tailte Eireann (Ordnance Survey Ireland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-VLN100IRL
+MLHD00IRL,Atlantic,martor,55.3722,-7.3392,Tailte Eireann (Ordnance Survey Ireland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-MLHD00IRL
+HERS00GBR,English Channel,martor,50.8673,0.3363,NERC Space Geodesy Facility,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-HERS00GBR

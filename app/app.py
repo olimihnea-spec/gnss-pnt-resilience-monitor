@@ -14,7 +14,7 @@ def zi_prii(sub,z): b=os.path.join(PUB,sub,'zile'); return par(os.path.join(b,f'
 def harta(m,tip,lat=45,lon=20,zoom=2.5):
     st.pydeck_chart(pdk.Deck(layers=[pdk.Layer('H3HexagonLayer',m,get_hexagon='hex',get_fill_color='[r,g,40,170]',pickable=True,extruded=False)],
         initial_view_state=pdk.ViewState(latitude=lat,longitude=lon,zoom=zoom),tooltip={'text':tip},map_style=None))
-STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)','Research log · findings over time']
+STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)','Research log · findings over time','Ground stations · EPN pilot (T1)']
 st.title('GNSS Interference & PNT Resilience Monitor')
 st.markdown('*Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania. Non-commercial academic research; not an official position of the University or of any other institution.*')
 with st.sidebar:
@@ -134,6 +134,42 @@ elif strat==STRAT[4]:
     with t2:
         st.dataframe(f[['id','date','domain','kind','title','status','next']],width='stretch',hide_index=True)
         st.download_button('Research log (JSON)',json.dumps(J,ensure_ascii=False,indent=1).encode('utf-8'),'research_log.json','application/json')
+
+# ---------------- Statii GNSS fixe EPN (pilot T1, martor terestru) ----------------
+elif strat==STRAT[5]:
+    b=os.path.join(PUB,'teren'); pz=os.path.join(b,'t1_zilnic.csv')
+    if not os.path.exists(pz): st.warning('The ground-station pilot is not published yet.'); st.stop()
+    S=pd.read_csv(os.path.join(b,'t1_statii.csv')); Z=pd.read_csv(pz); EV=pd.read_csv(os.path.join(b,'t1_evenimente.csv')); M=js(os.path.join(b,'t1_sumar.json'))
+    st.info('**Pilot T1 — fixed GNSS stations as an independent ground witness.** Carrier-to-noise density (C/N0, GPS L1, 30 s) at 18 EUREF Permanent GNSS Network stations, each compared with its own reference week (9–15 Dec 2026) at the same satellite geometry (sidereal shift). '
+            '13 stations lie near regions where aircraft show degraded GNSS quality (PRII), 1 is intermediate and 4 are Atlantic controls. This is a physical measurement independent of the aircraft quality indicators (NIC/NACp) used by PRII and GPSJam.')
+    st.caption('A drop is an epoch where the median C/N0 difference across satellites is −3 dB or lower. Results are preliminary and cover a short period; they are not evidence about the origin of any interference. Geodetic stations sit in open sky with antennas that attenuate signals from the horizon, so they may not see what aircraft at altitude see.')
+    with st.sidebar:
+        zile=sorted(Z.data.unique()); zi=st.selectbox('Day',zile[::-1]); raza=st.selectbox('Radius for PRII cells (km)',[50,100,150,300],index=2)
+    S['rol']=S.rol.replace({'zona':'near PRII region','intermediar':'intermediate','martor':'Atlantic control'}); d=Z[Z.data==zi].merge(S,on='statie')
+    c=st.columns(4); c[0].metric('Stations with data',len(d)); c[1].metric('Stations with a C/N0 drop',int((d.epoci_3dB>0).sum()))
+    c[2].metric(f'PRII level-3 cells within {raza} km (sum)',int(d[f'prii_nivel3_{raza}km'].fillna(0).sum())); c[3].metric('Frequency-checked events (all days)',len(EV))
+    d['r']=d.epoci_3dB.map(lambda v:200 if v>=20 else 230 if v>0 else 120); d['g']=d.epoci_3dB.map(lambda v:40 if v>=20 else 150 if v>0 else 120); d['bl']=d.epoci_3dB.map(lambda v:40 if v>0 else 120)
+    d['n3']=d[f'prii_nivel3_{raza}km'].fillna(0).astype(int)
+    st.pydeck_chart(pdk.Deck(layers=[pdk.Layer('ScatterplotLayer',d,get_position='[lon,lat]',get_fill_color='[r,g,bl,210]',get_radius=40000,pickable=True)],
+        initial_view_state=pdk.ViewState(latitude=50,longitude=15,zoom=3),map_style=None,
+        tooltip={'text':'{statie} ({regiune}, {rol})\nC/N0 drop epochs: {epoci_3dB}\nLongest episode: {cel_mai_lung_min} min\nPRII level-3 cells nearby: {n3}'}))
+    st.caption('Grey = no drop; orange = short drop; red = at least 20 drop epochs (10 min).')
+    t1,t2,t3,t4=st.tabs(['Stations on this day','Events (frequency check)','Radius test','Data and licences'])
+    with t1:
+        st.dataframe(d[['statie','regiune','rol','epoci_3dB','epoci_6dB','cel_mai_lung_min','p05_dB','compl_jos','n3',f'prii_min_{raza}km']].rename(columns={'statie':'station','regiune':'region','rol':'role',
+            'epoci_3dB':'epochs ≤ −3 dB','epoci_6dB':'epochs ≤ −6 dB','cel_mai_lung_min':'longest episode (min)','p05_dB':'5th percentile (dB)','compl_jos':'tracking 10–20° elevation',
+            'n3':f'PRII level-3 cells ≤{raza} km',f'prii_min_{raza}km':'lowest PRII nearby'}),width='stretch',hide_index=True)
+    with t2:
+        st.markdown('For every station-day with at least 20 drop epochs, the drop is measured on three GPS frequencies. Radio interference in the L1/L2 bands typically leaves L5 untouched, whereas snow, rain or obstruction at the antenna lowers all of them. Time windows are in GPS time (UTC + 18 s).')
+        st.dataframe(EV.rename(columns={'statie':'station','data':'date','epoci_L1':'L1 drop epochs','ferestre_GPS':'windows (GPS time)','cadere_L1_dB':'L1 (dB)','cadere_L2_dB':'L2 (dB)','cadere_L5_dB':'L5 (dB)','semnatura':'signature'})
+            .replace({'L1/L2, L5 neafectat':'L1/L2 only, L5 unaffected','toate frecventele':'all frequencies','neclar':'unclear'}),width='stretch',hide_index=True)
+    with t3:
+        st.markdown('Share of study station-days with any ground C/N0 drop, split by whether PRII had level-3 cells within the radius. Istanbul shows drops in its reference week too, so the test is repeated without it.')
+        st.dataframe(pd.DataFrame(M['test_raza']).rename(columns={'raza_km':'radius (km)','set':'stations','cu_nivel3':'with level-3 cells','fara_nivel3':'without level-3 cells','fisher_p':'Fisher exact p'}),width='stretch',hide_index=True)
+    with t4:
+        st.markdown(f"**Source:** {M['atribuire']} Study days: {', '.join(M['zile_studiu'])}.")
+        st.dataframe(S[['statie','regiune','rol','lat','lon','proprietar','licenta','doi']].rename(columns={'statie':'station','regiune':'region','rol':'role','proprietar':'station owner','licenta':'licence'}),width='stretch',hide_index=True)
+        st.download_button('Daily station indicators (CSV)',Z.to_csv(index=False).encode('utf-8'),'t1_daily.csv','text/csv')
 
 # ---------------- GFW: detectii de nave din satelit ----------------
 else:

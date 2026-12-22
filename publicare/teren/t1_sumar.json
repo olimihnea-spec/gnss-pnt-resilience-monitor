@@ -1,0 +1,72 @@
+{
+ "actualizat": "2026-12-22",
+ "zile_studiu": [
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21"
+ ],
+ "statii": 18,
+ "statie_zile_studiu": 92,
+ "test_raza": [
+  {
+   "raza_km": 50,
+   "set": "all stations",
+   "cu_nivel3": "6/19",
+   "fara_nivel3": "6/73",
+   "fisher_p": 0.02
+  },
+  {
+   "raza_km": 50,
+   "set": "without ISTA00TUR",
+   "cu_nivel3": "2/15",
+   "fara_nivel3": "6/73",
+   "fisher_p": 0.62
+  },
+  {
+   "raza_km": 100,
+   "set": "all stations",
+   "cu_nivel3": "6/24",
+   "fara_nivel3": "6/68",
+   "fisher_p": 0.07
+  },
+  {
+   "raza_km": 100,
+   "set": "without ISTA00TUR",
+   "cu_nivel3": "2/20",
+   "fara_nivel3": "6/68",
+   "fisher_p": 1.0
+  },
+  {
+   "raza_km": 150,
+   "set": "all stations",
+   "cu_nivel3": "6/32",
+   "fara_nivel3": "6/60",
+   "fisher_p": 0.33
+  },
+  {
+   "raza_km": 150,
+   "set": "without ISTA00TUR",
+   "cu_nivel3": "2/28",
+   "fara_nivel3": "6/60",
+   "fisher_p": 1.0
+  },
+  {
+   "raza_km": 300,
+   "set": "all stations",
+   "cu_nivel3": "7/59",
+   "fara_nivel3": "5/33",
+   "fisher_p": 0.75
+  },
+  {
+   "raza_km": 300,
+   "set": "without ISTA00TUR",
+   "cu_nivel3": "3/55",
+   "fara_nivel3": "5/33",
+   "fisher_p": 0.15
+  }
+ ],
+ "atribuire": "EUREF Permanent GNSS Network (EPN), RINEX data via ROB and BKG data centres; station data CC BY 4.0, owners and DOIs in t1_statii.csv."
+}

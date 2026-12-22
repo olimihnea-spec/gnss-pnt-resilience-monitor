@@ -212,6 +212,17 @@
    "source": "EUREF Permanent GNSS Network (EPN), ROB data centre, CC BY 4.0 (default licence); PRII v2 daily exports",
    "status": "Measured – short period",
    "next": "Add 20–21 Dec and extend to 30 days; separate low-elevation satellites using ephemerides; radius sensitivity 50/100/150/300 km; check per-station licences."
+  },
+  {
+   "id": "F20",
+   "date": "2026-12-22",
+   "domain": "Ground (EPN stations)",
+   "kind": "Measured",
+   "title": "Pilot T1 extended: one L1/L2-only event at Constanța, no robust air–ground association",
+   "finding": "With 20–21 Dec added (10 of 18 stations available so far), three methods were applied: sidereal self-reference, a C/N0-versus-elevation model built from broadcast ephemerides, and the strongest-satellites check. Computed satellite elevations agree with tracking (99.8–99.9% of satellites above 20° tracked). On 20 Dec the Constanța station showed 163 drop epochs (98 at −6 dB or lower; longest episode 42.5 min; windows 15:58–16:41 and 19:32–21:01 GPS time). The drop was on GPS L1 (−6.6 dB) and L2 (−6.3 dB) but not L5 (−0.5 dB): a frequency-selective pattern consistent with radio interference in the L1/L2 bands rather than weather at the antenna. The same signature appeared at Chișinău on 15 Dec (35 epochs, 12:06–12:20). Riga on 17 Dec dropped on all frequencies, which points to a different, probably local cause. Aircraft near Constanța on 20 Dec did not show more degradation episodes during the ground windows than at other hours; degradation seen from the air is present all day. Across radii of 50–300 km, ground drops are not robustly associated with nearby PRII level-3 cells: the only nominally significant result (50 km, Fisher p = 0.02) disappears without Istanbul (p = 0.62), a station with drops in its reference week too.",
+   "source": "EPN stations (ROB and BKG data centres), station data CC BY 4.0 with owners and DOIs listed in the ground-station layer; IGS broadcast ephemerides (BKG); PRII v2 daily exports and local aircraft episode files",
+   "status": "Measured – short period",
+   "next": "Daily automatic extension to 30 days; check whether L1/L2-only events recur at Constanța and whether they line up in time with aircraft episodes at finer resolution; add the remaining stations for 20–21 Dec when published."
   }
  ]
 }
