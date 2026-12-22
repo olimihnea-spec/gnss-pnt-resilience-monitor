@@ -201,6 +201,17 @@
    "source": "Barber, ianbarber.blog (21 Dec 2026); OpenRouter announcement (21 Dec 2026); The Record (18 Dec 2026) on the UK ICO reprimand; USCC issue brief (21 Dec 2026)",
    "status": "Context only",
    "next": "Outside PRII scope. At most one sentence in Discussion/Limitations on why only aggregates are published; possible frame for teaching material or a separate essay based on peer-reviewed sources."
+  },
+  {
+   "id": "F19",
+   "date": "2026-12-22",
+   "domain": "Ground (EPN stations)",
+   "kind": "Measured",
+   "title": "Pilot T1: ground stations do not see what aircraft see (16–19 Dec)",
+   "finding": "18 EUREF Permanent GNSS Network stations (13 near regions flagged by PRII, 1 intermediate, 4 Atlantic controls); GPS L1 C/N0 at 30 s compared with each station's own sidereal-shifted reference (9–15 Dec). Near Constanța, PRII v2 had 8–12 level-3 cells within 150 km every day (lowest PRII 0.06–0.13), yet the station had no epoch with a median drop of 3 dB or more; the same held at two Gulf of Finland stations (3–10 level-3 cells). Short drops appeared at Istanbul (also in the reference week, so station-specific), Riga on 17 Dec (13.5 min in total, longest episode 2 min, no level-3 cell nearby) and Chișinău; Atlantic controls had none. A second method (strongest four satellites, 1st percentile) agrees. A pooled rank correlation (rho 0.35) is driven by station identity and is not interpreted. Possible explanations, untested: geodetic antennas attenuate signals near the horizon; aircraft at altitude have line of sight to distant sources that ground antennas lack; spoofing can degrade position quality without lowering C/N0.",
+   "source": "EUREF Permanent GNSS Network (EPN), ROB data centre, CC BY 4.0 (default licence); PRII v2 daily exports",
+   "status": "Measured – short period",
+   "next": "Add 20–21 Dec and extend to 30 days; separate low-elevation satellites using ephemerides; radius sensitivity 50/100/150/300 km; check per-station licences."
   }
  ]
 }
