@@ -8,65 +8,220 @@
   "2026-12-20",
   "2026-12-21"
  ],
- "statii": 18,
- "statie_zile_studiu": 92,
+ "statii": 32,
+ "statie_zile_studiu": 176,
  "test_raza": [
   {
    "raza_km": 50,
    "set": "all stations",
-   "cu_nivel3": "6/19",
-   "fara_nivel3": "6/73",
-   "fisher_p": 0.02
+   "cu_nivel3": "21/58",
+   "fara_nivel3": "8/118",
+   "fisher_p": 0.0
   },
   {
    "raza_km": 50,
-   "set": "without ISTA00TUR",
-   "cu_nivel3": "2/15",
-   "fara_nivel3": "6/73",
-   "fisher_p": 0.62
+   "set": "without ISTA00TUR (post hoc)",
+   "cu_nivel3": "15/52",
+   "fara_nivel3": "8/118",
+   "fisher_p": 0.0
+  },
+  {
+   "raza_km": 50,
+   "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
+   "cu_nivel3": "16/52",
+   "fara_nivel3": "8/118",
+   "fisher_p": 0.0
+  },
+  {
+   "raza_km": 50,
+   "set": "without ISTA00TUR and JPLM00USA (post hoc)",
+   "cu_nivel3": "10/46",
+   "fara_nivel3": "8/118",
+   "fisher_p": 0.01
   },
   {
    "raza_km": 100,
    "set": "all stations",
-   "cu_nivel3": "6/24",
-   "fara_nivel3": "6/68",
+   "cu_nivel3": "21/69",
+   "fara_nivel3": "8/107",
+   "fisher_p": 0.0
+  },
+  {
+   "raza_km": 100,
+   "set": "without ISTA00TUR (post hoc)",
+   "cu_nivel3": "15/63",
+   "fara_nivel3": "8/107",
+   "fisher_p": 0.0
+  },
+  {
+   "raza_km": 100,
+   "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
+   "cu_nivel3": "16/63",
+   "fara_nivel3": "8/107",
+   "fisher_p": 0.0
+  },
+  {
+   "raza_km": 100,
+   "set": "without ISTA00TUR and JPLM00USA (post hoc)",
+   "cu_nivel3": "10/57",
+   "fara_nivel3": "8/107",
    "fisher_p": 0.07
   },
   {
-   "raza_km": 100,
-   "set": "without ISTA00TUR",
-   "cu_nivel3": "2/20",
-   "fara_nivel3": "6/68",
-   "fisher_p": 1.0
-  },
-  {
    "raza_km": 150,
    "set": "all stations",
-   "cu_nivel3": "6/32",
-   "fara_nivel3": "6/60",
-   "fisher_p": 0.33
+   "cu_nivel3": "21/80",
+   "fara_nivel3": "8/96",
+   "fisher_p": 0.0
   },
   {
    "raza_km": 150,
-   "set": "without ISTA00TUR",
-   "cu_nivel3": "2/28",
-   "fara_nivel3": "6/60",
-   "fisher_p": 1.0
+   "set": "without ISTA00TUR (post hoc)",
+   "cu_nivel3": "15/74",
+   "fara_nivel3": "8/96",
+   "fisher_p": 0.04
+  },
+  {
+   "raza_km": 150,
+   "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
+   "cu_nivel3": "16/74",
+   "fara_nivel3": "8/96",
+   "fisher_p": 0.02
+  },
+  {
+   "raza_km": 150,
+   "set": "without ISTA00TUR and JPLM00USA (post hoc)",
+   "cu_nivel3": "10/68",
+   "fara_nivel3": "8/96",
+   "fisher_p": 0.21
   },
   {
    "raza_km": 300,
    "set": "all stations",
-   "cu_nivel3": "7/59",
-   "fara_nivel3": "5/33",
-   "fisher_p": 0.75
+   "cu_nivel3": "23/123",
+   "fara_nivel3": "6/53",
+   "fisher_p": 0.27
   },
   {
    "raza_km": 300,
-   "set": "without ISTA00TUR",
-   "cu_nivel3": "3/55",
-   "fara_nivel3": "5/33",
-   "fisher_p": 0.15
+   "set": "without ISTA00TUR (post hoc)",
+   "cu_nivel3": "17/117",
+   "fara_nivel3": "6/53",
+   "fisher_p": 0.64
+  },
+  {
+   "raza_km": 300,
+   "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
+   "cu_nivel3": "18/117",
+   "fara_nivel3": "6/53",
+   "fisher_p": 0.64
+  },
+  {
+   "raza_km": 300,
+   "set": "without ISTA00TUR and JPLM00USA (post hoc)",
+   "cu_nivel3": "12/111",
+   "fara_nivel3": "6/53",
+   "fisher_p": 1.0
   }
  ],
- "atribuire": "EUREF Permanent GNSS Network (EPN), RINEX data via ROB and BKG data centres; station data CC BY 4.0, owners and DOIs in t1_statii.csv."
+ "test_raza_ajustat": {
+  "definition": "A study day counts as a drop only if it has at least 10 epochs at -3 dB or lower AND more than the station maximum in its own reference week (9-15 Dec). Defined after seeing the data (post hoc).",
+  "test": [
+   {
+    "raza_km": 50,
+    "set": "all stations",
+    "cu_nivel3": "5/58",
+    "fara_nivel3": "1/118",
+    "fisher_p": 0.02
+   },
+   {
+    "raza_km": 50,
+    "set": "without JPLM00USA (station artefact)",
+    "cu_nivel3": "2/52",
+    "fara_nivel3": "1/118",
+    "fisher_p": 0.22
+   },
+   {
+    "raza_km": 100,
+    "set": "all stations",
+    "cu_nivel3": "5/69",
+    "fara_nivel3": "1/107",
+    "fisher_p": 0.03
+   },
+   {
+    "raza_km": 100,
+    "set": "without JPLM00USA (station artefact)",
+    "cu_nivel3": "2/63",
+    "fara_nivel3": "1/107",
+    "fisher_p": 0.56
+   },
+   {
+    "raza_km": 150,
+    "set": "all stations",
+    "cu_nivel3": "5/80",
+    "fara_nivel3": "1/96",
+    "fisher_p": 0.09
+   },
+   {
+    "raza_km": 150,
+    "set": "without JPLM00USA (station artefact)",
+    "cu_nivel3": "2/74",
+    "fara_nivel3": "1/96",
+    "fisher_p": 0.58
+   },
+   {
+    "raza_km": 300,
+    "set": "all stations",
+    "cu_nivel3": "5/123",
+    "fara_nivel3": "1/53",
+    "fisher_p": 0.67
+   },
+   {
+    "raza_km": 300,
+    "set": "without JPLM00USA (station artefact)",
+    "cu_nivel3": "2/117",
+    "fara_nivel3": "1/53",
+    "fisher_p": 1.0
+   }
+  ],
+  "station_days_above_reference": [
+   {
+    "statie": "COST00ROU",
+    "data": "2026-12-20",
+    "epoci_3dB": 163,
+    "ref_max": 5
+   },
+   {
+    "statie": "ISTA00TUR",
+    "data": "2026-12-20",
+    "epoci_3dB": 18,
+    "ref_max": 16
+   },
+   {
+    "statie": "RIGA00LVA",
+    "data": "2026-12-17",
+    "epoci_3dB": 27,
+    "ref_max": 4
+   },
+   {
+    "statie": "JPLM00USA",
+    "data": "2026-12-16",
+    "epoci_3dB": 1979,
+    "ref_max": 1771
+   },
+   {
+    "statie": "JPLM00USA",
+    "data": "2026-12-17",
+    "epoci_3dB": 2283,
+    "ref_max": 1771
+   },
+   {
+    "statie": "JPLM00USA",
+    "data": "2026-12-18",
+    "epoci_3dB": 2101,
+    "ref_max": 1771
+   }
+  ]
+ },
+ "atribuire": "EUREF Permanent GNSS Network (EPN), RINEX data via ROB and BKG data centres, station data CC BY 4.0 (owners and DOIs in t1_statii.csv); International GNSS Service (IGS), data openly available without restriction, attribution required (Johnston, Riddell and Hausler 2017, Springer Handbook of GNSS, doi:10.1007/978-3-319-42928-1), via the BKG data centre."
 }

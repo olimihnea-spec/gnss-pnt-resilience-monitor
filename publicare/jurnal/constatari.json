@@ -256,6 +256,17 @@
    "source": "EPN COST00ROU and IGEO00MDA (CC BY 4.0); adsb.lol archives 14–16 and 19–21 Dec 2026 (ODbL), deleted after extraction",
    "status": "Measured – single event",
    "next": "Pre-specify 0–300 km as the primary test for future ground events; analyse the bearing of degraded aircraft in the first Constanța window; seek an explanation for the traffic dip."
+  },
+  {
+   "id": "F24",
+   "date": "2026-12-22",
+   "domain": "Air and ground",
+   "kind": "Measured",
+   "title": "Ground pilot extended to 14 IGS stations on five continents; direction of degraded aircraft at Constanța",
+   "finding": "Direction (Constanța, 20 Dec, first window 15:57–16:39 UTC; control day 21 Dec): the excess of degraded aircraft is clearest to the south of the station (25.8% of aircraft-minutes in the window versus 9.1% for the rest of the day and 8.6% at the same hours on the control day; 48% versus 11% of distinct aircraft), moderate to the south-west and absent to the west. The south-east is degraded on every day. There is almost no traffic to the north and east, so those directions cannot be assessed. This is a spread over several sectors, not a source location. Extension: 14 International GNSS Service stations were added (Dubai, Haifa, Bangkok, Tsukuba, Daejeon, North Caucasus, Washington area, Pasadena, northern California, São Paulo area, Bogotá; controls in central Australia, northern Canada and South Africa). Near the five US, Japanese and Brazilian stations, where PRII shows level-3 cells, the ground shows no drop on any day. Haifa shows the strongest L1-only signature found so far (10 Dec: GPS L1 −24.0 dB, Galileo E1 −20.4 dB, L2C, L5 and E5a unaffected; checked with a second script). Dubai drops on L1 and civil L2 together (the station records no L5), so its signature is not specific. JPL Pasadena drops on all frequencies almost every day, including its reference week, which points to the station rather than to interference; it is excluded from interpretation. Radius test: with all 32 stations the simple test appears strong (p < 0.01 at 50 km), but this is driven by stations that drop every day; with a station-adjusted indicator (defined after seeing the data) and without Pasadena there is no association (p = 0.22–1.0).",
+   "source": "EPN (CC BY 4.0); IGS via the BKG data centre (open data, attribution required; Johnston, Riddell and Hausler 2017, doi:10.1007/978-3-319-42928-1); adsb.lol archives 20–21 Dec 2026 (ODbL), deleted after extraction",
+   "status": "Measured – pilot",
+   "next": "Minute analysis of aircraft around Haifa on 10 Dec with control days; Daejeon lacks a reference week and Dubai lacks data after 17 Dec at BKG."
   }
  ]
 }

@@ -17,3 +17,17 @@ ACOR00ESP,Atlantic,martor,43.3644,-8.3989,Instituto Geografico Nacional de Espan
 VLN100IRL,Atlantic,martor,51.9396,-10.2417,Tailte Eireann (Ordnance Survey Ireland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-VLN100IRL
 MLHD00IRL,Atlantic,martor,55.3722,-7.3392,Tailte Eireann (Ordnance Survey Ireland),CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-MLHD00IRL
 HERS00GBR,English Channel,martor,50.8673,0.3363,NERC Space Geodesy Facility,CC-BY-4.0,https://doi.org/10.24414/ROB-EUREF-HERS00GBR
+DUBI00ARE,Persian Gulf (Dubai),zona,25.0023,55.4668,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+BSHM00ISR,Levant (Haifa),zona,32.779,35.023,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+CUSV00THA,Thailand (Bangkok),zona,13.7359,100.5339,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+TSKB00JPN,Japan (Tsukuba / Tokyo area),zona,36.1057,140.0875,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+DAEJ00KOR,Korea (Daejeon),zona,36.3994,127.3745,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+ZECK00RUS,North Caucasus,zona,43.7884,41.5651,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+GODE00USA,USA east (Washington area),zona,39.0217,-76.8268,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+JPLM00USA,USA west (Los Angeles area),zona,34.2048,-118.1732,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+QUIN00USA,USA west (northern California),zona,39.9746,-120.9444,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+CHPI00BRA,Brazil (Sao Paulo area),zona,-22.6871,-44.9852,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+BOGT00COL,Colombia (Bogota),zona,4.6401,-74.0809,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+ALIC00AUS,Central Australia,martor,-23.6701,133.8855,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+YELL00CAN,Northern Canada,martor,62.4809,-114.4807,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,
+HRAO00ZAF,South Africa,martor,-25.8901,27.687,IGS station (operator in the IGS station log),IGS open data: use without restriction; attribution to IGS and data providers required,

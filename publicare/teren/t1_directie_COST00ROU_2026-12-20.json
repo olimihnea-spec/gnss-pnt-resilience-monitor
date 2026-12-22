@@ -1,0 +1,34 @@
+{
+ "station_lat": 44.1615,
+ "station_lon": 28.6575,
+ "date": "2026-12-20",
+ "control_date": "2026-12-21",
+ "window_utc": "15:57-16:39",
+ "note": "Spatial distribution of degraded aircraft relative to the station; no source position is estimated. Sectors with fewer than 10 distinct aircraft in the window or on the control day are not shown.",
+ "sectors": {
+  "S": {
+   "window": 0.258,
+   "rest_of_day": 0.091,
+   "control_same_hours": 0.086,
+   "aircraft_in_window": 54
+  },
+  "SW": {
+   "window": 0.232,
+   "rest_of_day": 0.055,
+   "control_same_hours": 0.075,
+   "aircraft_in_window": 44
+  },
+  "W": {
+   "window": 0.142,
+   "rest_of_day": 0.068,
+   "control_same_hours": 0.126,
+   "aircraft_in_window": 71
+  }
+ },
+ "degraded_distance_km_quartiles": [
+  159,
+  197,
+  269
+ ],
+ "reading": "The excess is clearest to the south (aircraft-minutes 25.8% degraded in the window versus 9.1% for the rest of the day and 8.6% at the same hours on the control day; by distinct aircraft 48% versus 11%) and moderate to the south-west (23.2% versus 5.5% and 7.5%, but only 26% versus 19% by distinct aircraft). To the west the window share (14.2%) is close to the control day (12.6%). The south-east is degraded on every day (above 50%), so the window adds nothing there. There is almost no air traffic to the north and east of the station (closed or empty airspace), so nothing can be said about those directions. Degraded aircraft in the window were mostly 160-270 km from the station. This is a spread over several sectors, not a single direction, and it is not a source location."
+}
