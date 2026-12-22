@@ -1,0 +1,142 @@
+{
+ "station": "COST00ROU",
+ "date": "2026-12-20",
+ "ground_event_minutes": 80,
+ "windows_utc": [
+  "15:57-16:39",
+  "19:32-19:34",
+  "19:38-20:09"
+ ],
+ "reference_days": "2026-12-09..15",
+ "permutation": "2000 circular shifts of the ground-event mask (60-1380 min)",
+ "sets": {
+  "0-300 km, all altitudes": {
+   "aircraft_minutes_in_event": 1855,
+   "degraded_share_in_event": 0.1639,
+   "degraded_share_outside": 0.0835,
+   "p_higher_in_event": 0.045,
+   "p_lower_in_event": 0.955
+  },
+  "0-100 km": {
+   "aircraft_minutes_in_event": 41,
+   "degraded_share_in_event": 0.6829,
+   "degraded_share_outside": 0.325,
+   "p_higher_in_event": 0.133,
+   "p_lower_in_event": 0.868
+  },
+  "100-200 km": {
+   "aircraft_minutes_in_event": 266,
+   "degraded_share_in_event": 0.5,
+   "degraded_share_outside": 0.1283,
+   "p_higher_in_event": 0.0,
+   "p_lower_in_event": 1.0
+  },
+  "200-300 km": {
+   "aircraft_minutes_in_event": 1583,
+   "degraded_share_in_event": 0.0967,
+   "degraded_share_outside": 0.047,
+   "p_higher_in_event": 0.011,
+   "p_lower_in_event": 0.989
+  },
+  "below 10,000 ft, 0-100 km": {
+   "aircraft_minutes_in_event": 0,
+   "degraded_share_in_event": 0.0,
+   "degraded_share_outside": 0.0,
+   "p_higher_in_event": 1.0,
+   "p_lower_in_event": 1.0
+  },
+  "above 25,000 ft, 0-300 km": {
+   "aircraft_minutes_in_event": 1075,
+   "degraded_share_in_event": 0.2502,
+   "degraded_share_outside": 0.0973,
+   "p_higher_in_event": 0.01,
+   "p_lower_in_event": 0.99
+  }
+ },
+ "cross_correlation_lag0": -0.142,
+ "cross_correlation_max": {
+  "lag_min": -15,
+  "r": -0.224
+ },
+ "control_days": {
+  "note": "Same UTC windows (ground mask of 20 Dec) applied to aircraft on other days; ratio = degraded share inside / outside windows",
+  "2026-12-19": {
+   "0-300 km": {
+    "ratio": 0.74,
+    "p_higher": 0.703
+   },
+   "100-200 km": {
+    "ratio": 0.79,
+    "p_higher": 0.643
+   },
+   "above 25,000 ft": {
+    "ratio": 0.81,
+    "p_higher": 0.618
+   }
+  },
+  "2026-12-20": {
+   "0-300 km": {
+    "ratio": 1.95,
+    "p_higher": 0.033
+   },
+   "100-200 km": {
+    "ratio": 3.85,
+    "p_higher": 0.0
+   },
+   "above 25,000 ft": {
+    "ratio": 2.55,
+    "p_higher": 0.006
+   }
+  },
+  "2026-12-21": {
+   "0-300 km": {
+    "ratio": 0.94,
+    "p_higher": 0.519
+   },
+   "100-200 km": {
+    "ratio": 0.72,
+    "p_higher": 0.621
+   },
+   "above 25,000 ft": {
+    "ratio": 0.88,
+    "p_higher": 0.514
+   }
+  }
+ },
+ "alternative_indicator_NIC_below_7": {
+  "0-300 km": {
+   "in": 0.192,
+   "out": 0.103,
+   "p_higher": 0.013
+  },
+  "100-200 km": {
+   "in": 0.526,
+   "out": 0.151,
+   "p_higher": 0.0
+  },
+  "above 25,000 ft": {
+   "in": 0.277,
+   "out": 0.119,
+   "p_higher": 0.004
+  }
+ },
+ "by_window_degraded_share": {
+  "15:57-16:39": {
+   "0-300 km": 0.236,
+   "100-200 km": 0.685
+  },
+  "19:00-19:31 (before)": {
+   "0-300 km": 0.03,
+   "100-200 km": 0.031
+  },
+  "19:32-20:09": {
+   "0-300 km": 0.039,
+   "100-200 km": 0.098
+  },
+  "20:10-20:45 (after)": {
+   "0-300 km": 0.109,
+   "100-200 km": 0.521
+  }
+ },
+ "caveat": "One event at one station; aircraft-minutes counted per minute with NACp known; permutation p-values are not corrected for the several distance/altitude sets tested; NIC and NACp are related indicators, so the NIC check is not fully independent."
+}

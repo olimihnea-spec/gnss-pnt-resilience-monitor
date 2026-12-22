@@ -1,6 +1,6 @@
 # Aplicatia web: GNSS Interference & PNT Resilience Monitor (citeste doar folderul publicare/)
 # Trei straturi separate, alese din bara laterala: ADS-B PRII v1 (referinta), ADS-B PRII v2 (experimental), AIS maritim (pilot).
-import os,json,pandas as pd,streamlit as st,pydeck as pdk
+import os,glob,json,pandas as pd,streamlit as st,pydeck as pdk
 PUB=os.environ.get('PUBLICARE',os.path.join(os.path.dirname(__file__),'..','publicare'))
 st.set_page_config(page_title='GNSS Interference & PNT Resilience Monitor',layout='wide')
 def idx(sub): p=os.path.join(PUB,sub,'index_zile.json'); return json.load(open(p)) if os.path.exists(p) else []   # citit la fiecare afisare
@@ -154,7 +154,18 @@ elif strat==STRAT[5]:
         initial_view_state=pdk.ViewState(latitude=50,longitude=15,zoom=3),map_style=None,
         tooltip={'text':'{statie} ({regiune}, {rol})\nC/N0 drop epochs: {epoci_3dB}\nLongest episode: {cel_mai_lung_min} min\nPRII level-3 cells nearby: {n3}'}))
     st.caption('Grey = no drop; orange = short drop; red = at least 20 drop epochs (10 min).')
-    t1,t2,t3,t4=st.tabs(['Stations on this day','Events (frequency check)','Radius test','Data and licences'])
+    t1,t2,t5,t3,t4=st.tabs(['Stations on this day','Events (frequency check)','Minute analysis','Radius test','Data and licences'])
+    with t5:
+        for pm in sorted(glob.glob(os.path.join(b,'t1_minut_*.json'))):
+            Q=js(pm); st.subheader(f"{Q['station']} · {Q['date']} · ground windows (UTC): {', '.join(Q['windows_utc'])}")
+            if os.path.exists(pm[:-5]+'.png'): st.image(pm[:-5]+'.png',width='stretch')
+            st.markdown('Share of aircraft (with known NACp) reporting NACp < 8, inside versus outside the ground-drop windows; the p-value comes from 2,000 circular shifts of the ground-event mask.')
+            st.dataframe(pd.DataFrame(Q['sets']).T.rename(columns={'aircraft_minutes_in_event':'aircraft-minutes in windows','degraded_share_in_event':'degraded share in windows','degraded_share_outside':'degraded share outside','p_higher_in_event':'p (higher in windows)','p_lower_in_event':'p (lower in windows)'}),width='stretch')
+            st.markdown('**Control days** — the same UTC windows applied to aircraft on other days (ratio of degraded share inside to outside):')
+            cd={k:v for k,v in Q['control_days'].items() if k!='note'}
+            st.dataframe(pd.DataFrame({d:{s:f"{x['ratio']:.2f} (p={x['p_higher']:.3f})" for s,x in v.items()} for d,v in cd.items()}),width='stretch')
+            st.markdown('**By window** (degraded share):'); st.dataframe(pd.DataFrame(Q['by_window_degraded_share']).T,width='stretch')
+            st.caption(Q['caveat'])
     with t1:
         st.dataframe(d[['statie','regiune','rol','epoci_3dB','epoci_6dB','cel_mai_lung_min','p05_dB','compl_jos','n3',f'prii_min_{raza}km']].rename(columns={'statie':'station','regiune':'region','rol':'role',
             'epoci_3dB':'epochs ≤ −3 dB','epoci_6dB':'epochs ≤ −6 dB','cel_mai_lung_min':'longest episode (min)','p05_dB':'5th percentile (dB)','compl_jos':'tracking 10–20° elevation',

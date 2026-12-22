@@ -223,6 +223,17 @@
    "source": "EPN stations (ROB and BKG data centres), station data CC BY 4.0 with owners and DOIs listed in the ground-station layer; IGS broadcast ephemerides (BKG); PRII v2 daily exports and local aircraft episode files",
    "status": "Measured – short period",
    "next": "Daily automatic extension to 30 days; check whether L1/L2-only events recur at Constanța and whether they line up in time with aircraft episodes at finer resolution; add the remaining stations for 20–21 Dec when published."
+  },
+  {
+   "id": "F21",
+   "date": "2026-12-22",
+   "domain": "Air and ground",
+   "kind": "Measured",
+   "title": "Minute-level analysis at Constanța, 20 Dec: aircraft degradation rises during the first ground window (corrects part of F20)",
+   "finding": "Correction to F20: its statement that aircraft showed no extra degradation during the ground windows was based on a coarse measure (episode starts per 30 min). Counting, minute by minute, the share of aircraft with known NACp that report NACp < 8 changes the picture. Within 300 km the share was 16.4% inside the ground-drop windows versus 8.4% outside (permutation p = 0.03–0.05); at 100–200 km 50.0% versus 12.8% (p < 0.001); above 25,000 ft 25.0% versus 9.7% (p = 0.01). NIC < 7 gives the same pattern (19.2% versus 10.3%, p = 0.013), though NIC and NACp are related. Control days: the same UTC windows on 19 and 21 Dec show no excess (ratios 0.72–0.94, p 0.51–0.70), so the coincidence is specific to 20 Dec and not a time-of-day effect. The effect comes almost entirely from the first window (15:57–16:39 UTC: 68.5% degraded at 100–200 km). During the second window (19:32–20:09) aircraft were not degraded (9.8%); degradation rose just after it (20:10–20:45, 52.1%, small sample). Aircraft degradation peaks at about 13:00 and 23:30 UTC had no ground counterpart. One event at one station; p-values not corrected for the several sets tested.",
+   "source": "EPN station COST00ROU (CC BY 4.0); adsb.lol daily archives 19–21 Dec 2026 (ODbL), re-downloaded for this analysis and deleted after extraction",
+   "status": "Measured – single event",
+   "next": "Repeat the minute analysis for every new L1/L2-only ground event (Chișinău 15 Dec first); look at the direction of the degraded aircraft at 100–200 km; keep the result as a case study, not a general finding, until more events accumulate."
   }
  ]
 }
