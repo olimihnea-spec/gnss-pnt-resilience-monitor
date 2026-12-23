@@ -1,38 +1,73 @@
 # s07: raport zilnic redactat de Claude Code (neinteractiv) DOAR din faptele calculate; verifica apoi ca fiecare
 #      numar din raport exista in fapte. Daca Claude esueaza -> raport din sablon.
 # Utilizare: python -P s07_raport_claude.py ZI dir_publicare [en|ro]
-import sys,os,json,re,subprocess,pandas as pd
-zi,pub=sys.argv[1],sys.argv[2]; L=sys.argv[3] if len(sys.argv)>3 else 'en'
-s=json.load(open(os.path.join(pub,'zile',f'{zi}_sumar.json'),encoding='utf-8'))
-d=pd.read_parquet(os.path.join(pub,'zile',f'{zi}.parquet'))
-top=d.dropna(subset=['PRII']).query('episoade_coroborate>0').sort_values('PRII').head(15)[['hex','banda','continent','avioane','PRII','I','T','R','episoade_coroborate','alerta']]
-zile=json.load(open(os.path.join(pub,'index_zile.json')))
-prev=[z for z in zile if z<zi][-1:]; ps=json.load(open(os.path.join(pub,'zile',f'{prev[0]}_sumar.json'),encoding='utf-8')) if prev else None
-SRC=("EASA-EUROCONTROL GNSS RFI Action Plan, ed. 1.0 (2026): p.17 'Today real-time GNSS interference monitoring tools are unavailable, leading to delayed awareness of GNSS RFI.'; "
-     "p.17 'Harmonized criteria determine interference start/end'; p.11 action 'Development of minimum requirements for GNSS interference monitoring tools.'; "
-     "p.15 action 'Upgrade aircraft navigation systems to detect, report and recover from spoofing and jamming.'; "
-     "ICAO GNSS RFI Roadmap, long-term actions: C-PNT 'complementary performance monitoring'; DFMC initial operational introduction '2032 - 2035 timeframe'.")
-fapte=json.dumps({'zi':zi,'prag_PRII_degradare':0.9,'sumar':s,'sumar_ziua_anterioara':ps,'celule_cele_mai_afectate':top.round(3).to_dict('records')},ensure_ascii=False,default=float)
-lang='English' if L=='en' else 'Romanian'
-prompt=f"""You write the daily report of a research platform that monitors GNSS interference affecting civil aviation from crowdsourced ADS-B data (adsb.lol, ODbL), using the PNT Recovery and Integrity Index (PRII = geometric mean of position integrity I, temporal consistency T and recovery R; 1 = no degradation).
+# Apelat de: ruleaza_zilnic.py
+import sys, os, json, re, subprocess, pandas as pd
+
+zi, pub = sys.argv[1], sys.argv[2]
+L = sys.argv[3] if len(sys.argv) > 3 else "en"
+s = json.load(open(os.path.join(pub, "zile", f"{zi}_sumar.json"), encoding="utf-8"))
+d = pd.read_parquet(os.path.join(pub, "zile", f"{zi}.parquet"))
+top = (
+    d.dropna(subset=["PRII"])
+    .query("episoade_coroborate>0")
+    .sort_values("PRII")
+    .head(15)[["hex", "banda", "continent", "avioane", "PRII", "I", "T", "R", "episoade_coroborate", "alerta"]]
+)
+zile = json.load(open(os.path.join(pub, "index_zile.json")))
+prev = [z for z in zile if z < zi][-1:]
+ps = json.load(open(os.path.join(pub, "zile", f"{prev[0]}_sumar.json"), encoding="utf-8")) if prev else None
+SRC = (
+    "EASA-EUROCONTROL GNSS RFI Action Plan, ed. 1.0 (2026): p.17 'Today real-time GNSS interference monitoring tools are unavailable, leading to delayed awareness of GNSS RFI.'; "
+    "p.17 'Harmonized criteria determine interference start/end'; p.11 action 'Development of minimum requirements for GNSS interference monitoring tools.'; "
+    "p.15 action 'Upgrade aircraft navigation systems to detect, report and recover from spoofing and jamming.'; "
+    "ICAO GNSS RFI Roadmap, long-term actions: C-PNT 'complementary performance monitoring'; DFMC initial operational introduction '2032 - 2035 timeframe'."
+)
+fapte = json.dumps(
+    {
+        "zi": zi,
+        "prag_PRII_degradare": 0.9,
+        "sumar": s,
+        "sumar_ziua_anterioara": ps,
+        "celule_cele_mai_afectate": top.round(3).to_dict("records"),
+    },
+    ensure_ascii=False,
+    default=float,
+)
+lang = "English" if L == "en" else "Romanian"
+prompt = f"""You write the daily report of a research platform that monitors GNSS interference affecting civil aviation from crowdsourced ADS-B data (adsb.lol, ODbL), using the PNT Recovery and Integrity Index (PRII = geometric mean of position integrity I, temporal consistency T and recovery R; 1 = no degradation).
 STRICT RULES: write in {lang}; use ONLY numbers that appear in FACTS (copy them exactly, no rounding, no new calculations, no percentages you compute yourself); call events 'possible GNSS interference', never confirmed jamming or spoofing; do not attribute causes, countries or actors; do not name aircraft; neutral, humble tone; recommendations only from SOURCES, quoting them with page; mention that GPSJAM is an independent reference, not ground truth; if the history is short, say that trends cannot yet be assessed.
 STRUCTURE (Markdown, max 450 words): # Daily GNSS interference report – {zi}; ## Key figures; ## Most affected areas (continent, altitude band, PRII); ## Comparison with GPSJAM; ## Evolution; ## Relevance for operations (from SOURCES only); ## Limitations.
 FACTS: {fapte}
 SOURCES: {SRC}
 Output only the report."""
-out=os.path.join(pub,'rapoarte'); os.makedirs(out,exist_ok=True)
-txt=None
+out = os.path.join(pub, "rapoarte")
+os.makedirs(out, exist_ok=True)
+txt = None
 try:
-    r=subprocess.run(['claude','-p','Write the report exactly as instructed in the input.'],input=prompt,capture_output=True,text=True,encoding='utf-8',timeout=600)
-    if r.returncode==0 and r.stdout.strip().startswith('#'): txt=r.stdout.strip()
-    else: print('claude a esuat:',r.returncode,r.stderr[:300])
-except Exception as e: print('claude indisponibil:',e)
-sursa='Claude Code'
+    r = subprocess.run(
+        ["claude", "-p", "Write the report exactly as instructed in the input."],
+        input=prompt,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=600,
+    )
+    if r.returncode == 0 and r.stdout.strip().startswith("#"):
+        txt = r.stdout.strip()
+    else:
+        print("claude a esuat:", r.returncode, r.stderr[:300])
+except Exception as e:
+    print("claude indisponibil:", e)
+sursa = "Claude Code"
 if txt is None:
-    sursa='sablon'; txt=f"# Daily GNSS interference report – {zi}\n\nCells with PRII: {s['hex_banda_cu_PRII']}; episodes: {s['episoade']}; corroborated: {s['episoade_coroborate']}; AUC vs GPSJAM: {s['AUC_PRII_vs_GPSJam']}.\n"
+    sursa = "sablon"
+    txt = f"# Daily GNSS interference report – {zi}\n\nCells with PRII: {s['hex_banda_cu_PRII']}; episodes: {s['episoade']}; corroborated: {s['episoade_coroborate']}; AUC vs GPSJAM: {s['AUC_PRII_vs_GPSJam']}.\n"
 # verificare: fiecare numar din raport trebuie sa existe in fapte (normalizat)
-norm=lambda t:set(x.rstrip('0').rstrip('.') if '.' in x else x for x in re.findall(r'\d+(?:\.\d+)?',t.replace(',','')))
-lipsa=sorted(norm(txt)-norm(fapte+SRC+zi)-{str(i) for i in range(0,13)})
-txt+=f"\n\n---\n*Generated by: {sursa}. Number check: {'all numbers found in the computed facts' if not lipsa else 'NOT FOUND in facts: '+', '.join(lipsa)}. Data: adsb.lol (ODbL); reference: GPSJAM.*\n"
-open(os.path.join(out,f'{zi}_{L}.md'),'w',encoding='utf-8').write(txt)
-print(sursa,'| numere negasite:',lipsa)
+norm = lambda t: set(
+    x.rstrip("0").rstrip(".") if "." in x else x for x in re.findall(r"\d+(?:\.\d+)?", t.replace(",", ""))
+)
+lipsa = sorted(norm(txt) - norm(fapte + SRC + zi) - {str(i) for i in range(0, 13)})
+txt += f"\n\n---\n*Generated by: {sursa}. Number check: {'all numbers found in the computed facts' if not lipsa else 'NOT FOUND in facts: '+', '.join(lipsa)}. Data: adsb.lol (ODbL); reference: GPSJAM.*\n"
+open(os.path.join(out, f"{zi}_{L}.md"), "w", encoding="utf-8").write(txt)
+print(sursa, "| numere negasite:", lipsa)

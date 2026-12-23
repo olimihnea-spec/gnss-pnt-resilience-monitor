@@ -31,6 +31,7 @@ rezultate = []
 
 def test(nume):
     """Decorator: ruleaza functia, noteaza ok / pica / sarit."""
+
     def inveleste(functie):
         try:
             detaliu = functie()
@@ -38,6 +39,7 @@ def test(nume):
         except Exception:
             rezultate.append(dict(name=nume, ok=False, detail=traceback.format_exc()[-400:]))
         return functie
+
     return inveleste
 
 
@@ -63,20 +65,29 @@ def director_sintetic(rezultat_auto=None, status_auto="Automatic study", candida
     for k in range(8, 0, -1):  # 8 zile ADS-B; ultima are un salt mare in Europa
         zi = str(AZI - dt.timedelta(days=k))
         n = 300 if k == 1 else 100
-        scrie_json(os.path.join(d, "zile", f"{zi}_sumar.json"),
-                   dict(zi=zi, continente=[dict(continent="Europe", celule_PRII_sub_0_9=n)]))
+        scrie_json(
+            os.path.join(d, "zile", f"{zi}_sumar.json"),
+            dict(zi=zi, continente=[dict(continent="Europe", celule_PRII_sub_0_9=n)]),
+        )
     os.makedirs(os.path.join(d, "teren", "auto"))
-    pd.DataFrame(columns=["statie", "data", "semnatura"]).to_csv(os.path.join(d, "teren", "t1_evenimente.csv"), index=False)
+    pd.DataFrame(columns=["statie", "data", "semnatura"]).to_csv(
+        os.path.join(d, "teren", "t1_evenimente.csv"), index=False
+    )
     ieri = str(AZI - dt.timedelta(days=1))
     if rezultat_auto:
-        scrie_json(os.path.join(d, "teren", "auto", "x.json"),
-                   dict(station="TEST00XXX", date=ieri, result=rezultat_auto, status=status_auto))
+        scrie_json(
+            os.path.join(d, "teren", "auto", "x.json"),
+            dict(station="TEST00XXX", date=ieri, result=rezultat_auto, status=status_auto),
+        )
     if candidat:
-        scrie_json(os.path.join(d, "model", "terestru_ultima.json"),
-                   dict(new_candidates_not_in_event_list=[f"TEST00XXX {ieri}"]))
+        scrie_json(
+            os.path.join(d, "model", "terestru_ultima.json"),
+            dict(new_candidates_not_in_event_list=[f"TEST00XXX {ieri}"]),
+        )
         if respins:
             pd.DataFrame([dict(statie="TEST00XXX", data=ieri, verdict="rejected", motiv="test")]).to_csv(
-                os.path.join(d, "teren", "candidati_verificati.csv"), index=False)
+                os.path.join(d, "teren", "candidati_verificati.csv"), index=False
+            )
     return d
 
 
@@ -95,8 +106,9 @@ def _():
 
 @test("alarme: analiza retrospectiva NU aprinde rosu")
 def _():
-    niv = ruleaza_alarme(director_sintetic(rezultat_auto="air-ground association (to test)",
-                                           status_auto="Retrospective check"))
+    niv = ruleaza_alarme(
+        director_sintetic(rezultat_auto="air-ground association (to test)", status_auto="Retrospective check")
+    )
     assert niv["terrestrial"] != "red", niv
 
 
@@ -112,6 +124,7 @@ def _():
         return "sarit: RINEX ziua 344 nu mai exista local"
     sys.path.insert(0, os.path.join(RADACINA, "studiu_teren", "scripturi"))
     from masca_sol import masca
+
     minute = int(masca("BSHM00ISR", 344)[0].sum())
     assert minute == 604, minute
     return f"{minute} minute"
@@ -121,12 +134,22 @@ def _():
 def _():
     sys.path.insert(0, os.path.join(RADACINA, "studiu_model"))
     from md01_caracteristici import CAR, carac
+
     t0 = pd.Timestamp("2026-12-01", tz="UTC").timestamp()
     rng = np.random.default_rng(0)
     n = 400
-    P = pd.DataFrame(dict(av=rng.integers(0, 20, n).astype(str), t=t0 + rng.uniform(0, 600, n),
-                          dist_km=rng.uniform(0, 300, n), alt_ft=30000.0, nac=9.0, nic=8.0,
-                          lat=45 + rng.normal(0, 0.1, n), lon=25 + rng.normal(0, 0.1, n)))
+    P = pd.DataFrame(
+        dict(
+            av=rng.integers(0, 20, n).astype(str),
+            t=t0 + rng.uniform(0, 600, n),
+            dist_km=rng.uniform(0, 300, n),
+            alt_ft=30000.0,
+            nac=9.0,
+            nic=8.0,
+            lat=45 + rng.normal(0, 0.1, n),
+            lon=25 + rng.normal(0, 0.1, n),
+        )
+    )
     C = carac(P, t0, [0])
     assert set(CAR) <= set(C.columns), C.columns
     assert len(C) == 1
@@ -143,7 +166,9 @@ def _():
             text = h.read()
         json.loads(text)
         assert "gmail" not in text.lower(), f
-    ids = [e["id"] for e in json.load(open(os.path.join(PUB, "jurnal", "constatari.json"), encoding="utf-8"))["entries"]]
+    ids = [
+        e["id"] for e in json.load(open(os.path.join(PUB, "jurnal", "constatari.json"), encoding="utf-8"))["entries"]
+    ]
     assert len(ids) == len(set(ids)), "ID-uri duplicate in jurnal"
 
 

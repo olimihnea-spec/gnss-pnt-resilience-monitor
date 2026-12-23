@@ -53,18 +53,28 @@ zile = json_sigur(os.path.join(PUB, "index_zile.json")) or []
 ultima_zi = max(zile) if zile else None
 proaspat = ultima_zi and (AZI - dt.date.fromisoformat(ultima_zi)).days <= 2
 jurnal_adsb = citeste(os.path.join(JURNALE["adsb"], f"{ultima_zi}.log")) if ultima_zi else ""
-verifica("ADS-B daily run (07:00)", proaspat and "GATA" in jurnal_adsb,
-         f"latest processed day {ultima_zi}; log finished: {'GATA' in jurnal_adsb}")
+verifica(
+    "ADS-B daily run (07:00)",
+    proaspat and "GATA" in jurnal_adsb,
+    f"latest processed day {ultima_zi}; log finished: {'GATA' in jurnal_adsb}",
+)
 
 # 2. AIS (08:30)
 jurnal_ais = citeste(os.path.join(JURNALE["ais"], f"ais_{AZI}.log"))
-verifica("AIS daily run (08:30)", "GATA" in jurnal_ais, "log of today finished" if "GATA" in jurnal_ais else "no finished log today")
+verifica(
+    "AIS daily run (08:30)",
+    "GATA" in jurnal_ais,
+    "log of today finished" if "GATA" in jurnal_ais else "no finished log today",
+)
 
 # 3. Statii (09:30): pasii rulati pana acum, fara cod de eroare
 jurnal_statii = citeste(os.path.join(JURNALE["statii"], f"{AZI}.log"))
 erori = re.findall(r"^\S+ (\S+\.py).* cod [1-9]", jurnal_statii, flags=re.M)
-verifica("Ground stations run (09:30)", jurnal_statii and not erori,
-         "all steps exit code 0" if jurnal_statii and not erori else f"failed steps: {erori or 'no log today'}")
+verifica(
+    "Ground stations run (09:30)",
+    jurnal_statii and not erori,
+    "all steps exit code 0" if jurnal_statii and not erori else f"failed steps: {erori or 'no log today'}",
+)
 
 # 4. Produse care trebuie sa fie de azi
 for nume, cale, camp in [
@@ -74,15 +84,26 @@ for nume, cale, camp in [
     ("Alarm lamps", os.path.join(PUB, "alarme.json"), "generated"),
 ]:
     d = json_sigur(cale)
-    verifica(nume, d.get(camp) == str(AZI) and d.get("status") != "error", f"last run {d.get(camp)}; status {str(d.get('status', ''))[:60]}")
+    verifica(
+        nume,
+        d.get(camp) == str(AZI) and d.get("status") != "error",
+        f"last run {d.get(camp)}; status {str(d.get('status', ''))[:60]}",
+    )
 
 teste = json_sigur(os.path.join(RADACINA, "jurnal_teste", "ultimul.json"))
 picate = [t["name"] for t in teste.get("tests", []) if not t["ok"]]
-verifica("Pre-publication tests", teste.get("run_date") == str(AZI) and teste.get("ok"),
-         f"{len(teste.get('tests', []))} tests, failed: {picate or 'none'}")
+verifica(
+    "Pre-publication tests",
+    teste.get("run_date") == str(AZI) and teste.get("ok"),
+    f"{len(teste.get('tests', []))} tests, failed: {picate or 'none'}",
+)
 
 copie = os.path.join(BACKUP, f"scripturi_{AZI}.zip")
-verifica("Script backup (local disk C:)", os.path.exists(copie), "backup of today present" if os.path.exists(copie) else "no backup today")
+verifica(
+    "Script backup (local disk C:)",
+    os.path.exists(copie),
+    "backup of today present" if os.path.exists(copie) else "no backup today",
+)
 
 # 5. Curatenie: jurnale mai vechi de 30 de zile
 limita = time.time() - 30 * 86400
@@ -94,8 +115,13 @@ for folder in JURNALE.values():
             sterse += 1
 
 nivel = "green" if all(v["ok"] for v in verificari) else "yellow"
-rezultat = dict(generated=str(AZI), level=nivel, checks=verificari, old_logs_removed=sterse,
-                note="Daily self-check of the processing chain on the author's computer. It shows whether the automatic runs worked, not whether there is interference.")
+rezultat = dict(
+    generated=str(AZI),
+    level=nivel,
+    checks=verificari,
+    old_logs_removed=sterse,
+    note="Daily self-check of the processing chain on the author's computer. It shows whether the automatic runs worked, not whether there is interference.",
+)
 with open(os.path.join(PUB, "sanatate.json"), "w", encoding="utf-8") as f:
     json.dump(rezultat, f, ensure_ascii=False, indent=1)
 print(nivel, [v["name"] for v in verificari if not v["ok"]])
