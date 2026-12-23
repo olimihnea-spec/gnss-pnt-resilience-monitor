@@ -72,6 +72,9 @@ The thresholds are deliberately conservative relative to the exploratory values.
 - Per-station normalisation and the station-day split were chosen for the new multi-station data.
 - The minimum sample was raised from 60 bins, 4 station-days and 2 stations to 100, 10 and 3. Reason: a mechanical test of the code on the already-known pilot days gave confidence intervals that were too wide with only 2–3 test station-days. The pilot outputs seen in that test are not confirmatory.
 
+## 6a. Amendment before any data (23 December 2026, 23:05 local time, 21:05 UTC)
+While preparing the OSF deposit, we noticed that the daily aerial model report (md10) also published alarm rates on new event bins. One of those is essentially the H2 quantity, so we would have seen outcomes during collection. md10 now computes nothing on event bins; it reports counts and false alarms on clean bins only. Its SHA-256 below is updated. No confirmatory data existed at the time of this amendment.
+
 ## 7. Deviations and reporting
 - Any change after this date is recorded as a dated deviation with its reason, and the pre-registered analysis is also reported.
 - All results will be published on the platform and in the manuscript, whether supported, not supported or inconclusive.
@@ -81,7 +84,7 @@ The thresholds are deliberately conservative relative to the exploratory values.
 | SHA-256 | File |
 |---|---|
 | af6eb230fb148fba7eb80bf12f660c77a355ce19c3ae17c30aa3b90c14f35c4d | `studiu_model/md13_confirmare_m4.py` |
-| ff2d474fbdc8a578cd48bbcdaa19b86bc8c0e52adc6aa5a8a2684d36633f1326 | `studiu_model/md10_invatare_zilnica.py` |
+| 8c050954838e1d76baa2e0efce0f67912163afe6de31546610b40f1b5ac752b1 | `studiu_model/md10_invatare_zilnica.py` |
 | b3587a67e3004fa3dbe948d51c47a72abe7b51462b36fb974de57e0db1191c30 | `studiu_model/md01_caracteristici.py` |
 | a5e5882a00e4a16f564bb04d9eb6d2d4ef68742ede2e2da9c5736e869e2b2baf | `studiu_teren/scripturi/masca_sol.py` |
 | 2560e1fd5a5ee15bf8d28969fde2f61547ae0be4164c024d1b2db814e936732c | `studiu_teren/scripturi/m05_puncte_statii.py` |
