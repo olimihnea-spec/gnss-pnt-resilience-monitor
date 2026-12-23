@@ -396,9 +396,9 @@
    "kind": "Design",
    "title": "Pre-registration of the confirmatory test for the two-layer method (M4), frozen before the data",
    "finding": "Three hypotheses about the method are fixed before any confirmatory data exist (data days from 24 Dec 2026). H1: the activation-based supervised detector reports a model fault on real interference in at least 30% of cases. H2: ICAC reports at most 10% false model alarms on real interference and detects at least 50% of output-corrupting weight faults. H3: the input monitor plus canary is correct on four classes in at least 75% of cases. The analysis runs once, when there are at least 100 event bins from 10 station-days at 3 stations, or after 31 Mar 2027. Verdicts use 95% bootstrap intervals over station-days. The code is frozen by SHA-256 and checked daily. Exploratory entries F27-F33 generated the hypotheses and are not evidence for them. All outcomes will be reported.",
-   "source": "Methods and design tab, 04_preregistration_M4.md; daily counts in publicare/model/m4_confirmare_stare.json",
+   "source": "Methods and design tab, 04_preregistration_M4.md; daily counts in publicare/model/m4_confirmare_stare.json; OSF Registries https://osf.io/ky67d (submitted 23 Dec 2026, 21:45 UTC; public visibility and DOI pending approval)",
    "status": "Pre-registered – collecting data",
-   "next": "Deposit the identical text on OSF Registries (author); analysis runs automatically when the minimum is reached."
+   "next": "DOI to be added when OSF makes the registration public; the analysis runs automatically when the minimum is reached."
   }
  ]
 }
