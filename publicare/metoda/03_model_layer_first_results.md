@@ -98,3 +98,11 @@ Lowest-bit and middle-bit flips never raised false alarms above 2.7%.
   - int8 quantisation caps by construction how large a corrupted weight can become.
 - Faults in activations or input memory were not tested.
 - The 5% harm threshold is our own choice. A stricter one would end the robust range earlier.
+
+## Note after the literature check, 23 December 2026
+
+Separating input faults from hardware faults is not new. Geissler et al. (SAFECOMP 2023, doi:10.1007/978-3-031-40923-3_7) do it with a single supervised detector on activation quantiles. Their category precision is above 95%.
+
+Our finding that the activation residual mixed the two layers (44.6%) therefore applies only to our unsupervised residual monitor on this small int8 autoencoder. It must not be read as a general statement about activation-based monitors.
+
+The canary is a known form of online self-test, and int8 robustness is consistent with Hong et al. (2019). See research log F30.

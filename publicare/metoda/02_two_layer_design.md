@@ -111,3 +111,12 @@ It is trained on clean hours: reference-week hours with no ground event.
 | 5 | Validation, 2×2 matrix, report | ~1 week |
 
 No new equipment or licences are needed.
+
+## Note, 23 December 2026 (after the design was fixed)
+
+The literature named in C4 was reviewed the same day; see research log F30. Separating input faults from weight faults has already been done with activation statistics (Geissler et al., SAFECOMP 2023). The design itself is unchanged.
+
+The proposed contribution is narrowed to three points:
+- real interference labels confirmed by ground stations;
+- separation without training on labelled fault types;
+- corrupted models raising false interference alarms.

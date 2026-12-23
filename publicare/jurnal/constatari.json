@@ -286,9 +286,9 @@
    "kind": "Literature",
    "title": "Silent degradation also affects on-board AI models: a parallel, not evidence",
    "finding": "Ma and Bloom (arXiv preprint, Oct 2026) study quantized neural networks whose stored weights are corrupted by bit flips from high-energy particles, so that performance degrades while the model keeps producing outputs. Their runtime method ('Projection Healing') concentrates undamaged weights and activations in a low-rank subspace, reconstructs flagged corrupted coordinates, and extends the operational scrub interval by a median of 2.04x at +5% RMSE on six regression benchmarks (SECDED ECC: 1.62x). The parallel with this platform is conceptual: a system that looks healthy from inside can be degraded, so integrity should be monitored rather than assumed. PRII monitors the GNSS signal layer from outside; their method monitors the model layer from inside. A two-layer integrity hypothesis (signal plus model, each with its own indicator) is noted as a framing only.",
-   "source": "Ma P.X., Bloom J.S. (2026), A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals, arXiv:2610.27621 (preprint, not peer-reviewed; CC0)",
+   "source": "Ma P.X., Bloom J.S. (2026), A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals, arXiv:2610.27621 (preprint, not peer-reviewed; CC0). Affiliation checked on 23 Dec 2026 in the HTML and PDF versions: Department of Astronomy, University of California, Berkeley.",
    "status": "Noted – framing, not validation",
-   "next": "No data on this platform test the model layer. Before any manuscript use: read the full text, check peer-reviewed status and affiliations, and design a test in which both layers are measured on the same system."
+   "next": "Affiliation verified (23 Dec). The paper injects faults into INT8 weights and biases only and uses no reference-input (canary) test. Peer-reviewed status still pending. See F30 for related literature."
   },
   {
    "id": "F27",
@@ -322,6 +322,17 @@
    "source": "Platform computation (Methods and design tab, 03, update of 23 Dec evening)",
    "status": "Measured – exploratory simulation",
    "next": "Repeat with a larger model and a float32 version; test fault accumulation over time; review the fault-injection literature."
+  },
+  {
+   "id": "F30",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Separating input faults from hardware faults is not new; the model-layer reading of F28 is narrowed",
+   "finding": "Geissler et al. (SAFECOMP 2023) already separate input faults (noise, blur, contrast) from memory bit flips (FP32 weights and activations) with a single supervised detector built on activation quantiles from two layers of image CNNs. They report category precision above 95% and recall above 94%: hardware faults shift a few activations strongly, input faults shift many slightly. The F28 result that an activation monitor mixed the two layers (44.6%) therefore holds only for our unsupervised residual monitor on a small int8 tanh autoencoder; it is not a general statement. Related background confirmed: a single bit flip can destroy FP32 models while quantisation sharply reduces the share of vulnerable parameters (Hong et al. 2019); fault-injection frameworks are established (Reagen et al. 2018); accumulated faults in quantised networks are studied (Guimarães et al. 2026, preprint); online self-tests with stored reference responses exist, so our canary is a known practice. What may remain new, to be confirmed by a wider search: real interference labels confirmed independently by ground stations; separation without training on labelled fault types; and the observation that a corrupted model raises false interference alarms.",
+   "source": "Geissler F., Qutub S., Paulitsch M., Pattabiraman K. (2023), SAFECOMP 2023, LNCS 14181, doi:10.1007/978-3-031-40923-3_7 (arXiv:2310.20349); Hong S. et al. (2019), Terminal Brain Damage, USENIX Security, arXiv:1906.01017; Reagen B. et al. (2018), Ares, DAC, doi:10.1145/3195970.3195997; Guimarães N. et al. (2026), SPINE, arXiv:2606.19526 (preprint); online self-test with test images, Politecnico di Torino, ETS 2023 (authors to be checked)",
+   "status": "Accepted",
+   "next": "Cite these works in the positioning; compare our monitors with an activation-quantile detector of the Geissler type on the same data; wider search before any manuscript."
   }
  ]
 }
