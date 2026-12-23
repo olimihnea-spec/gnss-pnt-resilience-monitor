@@ -289,6 +289,17 @@
    "source": "Ma P.X., Bloom J.S. (2026), A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals, arXiv:2610.27621 (preprint, not peer-reviewed; CC0)",
    "status": "Noted – framing, not validation",
    "next": "No data on this platform test the model layer. Before any manuscript use: read the full text, check peer-reviewed status and affiliations, and design a test in which both layers are measured on the same system."
+  },
+  {
+   "id": "F27",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Design",
+   "title": "Two-layer integrity design (signal plus model) fixed before any experiment",
+   "finding": "A design was written and published before any experiment: one monitor for the GNSS signal layer (PRII and the ground controls) and separate monitors inside a small AI model that reads ADS-B features (an input monitor and a canary check on weights). Hypotheses: each layer needs its own monitor (H1); together they identify the faulty layer better than either alone (H2). Corrections against the first draft: the layers must be physically coupled (the model takes GNSS/ADS-B input), otherwise coincidence tests are empty by construction; no 'both must agree' rule, because the two faults differ; dose is reported by bit position as well as rate; dose-response curves are not new in themselves; the signal layer is validated against ground-confirmed events. Thresholds are calibrated at 1% false alarms on clean data; the H2 test is against chance (25%). The current signal-layer method and its main lesson (deep events make aircraft stop reporting, so NACp-based indicators understate them) are written up alongside.",
+   "source": "Platform design documents: Methods and design tab (publicare/metoda/01_current_method.md, 02_two_layer_design.md); framing from Ma and Bloom 2026, arXiv:2610.27621 (preprint)",
+   "status": "To test – pre-registered 23 Dec 2026",
+   "next": "Step 1: automatic study of each new L1-only or L1-loss ground event. Fault-injection literature to be reviewed before any manuscript."
   }
  ]
 }

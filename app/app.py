@@ -118,13 +118,19 @@ elif strat==STRAT[4]:
     if not os.path.exists(pj): st.warning('The research log is not published yet.'); st.stop()
     J=js(pj); E=pd.DataFrame(J['entries'])
     st.info(f"**Findings identified up to {pd.Timestamp(J['updated']):%d %B %Y}.** {J['note']} Study period started on {pd.Timestamp(J['period_start']):%d %B %Y}; planned review: {pd.Timestamp(J['planned_review']):%d %B %Y}.")
-    st.caption('“Measured” = computed on this platform; “Literature” = read in published papers or preprints (preprints are not peer-reviewed); “Context” = blogs, news, vendor or policy documents, kept for background only. Statuses are working assessments, not conclusions.')
+    st.caption('“Measured” = computed on this platform; “Literature” = read in published papers or preprints (preprints are not peer-reviewed); “Context” = blogs, news, vendor or policy documents, kept for background only. “Design” = a method fixed before its experiments are run (pre-registered by its commit date; see the Methods and design tab). Statuses are working assessments, not conclusions.')
     with st.sidebar:
         dom=st.multiselect('Domain',sorted(E.domain.unique()),default=sorted(E.domain.unique()))
         kd=st.multiselect('Kind',sorted(E.kind.unique()),default=sorted(E.kind.unique()))
     f=E[E.domain.isin(dom)&E.kind.isin(kd)]
     c=st.columns(3); c[0].metric('Findings',len(f)); c[1].metric('Measured on the platform',int((f.kind=='Measured').sum())); c[2].metric('To test',int(f.status.str.startswith('To test').sum()))
-    t1,t2=st.tabs(['Timeline','Table'])
+    t1,t2,t3=st.tabs(['Timeline','Table','Methods and design'])
+    with t3:
+        dm=os.path.join(PUB,'metoda'); fm=sorted(x for x in os.listdir(dm) if x.endswith('.md')) if os.path.isdir(dm) else []
+        if not fm: st.caption('No method documents published yet.')
+        for x in fm:
+            with st.expander(x[3:-3].replace('_',' ').capitalize(),expanded=x==fm[0]):
+                st.markdown(open(os.path.join(dm,x),encoding='utf-8').read())
     with t1:
         for d in sorted(f.date.unique(),reverse=True):
             st.subheader(f'{pd.Timestamp(d):%d %B %Y}')
