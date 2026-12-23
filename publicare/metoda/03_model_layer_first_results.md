@@ -134,3 +134,36 @@ The canary is a known form of online self-test, and int8 robustness is consisten
 - The canary is an extra test with stored reference outputs, not a monitor working on the same live information. The comparison is therefore between design choices, not between two equal detectors.
 - Only 37 real event bins entered the test half, and they were reused across scenarios. Bins from one event are autocorrelated, so the confidence intervals understate the uncertainty.
 - One model, two stations.
+
+## Repetition closer to the Geissler setting: larger ReLU network, FP32, exponent bit flips (23 December 2026)
+
+**Set-up:**
+- network: 6-64-32-4-32-64-6 with ReLU, 5,322 FP32 weights;
+- faults: 1–4 flips in high exponent bits 26–30;
+- as in Geissler et al., only faults that actually corrupt the output (SDC: more than 10% relative change on that input) are kept, and non-finite outputs (NaN/Inf, detected trivially; 6.5%) are excluded;
+- same scenarios and the same disjoint split between training and test.
+
+We also tested a check we propose here, called the input-conditioned activation check (ICAC). A regressor learns, from clean weights only, which activation quantiles a given input should produce, including inputs perturbed with noise. A weight fault is then the deviation that the input does not explain. The check needs no fault labels and no stored canary; its threshold is set at 1% false alarms.
+
+| Method | Correct (95% CI) | Signal layer | Weight faults detected | False "model" alarm, clean weights | …on real interference |
+|---|---|---|---|---|---|
+| Ours: input monitor + canary | 82.5% (79.7–85.3) | 82.5% | 100% | 0% | 0% |
+| Geissler-type (activation quantiles + supervised tree) | 55.3% (51.9–59.0) | 85.7% | 83.9% | 52.2% | 55.0% |
+| Geissler-type + input distance | 53.7% (50.0–57.2) | 86.5% | 84.2% | 55.7% | 63.5% |
+| **Proposed: input monitor + ICAC (no fault labels)** | 68.2% (64.8–71.7) | 82.5% | 65.2% (88% for bit 30) | **2.2%** | **4.5%** |
+| Ours: input monitor + activation residual | 45.5% | 82.5% | 33.9% | 26.0% | 52.0% |
+
+Without the SDC filter (all faults, many of them harmless), the Geissler-type detector reached 44.9% with 78.5% false "model" alarms, and the canary detected 89.8% of faults.
+
+**Reading, in our opinion:**
+- **The confusion found on the small int8 model persists in the setting closer to theirs.** On real interference, an activation-based supervised detector reports a weight fault in about half of the cases. Real interference and weight faults both shift the activations, and few labelled real events are available for training.
+- **ICAC removes most of this confusion without any fault labels:** 4.5% false model alarms on real interference, against 55%. It pays in sensitivity: it detects most flips of the highest exponent bit, but few flips of lower bits.
+- **The canary remains the most reliable check,** but it needs stored reference outputs and an extra inference.
+
+**Related work and novelty.** Predictive checks on neuron activations already exist: Amarnath and Chatterjee, arXiv:2210.05876, IEEE TCAD; to be read in full. What may be new is training the predictor on perturbed inputs, so that anomalous input is explained rather than read as a hardware fault. This is to be confirmed.
+
+**Limits:**
+- our reimplementation, on tabular ADS-B features rather than their image CNNs;
+- only 37 real event bins per half, autocorrelated;
+- ICAC was trained with Gaussian input perturbations only;
+- one network size.
