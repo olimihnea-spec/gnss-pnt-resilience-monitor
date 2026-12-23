@@ -41,7 +41,8 @@ def terestru():
     asoc = [a for a in A if a['result'].startswith('air-ground association') and 'Retrospective' not in a['status'] and recent(a['date'])]
     if asoc: return rez('red', 'Air and ground agree (automatic study, rule pre-registered): ' + '; '.join(f"{a['station']} {a['date']}" for a in asoc), max(a['date'] for a in asoc))
     L1 = E[E.semnatura.astype(str).str.startswith('doar L1') & E.data.map(recent)]
-    M = model('terestru_ultima.json'); cand = [c for c in M.get('new_candidates_not_in_event_list', []) if recent(c.split()[-1])]
+    pv = os.path.join(PUB, 'teren', 'candidati_verificati.csv'); rev = set((pd.read_csv(pv).statie + ' ' + pd.read_csv(pv).data).tolist()) if os.path.exists(pv) else set()
+    M = model('terestru_ultima.json'); cand = [c for c in M.get('new_candidates_not_in_event_list', []) if recent(c.split()[-1]) and c not in rev]   # candidatii verificati si respinsi nu mai aprind becul
     extra = (' Training model candidates (not in the rule-based list): ' + '; '.join(cand) + '.') if cand else ''
     if len(L1): return rez('yellow', 'L1-only signal drop at ground stations: ' + '; '.join(f'{r.statie} {r.data}' for r in L1.itertuples()) + '. Air-ground study pending.' + extra, str(L1.data.max()))
     if cand: return rez('yellow', 'Training model flags unusual station-days:' + extra[len(' Training model candidates (not in the rule-based list):'):], max(c.split()[-1] for c in cand))

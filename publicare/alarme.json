@@ -15,7 +15,7 @@
   },
   "terrestrial": {
    "level": "yellow",
-   "reason": "L1-only signal drop at ground stations: COST00ROU 2026-12-20. Air-ground study pending. Training model candidates (not in the rule-based list): ISTA00TUR 2026-12-20.",
+   "reason": "L1-only signal drop at ground stations: COST00ROU 2026-12-20. Air-ground study pending.",
    "data_day": "2026-12-20"
   }
  },

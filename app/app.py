@@ -42,6 +42,9 @@ with st.sidebar:
         pm=os.path.join(PUB,'model',{'aerial':'invatare_zilnica_ultima.json','maritime':'maritim_ultima.json','terrestrial':'terestru_ultima.json'}[DKEY[dom]])
         if os.path.exists(pm):
             with st.expander('Training model · latest run'): st.json(js(pm))
+        pv=os.path.join(PUB,'teren','candidati_verificati.csv')
+        if DKEY[dom]=='terrestrial' and os.path.exists(pv):
+            with st.expander('Model candidates checked by hand'): st.dataframe(pd.read_csv(pv),hide_index=True)
 LEGAL="""**Institutional framework.** This platform is a research study carried out at the "Constantin Brâncuși" University of Târgu Jiu, Romania. It is non-commercial academic research. Results and interpretations belong to the author and are not an official position of the University or of any other institution.
 
 **No endorsement.** The platform is not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO; their names are used only to cite data and sources.

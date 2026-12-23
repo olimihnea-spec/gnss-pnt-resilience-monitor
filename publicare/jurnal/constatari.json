@@ -377,6 +377,17 @@
    "source": "Platform computation (alarme.json, publicare/model)",
    "status": "To test – runs daily from 24 Dec 2026",
    "next": "Check ISTA00TUR 20 Dec with the C/N0 frequency signature and the air-ground study; review the false-alarm rate of each model at the 15 Jan 2027 review."
+  },
+  {
+   "id": "F35",
+   "date": "2026-12-23",
+   "domain": "Ground stations",
+   "kind": "Measured",
+   "title": "First candidate of the terrestrial model (ISTA00TUR, 20 Dec 2026) checked and rejected",
+   "finding": "Three checks. (1) Frequency signature: C/N0 fell on all frequencies (L1 -10.3 dB, L2C -10.6 dB, L5 -6.0 dB), not on L1 only, so it does not match L1-band interference. (2) Size and timing: 18 epochs, within the 5-22 range of the reference days 9-15 Dec; scattered episodes of 1-4 epochs; none inside the Constanta L1-only windows of the same day. (3) Air side, daily resolution: within 300 km, 36.4% of H3 cells had PRII below 0.9, against 32.6-37.4% on 16-22 Dec. Verdict: most likely a local effect or a false alarm of the model (1 of 76 recent clean station-days, close to the calibrated 1%). Rejected candidates are listed in candidati_verificati.csv and no longer light the lamp. The epoch count (18) matches the independent daily C/N0 table.",
+   "source": "Platform computation (publicare/teren/verificari/ISTA00TUR_2026-12-20.json; publicare/teren/candidati_verificati.csv)",
+   "status": "Measured – candidate rejected",
+   "next": "Every new model candidate gets the same three checks before any interpretation."
   }
  ]
 }

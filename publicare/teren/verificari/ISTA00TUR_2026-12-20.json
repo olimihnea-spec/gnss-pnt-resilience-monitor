@@ -1,0 +1,70 @@
+{
+ "station": "ISTA00TUR",
+ "date": "2026-12-20",
+ "frequency_signature": {
+  "epochs_L1_down_3dB": 18,
+  "L1_dB": -10.3,
+  "L2C_dB": -10.6,
+  "L2W_dB": -10.9,
+  "L5_dB": -6.0,
+  "windows_gps_time": "02:24-02:24 (1 ep.); 08:45-08:45 (1 ep.); 10:32-10:33 (2 ep.); 11:06-11:07 (2 ep.); 11:10-11:10 (2 ep.); 11:16-11:16 (2 ep.); 11:29-11:29 (1 ep.); 12:41-12:42 (2 ep.); 12:54-12:54 (1 ep.); 13:01-13:03 (4 ep.)"
+ },
+ "reference_days_epochs_L1_down_3dB": {
+  "2026-12-09": 14,
+  "2026-12-10": 22,
+  "2026-12-11": 10,
+  "2026-12-12": 5,
+  "2026-12-13": 6,
+  "2026-12-14": 7,
+  "2026-12-15": 11
+ },
+ "overlap_with_same_day_events": {
+  "COST00ROU": {
+   "event_windows": "15:58-16:41; 19:32-19:35; 19:38-20:13; 20:57-21:01",
+   "candidate_epochs_inside": 0,
+   "candidate_epochs": 18
+  },
+  "JPLM00USA": {
+   "event_windows": "07:09-07:12; 07:38-08:10; 09:58-10:03; 12:43-13:21; 16:55-20:02",
+   "candidate_epochs_inside": 5,
+   "candidate_epochs": 18
+  }
+ },
+ "air_daily_within_300km": {
+  "2026-12-16": {
+   "cells": 174,
+   "PRII_median": 0.94,
+   "share_cells_PRII_below_0_9": 0.374
+  },
+  "2026-12-17": {
+   "cells": 171,
+   "PRII_median": 0.94,
+   "share_cells_PRII_below_0_9": 0.351
+  },
+  "2026-12-18": {
+   "cells": 190,
+   "PRII_median": 0.932,
+   "share_cells_PRII_below_0_9": 0.326
+  },
+  "2026-12-19": {
+   "cells": 186,
+   "PRII_median": 0.936,
+   "share_cells_PRII_below_0_9": 0.344
+  },
+  "2026-12-20": {
+   "cells": 176,
+   "PRII_median": 0.932,
+   "share_cells_PRII_below_0_9": 0.364
+  },
+  "2026-12-21": {
+   "cells": 161,
+   "PRII_median": 0.941,
+   "share_cells_PRII_below_0_9": 0.348
+  },
+  "2026-12-22": {
+   "cells": 157,
+   "PRII_median": 0.932,
+   "share_cells_PRII_below_0_9": 0.357
+  }
+ }
+}

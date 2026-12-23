@@ -1,0 +1,2 @@
+statie,data,verdict,motiv
+ISTA00TUR,2026-12-20,rejected,"Drop on all frequencies (L1 -10.3 dB, L2C -10.6 dB, L5 -6.0 dB), not L1-only; 18 epochs, within the 5-22 range of the reference days; scattered 1-4 epoch episodes, none inside the Constanta windows; air side (PRII within 300 km) unchanged (36.4% of cells below 0.9 against 32.6-37.4% on the other days). Most likely a local effect or a false alarm of the model; not interference by our rules."
