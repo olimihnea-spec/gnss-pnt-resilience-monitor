@@ -172,6 +172,19 @@ def _():
     assert len(ids) == len(set(ids)), "ID-uri duplicate in jurnal"
 
 
+@test("pre-inregistrarea M4: codul inghetat nu s-a schimbat (SHA-256)")
+def _():
+    import hashlib
+    import re
+
+    text = open(os.path.join(PUB, "metoda", "04_preregistration_M4.md"), encoding="utf-8").read()
+    perechi = re.findall(r"\| ([0-9a-f]{64}) \| `([^`]+)` \|", text)
+    assert len(perechi) == 5, len(perechi)
+    schimbate = [f for h, f in perechi if hashlib.sha256(open(os.path.join(RADACINA, f), "rb").read()).hexdigest() != h]
+    assert not schimbate, f"fisiere inghetate modificate: {schimbate}"
+    return f"{len(perechi)} fisiere neschimbate"
+
+
 if __name__ == "__main__":
     ok = all(r["ok"] for r in rezultate)
     os.makedirs(os.path.join(RADACINA, "jurnal_teste"), exist_ok=True)
