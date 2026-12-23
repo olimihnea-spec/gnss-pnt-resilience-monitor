@@ -311,6 +311,17 @@
    "source": "Platform computation (Methods and design tab, 03_model_layer_first_results); adsb.lol (ODbL); EPN and IGS ground masks; idea of an activation monitor from Ma and Bloom 2026, arXiv:2610.27621 (preprint)",
    "status": "Measured – exploratory simulation",
    "next": "Confirmatory test on new events from the automatic study; more stations and days; thresholds from a larger calibration set; review the fault-injection literature before any manuscript."
+  },
+  {
+   "id": "F29",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Measured",
+   "title": "Under heavy weight corruption the model does not go blind: it raises false interference alarms (correction to F28)",
+   "finding": "Breaking down the sign-bit flip runs: at 32 flips the AUC stays about 0.91 (from 0.923), but false alarms on clean data reach a median 5.7% and up to 26.4%; all harmed runs at 32 flips and most at 16 were harmed through false alarms, not through lost detection. Lowest-bit and middle-bit flips never raised false alarms above 2.7%. The F28 statement that corrupted weights stay almost silent holds only on average over mixed doses; at high doses a weight fault looks like a signal fault, which is why a separate weight monitor (canary) is needed. 'Robust' is meant only within the chosen harm threshold, for a 649-weight int8 model, as a single snapshot (no accumulation, no activation faults).",
+   "source": "Platform computation (Methods and design tab, 03, update of 23 Dec evening)",
+   "status": "Measured – exploratory simulation",
+   "next": "Repeat with a larger model and a float32 version; test fault accumulation over time; review the fault-injection literature."
   }
  ]
 }

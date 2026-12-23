@@ -67,3 +67,34 @@ The results also confirm, on simulated data, that indicators built only on NACp 
 - report delays were not simulated, because the features have no external time reference;
 - the input monitor (Mahalanobis distance) is a standard method, not a new one;
 - departures from the design: the model was trained on 10-minute bins of the available days, not on reference-week hours.
+
+## Update, 23 December 2026 (evening): what "robust" means here, and a correction
+
+The weight-fault result was broken down by the two harm criteria (sign-bit flips, 20 seeds per dose):
+
+| Sign-bit flips | AUC median (min) | False alarms on clean data, median (max) | Runs harmed | via AUC loss | via false alarms |
+|---|---|---|---|---|---|
+| 0 | 0.923 | 2.0% | – | – | – |
+| 8 | 0.915 (0.904) | 3.0% (3.7%) | 0% | 0% | 0% |
+| 16 | 0.917 (0.874) | 3.7% (8.8%) | 35% | 5% | 30% |
+| 32 | 0.908 (0.878) | 5.7% (26.4%) | 70% | 0% | 70% |
+
+Lowest-bit and middle-bit flips never raised false alarms above 2.7%.
+
+**How to read "robust":**
+- Within our harm definition (a 5% relative fall in AUC, or more than 5% false alarms), no harm appeared up to 8 sign-bit flips.
+- The int8 bit position explains why. A lowest-bit flip changes a weight by 1/127 of its maximum; a bit-4 flip by about 13%. A sign-bit flip changes the stored value by 128 units: a weight of 5 becomes −123.
+
+**Correction to "corrupted weights stay almost silent":**
+- That holds only on average. The 1% to 4% figure comes from the 800 mixed scenarios with 4–32 flips.
+- At high doses the corrupted model still ranks events almost as well (AUC about 0.91). It is its alarm threshold that no longer fits: it raises **false interference alarms** on clean data, up to 26% in the worst run.
+- So a weight fault can **look like a signal fault**. An operator would see "GNSS interference" where the model itself has failed. This is the confusion that the canary and the 2×2 matrix are meant to resolve.
+
+**What "robust" does not mean:**
+- It is not "safe in space". This was a single snapshot. Real flips accumulate until memory is scrubbed, and real upset rates depend on orbit and hardware (not assessed here).
+- It does not transfer directly:
+  - the model has only 649 weights;
+  - float32 models may be far more fragile, because exponent-bit flips can create huge weights (to be checked in the fault-injection literature);
+  - int8 quantisation caps by construction how large a corrupted weight can become.
+- Faults in activations or input memory were not tested.
+- The 5% harm threshold is our own choice. A stricter one would end the robust range earlier.
