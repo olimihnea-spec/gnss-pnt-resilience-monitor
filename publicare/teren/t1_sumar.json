@@ -1,126 +1,127 @@
 {
- "actualizat": "2026-12-22",
+ "actualizat": "2026-12-23",
  "zile_studiu": [
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "statii": 32,
- "statie_zile_studiu": 176,
+ "statie_zile_studiu": 197,
  "test_raza": [
   {
    "raza_km": 50,
    "set": "all stations",
-   "cu_nivel3": "21/58",
-   "fara_nivel3": "8/118",
+   "cu_nivel3": "24/64",
+   "fara_nivel3": "10/133",
    "fisher_p": 0.0
   },
   {
    "raza_km": 50,
    "set": "without ISTA00TUR (post hoc)",
-   "cu_nivel3": "15/52",
-   "fara_nivel3": "8/118",
+   "cu_nivel3": "17/57",
+   "fara_nivel3": "10/133",
    "fisher_p": 0.0
   },
   {
    "raza_km": 50,
    "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
-   "cu_nivel3": "16/52",
-   "fara_nivel3": "8/118",
+   "cu_nivel3": "18/57",
+   "fara_nivel3": "10/133",
    "fisher_p": 0.0
   },
   {
    "raza_km": 50,
    "set": "without ISTA00TUR and JPLM00USA (post hoc)",
-   "cu_nivel3": "10/46",
-   "fara_nivel3": "8/118",
+   "cu_nivel3": "11/50",
+   "fara_nivel3": "10/133",
    "fisher_p": 0.01
   },
   {
    "raza_km": 100,
    "set": "all stations",
-   "cu_nivel3": "21/69",
-   "fara_nivel3": "8/107",
+   "cu_nivel3": "24/77",
+   "fara_nivel3": "10/120",
    "fisher_p": 0.0
   },
   {
    "raza_km": 100,
    "set": "without ISTA00TUR (post hoc)",
-   "cu_nivel3": "15/63",
-   "fara_nivel3": "8/107",
+   "cu_nivel3": "17/70",
+   "fara_nivel3": "10/120",
    "fisher_p": 0.0
   },
   {
    "raza_km": 100,
    "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
-   "cu_nivel3": "16/63",
-   "fara_nivel3": "8/107",
+   "cu_nivel3": "18/70",
+   "fara_nivel3": "10/120",
    "fisher_p": 0.0
   },
   {
    "raza_km": 100,
    "set": "without ISTA00TUR and JPLM00USA (post hoc)",
-   "cu_nivel3": "10/57",
-   "fara_nivel3": "8/107",
-   "fisher_p": 0.07
+   "cu_nivel3": "11/63",
+   "fara_nivel3": "10/120",
+   "fisher_p": 0.09
   },
   {
    "raza_km": 150,
    "set": "all stations",
-   "cu_nivel3": "21/80",
-   "fara_nivel3": "8/96",
+   "cu_nivel3": "24/90",
+   "fara_nivel3": "10/107",
    "fisher_p": 0.0
   },
   {
    "raza_km": 150,
    "set": "without ISTA00TUR (post hoc)",
-   "cu_nivel3": "15/74",
-   "fara_nivel3": "8/96",
+   "cu_nivel3": "17/83",
+   "fara_nivel3": "10/107",
    "fisher_p": 0.04
   },
   {
    "raza_km": 150,
    "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
-   "cu_nivel3": "16/74",
-   "fara_nivel3": "8/96",
+   "cu_nivel3": "18/83",
+   "fara_nivel3": "10/107",
    "fisher_p": 0.02
   },
   {
    "raza_km": 150,
    "set": "without ISTA00TUR and JPLM00USA (post hoc)",
-   "cu_nivel3": "10/68",
-   "fara_nivel3": "8/96",
-   "fisher_p": 0.21
+   "cu_nivel3": "11/76",
+   "fara_nivel3": "10/107",
+   "fisher_p": 0.35
   },
   {
    "raza_km": 300,
    "set": "all stations",
-   "cu_nivel3": "23/123",
-   "fara_nivel3": "6/53",
-   "fisher_p": 0.27
+   "cu_nivel3": "27/139",
+   "fara_nivel3": "7/58",
+   "fisher_p": 0.3
   },
   {
    "raza_km": 300,
    "set": "without ISTA00TUR (post hoc)",
-   "cu_nivel3": "17/117",
-   "fara_nivel3": "6/53",
-   "fisher_p": 0.64
+   "cu_nivel3": "20/132",
+   "fara_nivel3": "7/58",
+   "fisher_p": 0.66
   },
   {
    "raza_km": 300,
    "set": "without JPLM00USA (post hoc: station drops on all frequencies almost daily, also in the reference week)",
-   "cu_nivel3": "18/117",
-   "fara_nivel3": "6/53",
-   "fisher_p": 0.64
+   "cu_nivel3": "21/132",
+   "fara_nivel3": "7/58",
+   "fisher_p": 0.66
   },
   {
    "raza_km": 300,
    "set": "without ISTA00TUR and JPLM00USA (post hoc)",
-   "cu_nivel3": "12/111",
-   "fara_nivel3": "6/53",
+   "cu_nivel3": "14/125",
+   "fara_nivel3": "7/58",
    "fisher_p": 1.0
   }
  ],
@@ -130,57 +131,57 @@
    {
     "raza_km": 50,
     "set": "all stations",
-    "cu_nivel3": "5/58",
-    "fara_nivel3": "1/118",
-    "fisher_p": 0.02
+    "cu_nivel3": "5/64",
+    "fara_nivel3": "1/133",
+    "fisher_p": 0.01
    },
    {
     "raza_km": 50,
     "set": "without JPLM00USA (station artefact)",
-    "cu_nivel3": "2/52",
-    "fara_nivel3": "1/118",
-    "fisher_p": 0.22
+    "cu_nivel3": "2/57",
+    "fara_nivel3": "1/133",
+    "fisher_p": 0.21
    },
    {
     "raza_km": 100,
     "set": "all stations",
-    "cu_nivel3": "5/69",
-    "fara_nivel3": "1/107",
+    "cu_nivel3": "5/77",
+    "fara_nivel3": "1/120",
     "fisher_p": 0.03
    },
    {
     "raza_km": 100,
     "set": "without JPLM00USA (station artefact)",
-    "cu_nivel3": "2/63",
-    "fara_nivel3": "1/107",
+    "cu_nivel3": "2/70",
+    "fara_nivel3": "1/120",
     "fisher_p": 0.56
    },
    {
     "raza_km": 150,
     "set": "all stations",
-    "cu_nivel3": "5/80",
-    "fara_nivel3": "1/96",
+    "cu_nivel3": "5/90",
+    "fara_nivel3": "1/107",
     "fisher_p": 0.09
    },
    {
     "raza_km": 150,
     "set": "without JPLM00USA (station artefact)",
-    "cu_nivel3": "2/74",
-    "fara_nivel3": "1/96",
+    "cu_nivel3": "2/83",
+    "fara_nivel3": "1/107",
     "fisher_p": 0.58
    },
    {
     "raza_km": 300,
     "set": "all stations",
-    "cu_nivel3": "5/123",
-    "fara_nivel3": "1/53",
+    "cu_nivel3": "5/139",
+    "fara_nivel3": "1/58",
     "fisher_p": 0.67
    },
    {
     "raza_km": 300,
     "set": "without JPLM00USA (station artefact)",
-    "cu_nivel3": "2/117",
-    "fara_nivel3": "1/53",
+    "cu_nivel3": "2/132",
+    "fara_nivel3": "1/58",
     "fisher_p": 1.0
    }
   ],
