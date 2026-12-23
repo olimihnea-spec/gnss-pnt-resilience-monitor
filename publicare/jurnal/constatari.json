@@ -333,6 +333,17 @@
    "source": "Geissler F., Qutub S., Paulitsch M., Pattabiraman K. (2023), SAFECOMP 2023, LNCS 14181, doi:10.1007/978-3-031-40923-3_7 (arXiv:2310.20349); Hong S. et al. (2019), Terminal Brain Damage, USENIX Security, arXiv:1906.01017; Reagen B. et al. (2018), Ares, DAC, doi:10.1145/3195970.3195997; Guimarães N. et al. (2026), SPINE, arXiv:2606.19526 (preprint); online self-test with test images, Politecnico di Torino, ETS 2023 (authors to be checked)",
    "status": "Accepted",
    "next": "Cite these works in the positioning; compare our monitors with an activation-quantile detector of the Geissler type on the same data; wider search before any manuscript."
+  },
+  {
+   "id": "F31",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Measured",
+   "title": "Same data, two designs: an input-independent canary avoids the confusion that an activation-based detector makes between real interference and weight faults",
+   "finding": "On the same model and scenarios (200 per class for testing, event and clean bins split between training and test), a Geissler-type detector (activation quantiles in every layer plus a supervised decision tree; our own reimplementation) was 56.5% correct (95% CI 53.0-59.9%); with two layers it was 46.5%. Our input monitor plus canary, which needs no training on faults, was 84.0% correct (81.4-86.4%). Both found the signal layer about equally well (83-86%). The activation-based detector detected 80-92% of weight faults, but with clean weights it still reported a model fault in 55% of scenarios: real interference shifts the activations, and the detector reads that as a weight fault (95 of 200 real signal events were labelled 'both'). The canary does not see the live input and made no such error. A supervised tree on our two scores matched the fixed thresholds (83.8%). Limits: the setting (small int8 tanh autoencoder, saturated activations) is unfavourable to a method designed for large FP32 image CNNs; the canary is an extra test with stored references; few, autocorrelated real event bins.",
+   "source": "Platform computation (Methods and design tab, 03, comparison section); method principle from Geissler et al. 2023, SAFECOMP, doi:10.1007/978-3-031-40923-3_7",
+   "status": "Measured – exploratory simulation",
+   "next": "Repeat on a larger ReLU model and in FP32, the setting closer to theirs; add new events from the automatic study."
   }
  ]
 }

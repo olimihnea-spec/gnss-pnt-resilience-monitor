@@ -106,3 +106,31 @@ Separating input faults from hardware faults is not new. Geissler et al. (SAFECO
 Our finding that the activation residual mixed the two layers (44.6%) therefore applies only to our unsupervised residual monitor on this small int8 autoencoder. It must not be read as a general statement about activation-based monitors.
 
 The canary is a known form of online self-test, and int8 robustness is consistent with Hong et al. (2019). See research log F30.
+
+## Comparison with a Geissler-type detector on the same data (23 December 2026)
+
+**Set-up.** We reimplemented the principle of Geissler et al. (SAFECOMP 2023) ourselves; this is not their code:
+- features: quantiles (0, 10, …, 100%) of the activations of each layer;
+- classifier: a supervised decision tree (Gini, balanced class weights, cost-complexity pruning chosen by 5-fold cross-validation);
+- scenarios: the same as before (neither / signal / model / both), 400 per class for training and 200 per class for testing;
+- event bins and clean bins were split into disjoint halves between training and test.
+
+| Method | Correct (95% CI) | Signal layer correct | Model layer correct | Weight fault detected (4 / 8 / 16 / 32 flips) |
+|---|---|---|---|---|
+| Ours: input monitor + canary (no training on faults) | 84.0% (81.4–86.4) | 84.0% | 100% | 100 / 100 / 100 / 100% |
+| Ours: input monitor + activation residual | 45.9% (42.4–49.5) | 84.0% | 54.6% | 42 / 40 / 52 / 63% |
+| Geissler-type, all layers | 56.5% (53.0–59.9) | 83.1% | 65.5% | 80 / 82 / 90 / 92% |
+| Geissler-type, two layers | 46.5% (43.0–50.2) | 85.5% | 54.2% | 85 / 85 / 85 / 86% |
+| Supervised tree on our two scores | 83.8% (81.2–86.1) | 83.8% | 100% | 100% at every dose |
+
+**Reading:**
+- On the signal layer, all methods are similar (83–86%).
+- The difference is on the model layer. The Geissler-type detector detects most weight faults, but with clean weights it still reports a model fault in 55% of scenarios (221 of 400). Real interference changes the activations, and the detector reads that change as a weight fault: 95 of 200 real signal events were labelled "both".
+- The canary does not depend on the live input, so it never made this confusion.
+- Training a tree on our two scores gives the same result as fixed thresholds (83.8% against 84.0%), so our design does not need labelled fault examples.
+
+**Limits of this comparison (important):**
+- Their method was designed for large FP32 image CNNs, mostly with ReLU, where a bit flip in the exponent produces large peaks. Our model is a small int8 tanh autoencoder: tanh saturates, so the peaks are capped. This setting is unfavourable to their method.
+- The canary is an extra test with stored reference outputs, not a monitor working on the same live information. The comparison is therefore between design choices, not between two equal detectors.
+- Only 37 real event bins entered the test half, and they were reused across scenarios. Bins from one event are autocorrelated, so the confidence intervals understate the uncertainty.
+- One model, two stations.
