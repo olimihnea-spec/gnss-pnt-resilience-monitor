@@ -355,6 +355,17 @@
    "source": "Platform computation (Methods and design tab, 03, FP32/ReLU section); Geissler et al. 2023, doi:10.1007/978-3-031-40923-3_7; Amarnath and Chatterjee, IEEE Latin American Test Symposium (LATS) 2023 (to be read)",
    "status": "Measured – exploratory simulation",
    "next": "Read Amarnath and Chatterjee in full; train ICAC also on simulated interference (dropout, NACp, jumps); test larger networks; confirm on new events from the automatic study."
+  },
+  {
+   "id": "F33",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Design",
+   "title": "Daily learning on the days that follow; simulated interference did not improve ICAC",
+   "finding": "Training ICAC also on simulated interference (aircraft dropout, lowered NACp, position jumps; training and calibration bins only) gave no gain: 66.7% against 68.2% correct, with false model alarms on real interference unchanged at 4.5%. A daily rolling scheme was added. New station-days around the 32 stations are turned into 10-minute features, labelled by the ground mask. The model, the input monitor and ICAC are retrained on clean bins older than the 7-day test window and tested on the last 7 days. Events never enter training, so the confirmatory test stays valid. Each day the canary checks the weights stored the day before, as a negative control. A mechanics test on the five existing days ran correctly.",
+   "source": "Platform computation (Methods and design tab, 03, last section); daily results in publicare/model",
+   "status": "To test – runs daily from 24 Dec 2026",
+   "next": "Review the daily results at the 15 Jan 2027 review; first confirmatory evaluation when new events have been found by the automatic study."
   }
  ]
 }

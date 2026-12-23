@@ -170,3 +170,15 @@ Without the SDC filter (all faults, many of them harmless), the Geissler-type de
 
 
 **Correction, 23 December 2026.** An earlier version of the FP32/ReLU section cited the related work as arXiv:2210.05876. That identifier belongs to a different paper (Huang et al., "Statistical Modeling of Soft Error Influence on Neural Networks"). The correct reference is Amarnath C.N., Chatterjee A., "Error Resilient Neuromorphic Systems Using Embedded Predictive Neuron Checks", IEEE LATS 2023. Its abstract describes regressors that predict encoded layer outputs from encoded layer inputs, with thresholds derived from training data, which is close to ICAC. Whether they also train on perturbed inputs is not yet known.
+
+## ICAC with simulated interference, and daily learning (23 December 2026)
+
+**ICAC trained also on simulated interference.** Training inputs were extended with aircraft dropout, lowered NACp and position jumps at levels 0.3 and 0.6, taken only from training and calibration bins (1,932 rows). Nothing improved: 66.7% correct against 68.2%, and false model alarms on real interference stayed at 4.5%. Gaussian input noise already covered the anomalous inputs. This is a negative result.
+
+**Daily learning on the days that follow.**
+- Each day, 10-minute features are added for every new station-day around the 32 stations, labelled with the ground mask. Only per-bin aggregates are kept.
+- The network, the input monitor and ICAC are retrained on clean bins older than the 7-day test window and tested on the last 7 days.
+- **Events never enter training**, so they remain available for the confirmatory test.
+- Each day the canary checks the weights stored the day before. This is a negative control: on an ordinary PC it should always pass.
+- A test on the five existing days gave 2.8% input-monitor false alarms, 0.7% ICAC false alarms, and a canary pass on the second run.
+- The first real runs depend on the daily position files, which start on 24 Dec. The latest run is shown above.

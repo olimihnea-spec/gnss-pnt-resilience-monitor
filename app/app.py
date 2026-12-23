@@ -128,6 +128,11 @@ elif strat==STRAT[4]:
     with t3:
         dm=os.path.join(PUB,'metoda'); fm=sorted(x for x in os.listdir(dm) if x.endswith('.md')) if os.path.isdir(dm) else []
         if not fm: st.caption('No method documents published yet.')
+        pz=os.path.join(PUB,'model','invatare_zilnica_ultima.json')
+        if os.path.exists(pz):
+            Zl=js(pz); st.markdown(f"**Daily learning (model layer, local).** Last run {Zl['run_date']}: {Zl['status']}")
+            st.caption('Rolling retraining on clean 10-minute bins older than the test window; events never enter training, so they stay available for the confirmatory test. The canary checks the weights stored the day before (it should always pass on an ordinary PC).')
+            st.json({k:v for k,v in Zl.items() if k not in ('status','by_station')},expanded=False)
         for x in fm:
             with st.expander(x[3:-3].replace('_',' ').capitalize(),expanded=x==fm[0]):
                 st.markdown(open(os.path.join(dm,x),encoding='utf-8').read())
