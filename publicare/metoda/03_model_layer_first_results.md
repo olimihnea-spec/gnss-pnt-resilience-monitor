@@ -160,10 +160,13 @@ Without the SDC filter (all faults, many of them harmless), the Geissler-type de
 - **ICAC removes most of this confusion without any fault labels:** 4.5% false model alarms on real interference, against 55%. It pays in sensitivity: it detects most flips of the highest exponent bit, but few flips of lower bits.
 - **The canary remains the most reliable check,** but it needs stored reference outputs and an extra inference.
 
-**Related work and novelty.** Predictive checks on neuron activations already exist: Amarnath and Chatterjee, arXiv:2210.05876, IEEE TCAD; to be read in full. What may be new is training the predictor on perturbed inputs, so that anomalous input is explained rather than read as a hardware fault. This is to be confirmed.
+**Related work and novelty.** Predictive checks on neuron activations already exist: Amarnath and Chatterjee, IEEE Latin American Test Symposium (LATS) 2023, IEEE TCAD; to be read in full. What may be new is training the predictor on perturbed inputs, so that anomalous input is explained rather than read as a hardware fault. This is to be confirmed.
 
 **Limits:**
 - our reimplementation, on tabular ADS-B features rather than their image CNNs;
 - only 37 real event bins per half, autocorrelated;
 - ICAC was trained with Gaussian input perturbations only;
 - one network size.
+
+
+**Correction, 23 December 2026.** An earlier version of the FP32/ReLU section cited the related work as arXiv:2210.05876. That identifier belongs to a different paper (Huang et al., "Statistical Modeling of Soft Error Influence on Neural Networks"). The correct reference is Amarnath C.N., Chatterjee A., "Error Resilient Neuromorphic Systems Using Embedded Predictive Neuron Checks", IEEE LATS 2023. Its abstract describes regressors that predict encoded layer outputs from encoded layer inputs, with thresholds derived from training data, which is close to ICAC. Whether they also train on perturbed inputs is not yet known.
