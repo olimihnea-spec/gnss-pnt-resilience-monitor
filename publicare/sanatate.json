@@ -1,0 +1,53 @@
+{
+ "generated": "2026-12-23",
+ "level": "green",
+ "checks": [
+  {
+   "name": "ADS-B daily run (07:00)",
+   "ok": true,
+   "detail": "latest processed day 2026-12-22; log finished: True"
+  },
+  {
+   "name": "AIS daily run (08:30)",
+   "ok": true,
+   "detail": "log of today finished"
+  },
+  {
+   "name": "Ground stations run (09:30)",
+   "ok": true,
+   "detail": "all steps exit code 0"
+  },
+  {
+   "name": "Aerial model",
+   "ok": true,
+   "detail": "last run 2026-12-23; status waiting for data"
+  },
+  {
+   "name": "Maritime model",
+   "ok": true,
+   "detail": "last run 2026-12-23; status Exploratory. Flag = more than 3% anomalous cell-hours (three"
+  },
+  {
+   "name": "Terrestrial model",
+   "ok": true,
+   "detail": "last run 2026-12-23; status Exploratory. Known event days never enter training, so their"
+  },
+  {
+   "name": "Alarm lamps",
+   "ok": true,
+   "detail": "last run 2026-12-23; status "
+  },
+  {
+   "name": "Pre-publication tests",
+   "ok": true,
+   "detail": "7 tests, failed: none"
+  },
+  {
+   "name": "Script backup (local disk C:)",
+   "ok": true,
+   "detail": "backup of today present"
+  }
+ ],
+ "old_logs_removed": 0,
+ "note": "Daily self-check of the processing chain on the author's computer. It shows whether the automatic runs worked, not whether there is interference."
+}

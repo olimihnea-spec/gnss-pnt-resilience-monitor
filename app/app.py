@@ -34,6 +34,11 @@ if ALR:
         c.markdown(f"<span class='lamp {d['level']}' style='background:{col}' role='img' aria-label='{d['level']}'></span>**{lab}** · {d['level'].upper()} ({txt})",unsafe_allow_html=True)
         c.caption(f"{d['reason']} Data day: {d['data_day'] or 'n/a'}.")
     st.caption(f"Alarm status computed {ALR['generated']}. {ALR['note']}")
+ps=os.path.join(PUB,'sanatate.json')
+if os.path.exists(ps):
+    SN=js(ps); bad=[c['name'] for c in SN['checks'] if not c['ok']]
+    with st.expander(f"⚙️ System · {SN['level'].upper()} · daily self-check {SN['generated']}"+(f" · problems: {', '.join(bad)}" if bad else ' · all automatic runs worked')):
+        st.caption(SN['note']); st.dataframe(pd.DataFrame(SN['checks']),hide_index=True)
 with st.sidebar:
     dom=st.radio('Domain',list(DOM),help='Each domain is a tree of data layers. Layers are computed and shown separately; they are not merged.')
     strat=st.radio('Branch',DOM[dom]) if len(DOM[dom])>1 else DOM[dom][0]
