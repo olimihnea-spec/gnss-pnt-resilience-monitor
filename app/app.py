@@ -131,6 +131,7 @@ elif strat==STRAT[4]:
         for x in fm:
             with st.expander(x[3:-3].replace('_',' ').capitalize(),expanded=x==fm[0]):
                 st.markdown(open(os.path.join(dm,x),encoding='utf-8').read())
+                for im in sorted(glob.glob(os.path.join(dm,x[:3]+'*.png'))): st.image(im,width='stretch')
     with t1:
         for d in sorted(f.date.unique(),reverse=True):
             st.subheader(f'{pd.Timestamp(d):%d %B %Y}')

@@ -1,0 +1,69 @@
+# Model layer: first results of a local simulation (23 December 2026)
+
+**This is an exploratory pilot, not the pre-registered test.** The real events used here (Haifa 10 Dec, Constanța 20 Dec) were known when the design was written, so they cannot confirm it. The confirmatory test needs new events found by the automatic study (step 1).
+
+Everything ran locally on one ordinary PC, on copies of model weights and on real ADS-B data modified in memory. No radio signal was emitted and nothing left the computer except the aggregate results shown here.
+
+## Set-up
+
+**Data:** 10-minute bins within 300 km of two stations (Haifa: 10, 12 and 14 Dec; Constanța: 20 and 21 Dec), 818 bins in all. Each bin has six features:
+- aircraft count;
+- share of aircraft with NACp < 8;
+- share with NIC < 7;
+- share without NACp;
+- share inside a position gap;
+- share with an implausible position jump.
+
+Bins with a ground event (C/N0 drop or loss of L1 tracking) are labelled as events.
+
+**Model:** a small autoencoder (6-32-3-32-6, 649 weights), quantised to int8. Quantisation changed the reconstruction error from 0.2799 to 0.2800.
+
+**Monitors**, with thresholds set at 1% false alarms on 108 calibration bins:
+- **input monitor:** Mahalanobis distance of the features, which does not use the network weights;
+- **canary:** 32 fixed inputs whose stored outputs are re-checked;
+- **activation residual:** distance of hidden activations from the clean low-rank subspace, an idea taken from Ma and Bloom (2026, preprint).
+
+## Results
+
+**1. Real events.** Event bins were compared with 296 clean test bins.
+
+| | Input monitor | Model output | NACp share alone |
+|---|---|---|---|
+| Haifa (61 event bins), AUC | 0.994 | 0.989 | 0.950 |
+| Constanța (11 event bins), AUC | 0.543 | 0.564 | 0.629 |
+
+The deep event is found; the weak one is not. False alarms on clean bins: 0.3% (input monitor) and 2% (model output). The AUC values were checked twice, with scikit-learn and with a Mann–Whitney computation.
+
+**2. Simulated input faults** (figure; 72 bins per level):
+- **Aircraft stop reporting:** the NACp-share rule stays at its baseline (about 4%) at every level, because it does not see aircraft that are missing. The input monitor raises an alarm in 92% of bins when 40% of aircraft disappear. This is the Haifa lesson, reproduced in simulation.
+- **NACp lowered:** the NACp-share rule is the most sensitive (100% at 40%). The input monitor needs 60–80%. The two indicators are complementary.
+- **Position jumps:** the input monitor alarms in 100% of bins at 40%. The NACp-share rule does not see jumps.
+- The canary never alarms on input faults, by design.
+
+**3. Simulated weight faults** (bit flips; 20 seeds per dose):
+- The model is robust. Up to 32 flips of the lowest or middle bit, the AUC does not move. Harm (a 5% relative fall in AUC, or more than 5% false alarms) appears only for flips of the sign bit: 35% of runs at 16 flips and 70% at 32 flips.
+- At the requested rates (0.001%, 0.01%, 0.1% of 5,192 bits, i.e. about 0.05, 0.5 and 5 flips) no harm was seen.
+- **The canary alarms on every flip, including harmless ones.** It is sensitive but says nothing about harm. The activation residual rises only with the harmful sign-bit flips.
+- **Corrupted weights stay almost silent at the output:** the model's own alarm rate rose only from 1% to 4%.
+
+**4. Which layer failed? (H2, 2×2 matrix).** 200 scenarios per class: neither, signal (real event bin), model (4–32 sign-bit flips), both.
+- **Input monitor plus canary:** 80.2% correct (95% CI 77.5–83.0%) against 25% by chance. Every error was a missed weak signal event. The faulty layer was never wrongly assigned.
+- **Input monitor plus activation residual:** 44.6% (41.2–48.0%). The residual also reacts to bad input, so it mixes the two layers.
+
+## Reading
+
+In our opinion, the results support H1 and H2 *in this simulation*:
+- a monitor that does not use the network weights and a canary on the weights separate the two layers;
+- an internal monitor based on activations does not separate them, because it reacts to both layers.
+
+The results also confirm, on simulated data, that indicators built only on NACp miss events in which aircraft stop reporting.
+
+## Limits
+
+- two stations and five days;
+- one strong and one weak real event;
+- thresholds come from 108 calibration bins, so the 1% false-alarm rate is only approximate;
+- random bit flips are a simplification of radiation effects;
+- report delays were not simulated, because the features have no external time reference;
+- the input monitor (Mahalanobis distance) is a standard method, not a new one;
+- departures from the design: the model was trained on 10-minute bins of the available days, not on reference-week hours.

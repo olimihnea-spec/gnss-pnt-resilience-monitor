@@ -300,6 +300,17 @@
    "source": "Platform design documents: Methods and design tab (publicare/metoda/01_current_method.md, 02_two_layer_design.md); framing from Ma and Bloom 2026, arXiv:2610.27621 (preprint)",
    "status": "To test – pre-registered 23 Dec 2026",
    "next": "Step 1: automatic study of each new L1-only or L1-loss ground event. Fault-injection literature to be reviewed before any manuscript."
+  },
+  {
+   "id": "F28",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Measured",
+   "title": "Model layer, local simulation: a weight-free input monitor plus a canary identify the faulty layer; an activation monitor does not",
+   "finding": "Exploratory pilot (not the pre-registered test, because Haifa and Constanta were known when the design was written). A small int8 autoencoder on 10-minute ADS-B features within 300 km of two stations: real events gave AUC 0.994 at Haifa and 0.54 at Constanta (weak event missed). Simulated input faults: when 40% of aircraft stop reporting, the input monitor alarms in 92% of bins while a NACp-share rule stays at its 4% baseline (the Haifa lesson reproduced); with lowered NACp the NACp rule is the more sensitive. Simulated bit flips: harm only from sign-bit flips (35% of runs at 16 flips, 70% at 32); the canary flags every flip, harmless or not; the model's own output stays almost silent (alarm rate 1% to 4%). Identifying the faulty layer in 800 mixed scenarios: input monitor plus canary 80.2% correct (95% CI 77.5-83.0%, chance 25%), with all errors being missed weak signal events; input monitor plus activation residual 44.6%, because the residual reacts to bad input too. Everything ran locally; no signal was emitted.",
+   "source": "Platform computation (Methods and design tab, 03_model_layer_first_results); adsb.lol (ODbL); EPN and IGS ground masks; idea of an activation monitor from Ma and Bloom 2026, arXiv:2610.27621 (preprint)",
+   "status": "Measured – exploratory simulation",
+   "next": "Confirmatory test on new events from the automatic study; more stations and days; thresholds from a larger calibration set; review the fault-injection literature before any manuscript."
   }
  ]
 }
