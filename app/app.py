@@ -160,7 +160,23 @@ elif strat==STRAT[5]:
         initial_view_state=pdk.ViewState(latitude=30,longitude=20,zoom=1.3),map_style=None,
         tooltip={'text':'{statie} ({regiune}, {rol})\nC/N0 drop epochs: {epoci_3dB}\nLongest episode: {cel_mai_lung_min} min\nPRII level-3 cells nearby: {n3}'}))
     st.caption('Grey = no drop; orange = short drop; red = at least 20 drop epochs (10 min).')
-    t1,t2,t5,t3,t4=st.tabs(['Stations on this day','Events (frequency check)','Minute analysis','Radius test','Data and licences'])
+    t1,t2,t5,t6,t3,t4=st.tabs(['Stations on this day','Events (frequency check)','Minute analysis','Automatic event studies','Radius test','Data and licences'])
+    with t6:
+        st.markdown('Each new ground event (L1-only frequency signature, or at least 20 epochs of lost L1 tracking) is studied automatically with rules fixed in advance on 23 Dec 2026 (see Research log → Methods and design). Results are **to test**: they have not been checked by hand.')
+        fa=sorted(glob.glob(os.path.join(b,'auto','t1_auto_*.json')),reverse=True)
+        if not fa: st.caption('No automatic study yet. The first ones are expected once new events and two control days are available.')
+        for pa in fa:
+            A=js(pa)
+            with st.expander(f"{A['station']} · {A['date']} · {A['result']}"):
+                st.markdown(f"Trigger: {', '.join(A['trigger'])}. Ground mask: {A['ground_mask_minutes']} min (C/N0 drop {A['cn0_drop_minutes']}, L1 lost {A['l1_loss_minutes']}); windows (UTC): {', '.join(A['windows_utc'][:8])}. Control days: {', '.join(A['control_days'])}.")
+                if 'sets' in A:
+                    st.dataframe(pd.DataFrame(A['sets']).T,width='stretch')
+                    st.markdown('**Same UTC minutes on control days:**'); st.dataframe(pd.DataFrame(A['control_same_utc_minutes']).T,width='stretch')
+                    st.markdown('**Position gaps** (share of aircraft-minutes inside a gap):'); st.dataframe(pd.DataFrame(A['position_gap_test']).T,width='stretch')
+                    st.caption('Aircraft-minutes inside the mask, by day: '+'; '.join(f'{k}: {v}' for k,v in A['aircraft_minutes_in_mask_by_day'].items()))
+                    if A['direction']['sectors']: st.dataframe(pd.DataFrame(A['direction']['sectors']).T,width='stretch')
+                    st.caption(A['direction']['note'])
+                st.caption(A['rules']+' '+A['status'])
     with t5:
         for pm in sorted(glob.glob(os.path.join(b,'t1_minut_*.json'))):
             Q=js(pm); st.subheader(f"{Q['station']} · {Q['date']} · ground windows (UTC): {', '.join(Q['windows_utc'])}")

@@ -24,6 +24,9 @@ def proceseaza(zi):
         os.makedirs(os.path.dirname(gj),exist_ok=True)
         pas('GPSJam',['curl','-s','--compressed','--retry','5','-f','-o',gj,f'https://gpsjam.org/data/{zi}-h3_4.csv'])
         pas('s02 extragere',PY+[os.path.join(S,'s02_extrage_puncte.py'),brut,rez,'8'])
+        try:   # T1 pas 1: puncte aeriene la <= 300 km de statii (doar local, retentie 21 zile); o eroare aici nu opreste PRII
+            pas('m05 puncte statii (T1 automat)',PY+[os.path.join(R,'studiu_teren','scripturi','m05_puncte_statii.py'),brut,zi])
+        except Esec as e: log.write(f'(m05 T1, ignorat) {e}\n'); log.flush()
         pas('s03 GPSJam',PY+[os.path.join(S,'s03_hex_gpsjam.py'),rez,gj,os.path.join(rez,'s03')])
         pas('s04 PRII',PY+[os.path.join(S,'s04_prii.py'),rez,os.path.join(rez,'s03'),os.path.join(R,'date_referinta','ne_110m_admin_0_countries.geojson'),os.path.join(rez,'s04')])
         try:   # PRII v2: calcul separat (rezultate/ZI/s04_v2), nu alimenteaza publicarea; o eroare aici nu opreste rularea

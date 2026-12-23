@@ -1,0 +1,125 @@
+{
+ "station": "BSHM00ISR",
+ "date": "2026-12-10",
+ "trigger": [
+  "L1-only frequency signature",
+  "loss of L1 tracking >= 20 epochs"
+ ],
+ "ground_mask_minutes": 604,
+ "cn0_drop_minutes": 65,
+ "l1_loss_minutes": 558,
+ "windows_utc": [
+  "05:20-15:23"
+ ],
+ "control_days": [
+  "2026-12-12"
+ ],
+ "rules": "Pre-registered 23 Dec 2026 (Methods and design, two-layer design, step 1). Primary test: 0-300 km, degraded share (NACp < 8) inside vs outside the ground mask, p from 2000 circular shifts. Association is reported only if p < 0.05 and ratio > 1.5 on the event day and no control day shows p < 0.05.",
+ "status": "Retrospective check on a known event (run 23 Dec 2026 to compare the automatic study with the manual analysis); not a pre-registered result. To test: automatic study, not checked by hand. Not a source location; no attribution.",
+ "sets": {
+  "0-300 km": {
+   "aircraft_minutes_in_event": 2752,
+   "distinct_aircraft_in_event": 327,
+   "degraded_share_in_event": 0.3012,
+   "degraded_share_outside": 0.0304,
+   "ratio": 9.9,
+   "p_higher_in_event": 0.0
+  },
+  "0-100 km": {
+   "aircraft_minutes_in_event": 355,
+   "distinct_aircraft_in_event": 64,
+   "degraded_share_in_event": 0.1887,
+   "degraded_share_outside": 0.0107,
+   "ratio": 17.59,
+   "p_higher_in_event": 0.0
+  },
+  "100-200 km": {
+   "aircraft_minutes_in_event": 401,
+   "distinct_aircraft_in_event": 91,
+   "degraded_share_in_event": 0.3541,
+   "degraded_share_outside": 0.0316,
+   "ratio": 11.19,
+   "p_higher_in_event": 0.0
+  },
+  "200-300 km": {
+   "aircraft_minutes_in_event": 2042,
+   "distinct_aircraft_in_event": 262,
+   "degraded_share_in_event": 0.3095,
+   "degraded_share_outside": 0.0362,
+   "ratio": 8.55,
+   "p_higher_in_event": 0.0
+  }
+ },
+ "control_same_utc_minutes": {
+  "2026-12-12": {
+   "aircraft_minutes_in_event": 15564,
+   "distinct_aircraft_in_event": 468,
+   "degraded_share_in_event": 0.0159,
+   "degraded_share_outside": 0.0507,
+   "ratio": 0.31,
+   "p_higher_in_event": 0.9655
+  }
+ },
+ "position_gap_test": {
+  "2026-12-10": {
+   "inside": 0.23,
+   "outside": 0.048,
+   "ratio": 4.8
+  },
+  "2026-12-12": {
+   "inside": 0.059,
+   "outside": 0.081,
+   "ratio": 0.73
+  }
+ },
+ "aircraft_minutes_in_mask_by_day": {
+  "2026-12-10": 2821,
+  "2026-12-12": 15756
+ },
+ "direction": {
+  "note": "Bearing from the station; sectors shown only with >= 10 distinct aircraft on the event day and on 2026-12-12. Not a source location.",
+  "sectors": {
+   "N": {
+    "event": 0.239,
+    "control": 0.015,
+    "aircraft": 58
+   },
+   "NE": {
+    "event": 0.529,
+    "control": 0.025,
+    "aircraft": 70
+   },
+   "E": {
+    "event": 0.515,
+    "control": 0.016,
+    "aircraft": 44
+   },
+   "SE": {
+    "event": 0.417,
+    "control": 0.017,
+    "aircraft": 49
+   },
+   "S": {
+    "event": 0.137,
+    "control": 0.024,
+    "aircraft": 60
+   },
+   "SW": {
+    "event": 0.297,
+    "control": 0.02,
+    "aircraft": 14
+   },
+   "W": {
+    "event": 0.302,
+    "control": 0.006,
+    "aircraft": 63
+   },
+   "NW": {
+    "event": 0.184,
+    "control": 0.001,
+    "aircraft": 108
+   }
+  }
+ },
+ "result": "air-ground association (to test)"
+}
