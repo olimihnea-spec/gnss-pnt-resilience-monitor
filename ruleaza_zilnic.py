@@ -39,6 +39,8 @@ def proceseaza(zi):
         pas('s06 export',PY+[os.path.join(S,'s06_export_publicare.py'),zi,rez,pub]+([] if '--pastreaza-arhiva' in sys.argv else [brut]))
         if '--fara-raport' not in sys.argv: pas('s07 raport',PY+[os.path.join(S,'s07_raport_claude.py'),zi,pub,'en'])
         if '--publica' in sys.argv:
+            try: pas('s08 alarme',PY+[os.path.join(S,'s08_alarme.py'),pub])
+            except Esec as e: log.write(f'(alarme, ignorat) {e}\n'); log.flush()
             pas('git add',['git','add','publicare'])
             if ruleaza(['git','diff','--cached','--quiet']).returncode:
                 pas('git commit',['git','commit','-m',f'Daily export {zi}'])

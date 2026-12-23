@@ -17,8 +17,27 @@ def harta(m,tip,lat=45,lon=20,zoom=2.5):
 STRAT=['ADS-B · PRII v1 (reference)','ADS-B · PRII v2 (experimental)','AIS · maritime pilot (Denmark)','Satellite vessel detections · GFW (by continent)','Research log · findings over time','Ground stations · EPN and IGS pilot (T1)']
 st.title('GNSS Interference & PNT Resilience Monitor')
 st.markdown('*Research study conducted at the "Constantin Brâncuși" University of Târgu Jiu, Romania. Non-commercial academic research; not an official position of the University or of any other institution.*')
+DOM={'✈️ Aerial':[STRAT[0],STRAT[1]],'🚢 Maritime':[STRAT[2],STRAT[3]],'🌍 Terrestrial':[STRAT[5]],'📒 Methods and research log':[STRAT[4]]}
+DKEY={'✈️ Aerial':'aerial','🚢 Maritime':'maritime','🌍 Terrestrial':'terrestrial'}
+MODEL={'aerial':'Autoencoder on 10-minute ADS-B features, input monitor and input-conditioned activation check; retrained daily on clean bins only (from 24 Dec 2026).',
+       'maritime':'Not yet: the AIS pilot (16-20 Dec 2026) is too short to train a model. Planned: anomaly model per cell-hour once enough days are collected.',
+       'terrestrial':'Sidereal C/N0 baseline per station and satellite (statistical model, reference days refreshed). A learned daily model is planned.'}
+COL={'gray':('#8a8f98','no recent data / baseline building'),'green':('#2e9d57','normal'),'yellow':('#e0a800','one indicator unusual'),'red':('#d62d20','two independent sources agree')}
+pa=os.path.join(PUB,'alarme.json'); ALR=js(pa) if os.path.exists(pa) else None
+if ALR:
+    st.markdown("""<style>.lamp{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.lamp.red{animation:blink 1s steps(2,start) infinite;box-shadow:0 0 10px #d62d20}
+@keyframes blink{to{visibility:hidden}} @media (prefers-reduced-motion:reduce){.lamp.red{animation:none}}</style>""",unsafe_allow_html=True)
+    cs=st.columns(3)
+    for c,(lab,k) in zip(cs,DKEY.items()):
+        d=ALR['domains'][k]; col,txt=COL[d['level']]
+        c.markdown(f"<span class='lamp {d['level']}' style='background:{col}' role='img' aria-label='{d['level']}'></span>**{lab}** · {d['level'].upper()} ({txt})",unsafe_allow_html=True)
+        c.caption(f"{d['reason']} Data day: {d['data_day'] or 'n/a'}.")
+    st.caption(f"Alarm status computed {ALR['generated']}. {ALR['note']}")
 with st.sidebar:
-    strat=st.radio('Data layer',STRAT,help='The layers are computed and shown separately; they are not merged.')
+    dom=st.radio('Domain',list(DOM),help='Each domain is a tree of data layers. Layers are computed and shown separately; they are not merged.')
+    strat=st.radio('Branch',DOM[dom]) if len(DOM[dom])>1 else DOM[dom][0]
+    if dom in DKEY: st.caption(f"**Training model ({DKEY[dom]}).** {MODEL[DKEY[dom]]}")
 LEGAL="""**Institutional framework.** This platform is a research study carried out at the "Constantin Brâncuși" University of Târgu Jiu, Romania. It is non-commercial academic research. Results and interpretations belong to the author and are not an official position of the University or of any other institution.
 
 **No endorsement.** The platform is not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO; their names are used only to cite data and sources.

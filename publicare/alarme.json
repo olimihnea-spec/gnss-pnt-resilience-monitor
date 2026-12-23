@@ -1,0 +1,23 @@
+{
+ "generated": "2026-12-23",
+ "recent_days": 3,
+ "overall": "yellow",
+ "domains": {
+  "aerial": {
+   "level": "green",
+   "reason": "Degraded cells within the usual range of the previous 7 days.",
+   "data_day": "2026-12-22"
+  },
+  "maritime": {
+   "level": "green",
+   "reason": "Corroborated position jumps within the usual range.",
+   "data_day": "2026-12-20"
+  },
+  "terrestrial": {
+   "level": "yellow",
+   "reason": "L1-only signal drop at ground stations: COST00ROU 2026-12-20. Air-ground study pending.",
+   "data_day": "2026-12-20"
+  }
+ },
+ "note": "Daily, not real time: an alarm means an anomaly in the latest processed data. Red only when two independent sources agree. No source location; no attribution."
+}
