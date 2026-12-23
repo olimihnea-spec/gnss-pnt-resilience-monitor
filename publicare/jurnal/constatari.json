@@ -366,6 +366,17 @@
    "source": "Platform computation (Methods and design tab, 03, last section); daily results in publicare/model",
    "status": "To test – runs daily from 24 Dec 2026",
    "next": "Review the daily results at the 15 Jan 2027 review; first confirmatory evaluation when new events have been found by the automatic study."
+  },
+  {
+   "id": "F34",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Design",
+   "title": "Platform organised in three domain trees, each with a daily training model and an alarm lamp",
+   "finding": "Aerial, maritime and terrestrial domains each have a model retrained daily, with thresholds at 1% false alarms. Aerial: autoencoder, input monitor and ICAC. Maritime: isolation forest on AIS cell-hour aggregates. On 20 Dec it found 12 anomalous cell-hours out of 3,141 (0.38%), below the 3% flag. Terrestrial: isolation forest on station-day indicators; known event days never enter training. It flagged all 24 known event days. This is a consistency check, not an independent validation, because the events were defined from the same indicators. On 76 recent clean station-days it flagged one (1.3%, close to the calibrated 1%): ISTA00TUR on 20 Dec 2026, the same day as the Constanta L1-only drop. This is a candidate only; it may be a false alarm. Alarm lamps: grey (no recent data), green, yellow (one indicator unusual) and red blinking only when the automatic air-ground study finds an association on a recent, non-retrospective day.",
+   "source": "Platform computation (alarme.json, publicare/model)",
+   "status": "To test – runs daily from 24 Dec 2026",
+   "next": "Check ISTA00TUR 20 Dec with the C/N0 frequency signature and the air-ground study; review the false-alarm rate of each model at the 15 Jan 2027 review."
   }
  ]
 }

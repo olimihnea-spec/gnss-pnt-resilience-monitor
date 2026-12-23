@@ -7,6 +7,8 @@ PUB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 AZI = dt.date.today(); RECENT = 3; ORD = ['gray', 'green', 'yellow', 'red']
 recent = lambda z: (AZI - dt.date.fromisoformat(str(z)[:10])).days <= RECENT
 def rez(level, reason, day=None): return dict(level=level, reason=reason, data_day=day)
+def model(n):
+    p = os.path.join(PUB, 'model', n); return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
 def aerian():
     fs = sorted(glob.glob(os.path.join(PUB, 'zile', '*_sumar.json')))
@@ -28,6 +30,8 @@ def maritim():
     if not recent(z): return rez('gray', f'Latest AIS day {z} is older than {RECENT} days (AIS pilot collected 16-20 Dec 2026).', z)
     if len(S) < 4: return rez('gray', 'Baseline still building (fewer than 3 earlier days).', z)
     n = S[-1]['hex_ora_cu_salt_coroborat']; m = float(np.median([s['hex_ora_cu_salt_coroborat'] for s in S[-8:-1]]))
+    M = model('maritim_ultima.json')
+    if M.get('flag') and M.get('latest_day') == z: return rez('yellow', f"Training model: {M['anomalous_cell_hours']} anomalous cell-hours ({100 * M['anomalous_share_latest_day']:.1f}%, calibrated 1%).", z)
     return rez('yellow', f'{n} cell-hours with corroborated position jumps (7-day median {m:.0f}).', z) if n >= max(2 * m, m + 5) else rez('green', 'Corroborated position jumps within the usual range.', z)
 
 def terestru():
@@ -37,7 +41,10 @@ def terestru():
     asoc = [a for a in A if a['result'].startswith('air-ground association') and 'Retrospective' not in a['status'] and recent(a['date'])]
     if asoc: return rez('red', 'Air and ground agree (automatic study, rule pre-registered): ' + '; '.join(f"{a['station']} {a['date']}" for a in asoc), max(a['date'] for a in asoc))
     L1 = E[E.semnatura.astype(str).str.startswith('doar L1') & E.data.map(recent)]
-    if len(L1): return rez('yellow', 'L1-only signal drop at ground stations: ' + '; '.join(f'{r.statie} {r.data}' for r in L1.itertuples()) + '. Air-ground study pending.', str(L1.data.max()))
+    M = model('terestru_ultima.json'); cand = [c for c in M.get('new_candidates_not_in_event_list', []) if recent(c.split()[-1])]
+    extra = (' Training model candidates (not in the rule-based list): ' + '; '.join(cand) + '.') if cand else ''
+    if len(L1): return rez('yellow', 'L1-only signal drop at ground stations: ' + '; '.join(f'{r.statie} {r.data}' for r in L1.itertuples()) + '. Air-ground study pending.' + extra, str(L1.data.max()))
+    if cand: return rez('yellow', 'Training model flags unusual station-days:' + extra[len(' Training model candidates (not in the rule-based list):'):], max(c.split()[-1] for c in cand))
     return rez('green', f'No L1-only signature at the ground stations in the last {RECENT} days.', str(E.data.max()) if len(E) else None)
 
 D = {'aerial': aerian(), 'maritime': maritim(), 'terrestrial': terestru()}

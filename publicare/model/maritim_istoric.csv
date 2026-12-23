@@ -1,0 +1,2 @@
+model,days_available,latest_day,train_days,train_cell_hours,test_cell_hours,expected_false_alarm,anomalous_share_latest_day,anomalous_cell_hours,anomalous_cells,flag,status,run_date
+IsolationForest on AIS cell-hour aggregates (>= 3 vessels),5,2026-12-20,4,8126,3141,0.01,0.0038,12,11,False,Exploratory. Flag = more than 3% anomalous cell-hours (three times the calibrated 1%) and at least 10 cell-hours. Aggregates only; no vessel identifiers; no attribution.,2026-12-23

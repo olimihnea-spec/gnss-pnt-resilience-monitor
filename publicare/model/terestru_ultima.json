@@ -1,0 +1,51 @@
+{
+ "model": "IsolationForest on station-day ground features (robust per-station scaling)",
+ "latest_day": "2026-12-22",
+ "test_days": 3,
+ "train_station_days": 215,
+ "stations": 32,
+ "expected_false_alarm": 0.01,
+ "known_events_flagged_out_of_sample": "24 of 24",
+ "known_events": [
+  "BSHM00ISR 2026-12-09: flagged",
+  "BSHM00ISR 2026-12-10: flagged",
+  "BSHM00ISR 2026-12-11: flagged",
+  "BSHM00ISR 2026-12-13: flagged",
+  "BSHM00ISR 2026-12-15: flagged",
+  "COST00ROU 2026-12-20: flagged",
+  "DUBI00ARE 2026-12-09: flagged",
+  "DUBI00ARE 2026-12-10: flagged",
+  "DUBI00ARE 2026-12-13: flagged",
+  "DUBI00ARE 2026-12-16: flagged",
+  "IGEO00MDA 2026-12-15: flagged",
+  "JPLM00USA 2026-12-09: flagged",
+  "JPLM00USA 2026-12-11: flagged",
+  "JPLM00USA 2026-12-12: flagged",
+  "JPLM00USA 2026-12-13: flagged",
+  "JPLM00USA 2026-12-14: flagged",
+  "JPLM00USA 2026-12-15: flagged",
+  "JPLM00USA 2026-12-16: flagged",
+  "JPLM00USA 2026-12-17: flagged",
+  "JPLM00USA 2026-12-18: flagged",
+  "JPLM00USA 2026-12-20: flagged",
+  "JPLM00USA 2026-12-21: flagged",
+  "JPLM00USA 2026-12-22: flagged",
+  "RIGA00LVA 2026-12-17: flagged"
+ ],
+ "consistency_note": "Not an independent validation: event days were defined from the same ground indicators (L1-only drop, L1 loss). This only checks that the model is consistent with the rule-based list.",
+ "flagged_recent_station_days": [
+  "COST00ROU 2026-12-20",
+  "ISTA00TUR 2026-12-20",
+  "JPLM00USA 2026-12-20",
+  "JPLM00USA 2026-12-21",
+  "JPLM00USA 2026-12-22"
+ ],
+ "new_candidates_not_in_event_list": [
+  "ISTA00TUR 2026-12-20"
+ ],
+ "recent_clean_station_days": 76,
+ "recent_clean_flag_rate": 0.013,
+ "flag": true,
+ "status": "Exploratory. Known event days never enter training, so their flags are out-of-sample checks. No source location; no attribution.",
+ "run_date": "2026-12-23"
+}

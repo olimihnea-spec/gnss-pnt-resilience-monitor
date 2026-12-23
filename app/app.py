@@ -20,8 +20,8 @@ st.markdown('*Research study conducted at the "Constantin Brâncuși" University
 DOM={'✈️ Aerial':[STRAT[0],STRAT[1]],'🚢 Maritime':[STRAT[2],STRAT[3]],'🌍 Terrestrial':[STRAT[5]],'📒 Methods and research log':[STRAT[4]]}
 DKEY={'✈️ Aerial':'aerial','🚢 Maritime':'maritime','🌍 Terrestrial':'terrestrial'}
 MODEL={'aerial':'Autoencoder on 10-minute ADS-B features, input monitor and input-conditioned activation check; retrained daily on clean bins only (from 24 Dec 2026).',
-       'maritime':'Not yet: the AIS pilot (16-20 Dec 2026) is too short to train a model. Planned: anomaly model per cell-hour once enough days are collected.',
-       'terrestrial':'Sidereal C/N0 baseline per station and satellite (statistical model, reference days refreshed). A learned daily model is planned.'}
+       'maritime':'Isolation forest on AIS cell-hour aggregates (at least 3 vessels), retrained daily on all earlier days and tested on the latest day; threshold at 1% false alarms. Few days so far: exploratory.',
+       'terrestrial':'Sidereal C/N0 baseline per station and satellite, plus an isolation forest on station-day indicators retrained daily; known event days never enter training. Threshold at 1% false alarms.'}
 COL={'gray':('#8a8f98','no recent data / baseline building'),'green':('#2e9d57','normal'),'yellow':('#e0a800','one indicator unusual'),'red':('#d62d20','two independent sources agree')}
 pa=os.path.join(PUB,'alarme.json'); ALR=js(pa) if os.path.exists(pa) else None
 if ALR:
@@ -38,6 +38,10 @@ with st.sidebar:
     dom=st.radio('Domain',list(DOM),help='Each domain is a tree of data layers. Layers are computed and shown separately; they are not merged.')
     strat=st.radio('Branch',DOM[dom]) if len(DOM[dom])>1 else DOM[dom][0]
     if dom in DKEY: st.caption(f"**Training model ({DKEY[dom]}).** {MODEL[DKEY[dom]]}")
+    if dom in DKEY:
+        pm=os.path.join(PUB,'model',{'aerial':'invatare_zilnica_ultima.json','maritime':'maritim_ultima.json','terrestrial':'terestru_ultima.json'}[DKEY[dom]])
+        if os.path.exists(pm):
+            with st.expander('Training model · latest run'): st.json(js(pm))
 LEGAL="""**Institutional framework.** This platform is a research study carried out at the "Constantin Brâncuși" University of Târgu Jiu, Romania. It is non-commercial academic research. Results and interpretations belong to the author and are not an official position of the University or of any other institution.
 
 **No endorsement.** The platform is not affiliated with or endorsed by adsb.lol, GPSJAM, the Danish Maritime Authority, EASA, EUROCONTROL or ICAO; their names are used only to cite data and sources.
