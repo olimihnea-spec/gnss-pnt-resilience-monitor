@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "period_start": "2026-12-16",
  "planned_review": "2027-01-15",
  "note": "The log is extended as the exploration continues over 30 days; the research direction and the manuscript will be based on how these findings evolve over time. Entries are not rewritten: when a finding changes, a new dated entry is added.",
@@ -278,6 +278,17 @@
    "source": "IGS BSHM00ISR via the BKG data centre (attribution: IGS; Johnston, Riddell and Hausler 2017); adsb.lol archives 10, 12 and 14 Dec 2026 (ODbL), deleted after extraction",
    "status": "Measured – single event",
    "next": "The loss-of-L1 indicator now runs daily. The ground mask was extended after the C/N0-only analysis had been run (post hoc), and the control day 14 Dec itself contains an 18-minute loss; the traffic decrease may also have other causes (receiver coverage) that we cannot rule out."
+  },
+  {
+   "id": "F26",
+   "date": "2026-12-23",
+   "domain": "Method",
+   "kind": "Literature",
+   "title": "Silent degradation also affects on-board AI models: a parallel, not evidence",
+   "finding": "Ma and Bloom (arXiv preprint, Oct 2026) study quantized neural networks whose stored weights are corrupted by bit flips from high-energy particles, so that performance degrades while the model keeps producing outputs. Their runtime method ('Projection Healing') concentrates undamaged weights and activations in a low-rank subspace, reconstructs flagged corrupted coordinates, and extends the operational scrub interval by a median of 2.04x at +5% RMSE on six regression benchmarks (SECDED ECC: 1.62x). The parallel with this platform is conceptual: a system that looks healthy from inside can be degraded, so integrity should be monitored rather than assumed. PRII monitors the GNSS signal layer from outside; their method monitors the model layer from inside. A two-layer integrity hypothesis (signal plus model, each with its own indicator) is noted as a framing only.",
+   "source": "Ma P.X., Bloom J.S. (2026), A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals, arXiv:2610.27621 (preprint, not peer-reviewed; CC0)",
+   "status": "Noted – framing, not validation",
+   "next": "No data on this platform test the model layer. Before any manuscript use: read the full text, check peer-reviewed status and affiliations, and design a test in which both layers are measured on the same system."
   }
  ]
 }
