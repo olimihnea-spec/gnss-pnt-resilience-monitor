@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-24",
  "recent_days": 3,
- "overall": "green",
+ "overall": "yellow",
  "domains": {
   "aerial": {
    "level": "green",
@@ -9,14 +9,14 @@
    "data_day": "2026-12-23"
   },
   "maritime": {
-   "level": "gray",
-   "reason": "Latest AIS day 2026-12-20 is older than 3 days (AIS pilot collected 16-20 Dec 2026).",
-   "data_day": "2026-12-20"
+   "level": "yellow",
+   "reason": "10 cell-hours with corroborated position jumps (7-day median 5).",
+   "data_day": "2026-12-21"
   },
   "terrestrial": {
    "level": "green",
    "reason": "No L1-only signature at the ground stations in the last 3 days.",
-   "data_day": "2026-12-22"
+   "data_day": "2026-12-23"
   }
  },
  "note": "Daily, not real time: an alarm means an anomaly in the latest processed data. Red only when two independent sources agree. No source location; no attribution."

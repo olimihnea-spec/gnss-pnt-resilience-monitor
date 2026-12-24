@@ -1,6 +1,16 @@
 {
- "run_date": "2026-12-23",
- "new_station_days": 0,
+ "run_date": "2026-12-24",
+ "new_station_days": 31,
  "test_days": 7,
- "status": "waiting for data"
+ "feature_station_days": 31,
+ "latest_day": "2026-12-23",
+ "test_window": [
+  "2026-12-17",
+  "2026-12-23"
+ ],
+ "train_bins": 0,
+ "train_stations": 0,
+ "test_bins": 0,
+ "test_event_bins": 0,
+ "status": "waiting for data (need at least 200 clean training bins older than the test window, and test bins from the same stations)"
 }

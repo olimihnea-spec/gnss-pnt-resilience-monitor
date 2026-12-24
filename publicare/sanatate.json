@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "level": "green",
  "checks": [
   {
    "name": "ADS-B daily run (07:00)",
    "ok": true,
-   "detail": "latest processed day 2026-12-22; log finished: True"
+   "detail": "latest processed day 2026-12-23; log finished: True"
   },
   {
    "name": "AIS daily run (08:30)",
@@ -20,27 +20,27 @@
   {
    "name": "Aerial model",
    "ok": true,
-   "detail": "last run 2026-12-23; status waiting for data"
+   "detail": "last run 2026-12-24; status waiting for data (need at least 200 clean training bins olde"
   },
   {
    "name": "Maritime model",
    "ok": true,
-   "detail": "last run 2026-12-23; status Exploratory. Flag = more than 3% anomalous cell-hours (three"
+   "detail": "last run 2026-12-24; status Exploratory. Flag = more than 3% anomalous cell-hours (three"
   },
   {
    "name": "Terrestrial model",
    "ok": true,
-   "detail": "last run 2026-12-23; status Exploratory. Known event days never enter training, so their"
+   "detail": "last run 2026-12-24; status Exploratory. Known event days never enter training, so their"
   },
   {
    "name": "Alarm lamps",
    "ok": true,
-   "detail": "last run 2026-12-23; status "
+   "detail": "last run 2026-12-24; status "
   },
   {
    "name": "Pre-publication tests",
    "ok": true,
-   "detail": "7 tests, failed: none"
+   "detail": "8 tests, failed: none"
   },
   {
    "name": "Script backup (local disk C:)",
