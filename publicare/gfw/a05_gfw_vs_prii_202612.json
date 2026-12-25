@@ -1,0 +1,73 @@
+{
+ "method": "H3 res.4 cell-days with >=3 GFW SAR detections and >=10 ADS-B aircraft; degraded = aircraft-weighted PRII < 0.9",
+ "days": [
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-20",
+  "2026-12-22"
+ ],
+ "cell_days": 2876,
+ "cells": 1934,
+ "degraded_cell_days": 215,
+ "between_cells": {
+  "share_without_AIS_degraded": 0.515,
+  "share_without_AIS_not_degraded": 0.316,
+  "difference_CI95_cell_bootstrap": [
+   0.127,
+   0.273
+  ],
+  "spearman_PRII_vs_share": -0.189
+ },
+ "within_cells": {
+  "cells_with_both_kinds_of_day": 68,
+  "median_difference_degraded_minus_not": 0.014,
+  "cells_higher_on_degraded_days": 35,
+  "cells_lower_on_degraded_days": 24
+ },
+ "by_continent": {
+  "Africa": {
+   "cell_days": 25,
+   "degraded": 2,
+   "share_deg": 0.25,
+   "share_not": 0.5
+  },
+  "Asia": {
+   "cell_days": 179,
+   "degraded": 39,
+   "share_deg": 0.667,
+   "share_not": 0.404
+  },
+  "Europe": {
+   "cell_days": 248,
+   "degraded": 5,
+   "share_deg": 0.432,
+   "share_not": 0.205
+  },
+  "North America": {
+   "cell_days": 59,
+   "degraded": 1,
+   "share_deg": 0.0,
+   "share_not": 0.538
+  },
+  "Ocean/mare": {
+   "cell_days": 2352,
+   "degraded": 167,
+   "share_deg": 0.479,
+   "share_not": 0.309
+  },
+  "Oceania": {
+   "cell_days": 8,
+   "degraded": 1,
+   "share_deg": 0.19,
+   "share_not": 0.536
+  },
+  "South America": {
+   "cell_days": 5,
+   "degraded": 0,
+   "share_deg": null,
+   "share_not": 0.648
+  }
+ },
+ "note": "Exploratory association, not causation; no source location, no attribution. Powered by Global Fishing Watch (CC BY-NC 4.0)."
+}

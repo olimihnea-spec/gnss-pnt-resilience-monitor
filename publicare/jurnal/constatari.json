@@ -410,6 +410,17 @@
    "source": "Platform computation (publicare/gfw/a04_gfw_vs_dma_202612.json). Powered by Global Fishing Watch (CC BY-NC 4.0); DMA open AIS data. Aggregates only, no vessel identifiers.",
    "status": "Measured - exploratory, five days, one region",
    "next": "Repeat with more DMA days and with GFW data re-downloaded for 19-21 Dec; then the second comparison (ADS-B PRII over sea cells)."
+  },
+  {
+   "id": "F38",
+   "date": "2026-12-25",
+   "domain": "Maritime",
+   "kind": "Measured",
+   "title": "Vessels without AIS (GFW satellite radar) against GNSS degradation seen by aircraft (ADS-B PRII), 16-22 Dec 2026",
+   "finding": "Same H3 res.4 cell and day; cell-days with at least 3 GFW Sentinel-1 detections and at least 10 ADS-B aircraft (2,876 cell-days, 1,934 cells, five days: 16, 17, 18, 20, 22 Dec). Degraded = aircraft-weighted PRII below 0.9 (215 cell-days). (1) Between cells: share of detections without AIS 51.5% in degraded cell-days against 31.6% in the others; difference 95% CI 12.7-27.3 percentage points (bootstrap over cells, 2,000 resamples); Spearman PRII vs share -0.19. (2) Within the same cell (68 cells with both degraded and non-degraded days): median difference +1.4 points; 35 cells higher and 24 lower on degraded days (sign test p = 0.19); with a simple mean per day type the median difference is 0.0. Reading, in our opinion: the two phenomena occur in the same sea regions, but within a given region the share without AIS does not clearly rise on the days when aircraft see GNSS degradation. The association therefore seems geographic (shared regions, possibly shared conditions) rather than day-to-day; it does not show that GNSS interference causes missing AIS. No source location and no attribution. Between-cell figures recomputed with a second implementation: identical (51.5%, 31.6%, 2,876 and 215).",
+   "source": "Platform computation (publicare/gfw/a05_gfw_vs_prii_202612.json). Powered by Global Fishing Watch (CC BY-NC 4.0); ADS-B from adsb.lol. Aggregates only.",
+   "status": "Measured - exploratory association, five days",
+   "next": "More days (GFW monthly downloads; complete 19-21 Dec) to give the within-cell comparison enough power; same test at hourly resolution near the satellite pass."
   }
  ]
 }
