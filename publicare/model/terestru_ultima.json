@@ -1,11 +1,11 @@
 {
  "model": "IsolationForest on station-day ground features (robust per-station scaling)",
- "latest_day": "2026-12-23",
+ "latest_day": "2026-12-24",
  "test_days": 3,
- "train_station_days": 234,
+ "train_station_days": 253,
  "stations": 32,
  "expected_false_alarm": 0.01,
- "known_events_flagged_out_of_sample": "27 of 27",
+ "known_events_flagged_out_of_sample": "27 of 28",
  "known_events": [
   "BSHM00ISR 2026-12-09: flagged",
   "BSHM00ISR 2026-12-10: flagged",
@@ -18,7 +18,7 @@
   "DUBI00ARE 2026-12-13: flagged",
   "DUBI00ARE 2026-12-16: flagged",
   "DUBI00ARE 2026-12-22: flagged",
-  "DUBI00ARE 2026-12-23: flagged",
+  "DUBI00ARE 2026-12-23: not flagged",
   "IGEO00MDA 2026-12-15: flagged",
   "JPLM00USA 2026-12-09: flagged",
   "JPLM00USA 2026-12-11: flagged",
@@ -33,20 +33,23 @@
   "JPLM00USA 2026-12-21: flagged",
   "JPLM00USA 2026-12-22: flagged",
   "JPLM00USA 2026-12-23: flagged",
+  "JPLM00USA 2026-12-24: flagged",
   "RIGA00LVA 2026-12-17: flagged"
  ],
  "consistency_note": "Not an independent validation: event days were defined from the same ground indicators (L1-only drop, L1 loss). This only checks that the model is consistent with the rule-based list.",
  "flagged_recent_station_days": [
   "DUBI00ARE 2026-12-22",
-  "DUBI00ARE 2026-12-23",
-  "JPLM00USA 2026-12-21",
+  "DUBI00ARE 2026-12-24",
   "JPLM00USA 2026-12-22",
-  "JPLM00USA 2026-12-23"
+  "JPLM00USA 2026-12-23",
+  "JPLM00USA 2026-12-24"
  ],
- "new_candidates_not_in_event_list": [],
- "recent_clean_station_days": 85,
- "recent_clean_flag_rate": 0.0,
- "flag": false,
+ "new_candidates_not_in_event_list": [
+  "DUBI00ARE 2026-12-24"
+ ],
+ "recent_clean_station_days": 86,
+ "recent_clean_flag_rate": 0.012,
+ "flag": true,
  "status": "Exploratory. Known event days never enter training, so their flags are out-of-sample checks. No source location; no attribution.",
- "run_date": "2026-12-24"
+ "run_date": "2026-12-25"
 }
