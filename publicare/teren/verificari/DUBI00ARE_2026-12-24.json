@@ -1,0 +1,75 @@
+{
+ "station": "DUBI00ARE",
+ "date": "2026-12-24",
+ "frequency_signature": {
+  "epochs_L1_down_3dB": 17,
+  "L1_dB": -7.9,
+  "L2C_dB": -9.2,
+  "L2W_dB": -14.8,
+  "L5_dB": null,
+  "windows_gps_time": "16:53-17:01 (17 ep.)"
+ },
+ "reference_days_epochs_L1_down_3dB": {
+  "2026-12-09": 275,
+  "2026-12-10": 72,
+  "2026-12-11": 0,
+  "2026-12-12": 7,
+  "2026-12-13": 158,
+  "2026-12-14": 1,
+  "2026-12-15": 1
+ },
+ "overlap_with_same_day_events": {
+  "JPLM00USA": {
+   "event_windows": "00:14-00:22; 00:35-00:40; 00:46-20:19",
+   "candidate_epochs_inside": 17,
+   "candidate_epochs": 17
+  }
+ },
+ "air_daily_within_300km": {
+  "2026-12-16": {
+   "cells": 187,
+   "PRII_median": 0.958,
+   "share_cells_PRII_below_0_9": 0.166
+  },
+  "2026-12-17": {
+   "cells": 197,
+   "PRII_median": 0.922,
+   "share_cells_PRII_below_0_9": 0.31
+  },
+  "2026-12-18": {
+   "cells": 196,
+   "PRII_median": 0.955,
+   "share_cells_PRII_below_0_9": 0.173
+  },
+  "2026-12-19": {
+   "cells": 190,
+   "PRII_median": 0.937,
+   "share_cells_PRII_below_0_9": 0.211
+  },
+  "2026-12-20": {
+   "cells": 167,
+   "PRII_median": 0.941,
+   "share_cells_PRII_below_0_9": 0.18
+  },
+  "2026-12-21": {
+   "cells": 180,
+   "PRII_median": 0.945,
+   "share_cells_PRII_below_0_9": 0.217
+  },
+  "2026-12-22": {
+   "cells": 202,
+   "PRII_median": 0.934,
+   "share_cells_PRII_below_0_9": 0.238
+  },
+  "2026-12-23": {
+   "cells": 177,
+   "PRII_median": 0.955,
+   "share_cells_PRII_below_0_9": 0.141
+  },
+  "2026-12-24": {
+   "cells": 192,
+   "PRII_median": 0.935,
+   "share_cells_PRII_below_0_9": 0.219
+  }
+ }
+}

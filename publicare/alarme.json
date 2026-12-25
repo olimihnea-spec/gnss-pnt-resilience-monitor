@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-25",
  "recent_days": 3,
- "overall": "yellow",
+ "overall": "green",
  "domains": {
   "aerial": {
    "level": "green",
@@ -14,8 +14,8 @@
    "data_day": "2026-12-22"
   },
   "terrestrial": {
-   "level": "yellow",
-   "reason": "Training model flags unusual station-days: DUBI00ARE 2026-12-24.",
+   "level": "green",
+   "reason": "No L1-only signature at the ground stations in the last 3 days.",
    "data_day": "2026-12-24"
   }
  },
