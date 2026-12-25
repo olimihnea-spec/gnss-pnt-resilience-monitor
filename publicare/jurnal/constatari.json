@@ -399,6 +399,17 @@
    "source": "Methods and design tab, 04_preregistration_M4.md; daily counts in publicare/model/m4_confirmare_stare.json; OSF Registries https://osf.io/ky67d (registered 23 Dec 2026, 21:43 UTC; DOI 10.17605/OSF.IO/KY67D)",
    "status": "Pre-registered – collecting data",
    "next": "The analysis runs automatically once when the minimum sample is reached (or after 31 Mar 2027)."
+  },
+  {
+   "id": "F37",
+   "date": "2026-12-25",
+   "domain": "Maritime",
+   "kind": "Measured",
+   "title": "Satellite radar vessel detections (GFW) checked against an independent AIS source (Danish Maritime Authority), 16-22 Dec 2026",
+   "finding": "Five days (16, 17, 18, 20, 22 Dec; 19 and 21 Dec excluded because the GFW source had no AIS matching on those days). 2,027 Sentinel-1 detections fell inside DMA coverage (H3 cells with at least 3 DMA vessels that day). For each detection we asked whether DMA recorded any AIS position within 1 km and 10 minutes. Detections that GFW matched to AIS: 67.3% also seen by DMA (n = 1,731); detections GFW left unmatched: 12.8% seen by DMA (n = 296), against a chance level of 3.2% for random points in the same cells and times (22 Dec). By length, unmatched detections were seen by DMA in 6.5% (<30 m), 13.3% (30-60 m) and 20.5% (>60 m) of cases. Reading: the two sources agree to a large extent; most GFW \"unmatched\" detections are also absent from DMA, so the share without AIS does not seem to be inflated much by GFW matching; about one in ten has an AIS position nearby in DMA, more often for large vessels; and DMA does not see about one third of the vessels GFW matched, which suggests DMA coverage gaps offshore. Absence of AIS is not evidence of GNSS interference or spoofing. Figures checked by a second implementation (BallTree, per-minute windows) on 22 Dec: identical (54.2% and 8.9%).",
+   "source": "Platform computation (publicare/gfw/a04_gfw_vs_dma_202612.json). Powered by Global Fishing Watch (CC BY-NC 4.0); DMA open AIS data. Aggregates only, no vessel identifiers.",
+   "status": "Measured - exploratory, five days, one region",
+   "next": "Repeat with more DMA days and with GFW data re-downloaded for 19-21 Dec; then the second comparison (ADS-B PRII over sea cells)."
   }
  ]
 }

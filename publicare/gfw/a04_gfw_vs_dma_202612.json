@@ -1,0 +1,104 @@
+{
+ "method": "For each GFW SAR detection inside DMA coverage: any DMA AIS position within R km and +-10 min",
+ "days": {
+  "2026-12-16": "404 SAR detections inside DMA coverage (218 cells)",
+  "2026-12-17": "629 SAR detections inside DMA coverage (200 cells)",
+  "2026-12-18": "310 SAR detections inside DMA coverage (197 cells)",
+  "2026-12-19": "skipped: no AIS matching in GFW source",
+  "2026-12-20": "368 SAR detections inside DMA coverage (196 cells)",
+  "2026-12-21": "skipped: no AIS matching in GFW source",
+  "2026-12-22": "316 SAR detections inside DMA coverage (190 cells)"
+ },
+ "by_gfw_category": {
+  "matched_to_AIS_by_GFW": {
+   "n": 1731,
+   "seen_by_DMA_within_1km": 0.673,
+   "seen_by_DMA_within_2km": 0.693
+  },
+  "unmatched_by_GFW": {
+   "n": 296,
+   "seen_by_DMA_within_1km": 0.128,
+   "seen_by_DMA_within_2km": 0.169
+  }
+ },
+ "by_length_unmatched": {
+  "<30 m": {
+   "n": 139,
+   "seen_by_DMA_within_1km": 0.065,
+   "seen_by_DMA_within_2km": 0.115
+  },
+  "30-60 m": {
+   "n": 45,
+   "seen_by_DMA_within_1km": 0.133,
+   "seen_by_DMA_within_2km": 0.2
+  },
+  ">60 m": {
+   "n": 112,
+   "seen_by_DMA_within_1km": 0.205,
+   "seen_by_DMA_within_2km": 0.223
+  }
+ },
+ "by_day": {
+  "2026-12-16": {
+   "matched": {
+    "n": 366,
+    "seen_by_DMA_within_1km": 0.475,
+    "seen_by_DMA_within_2km": 0.516
+   },
+   "unmatched": {
+    "n": 38,
+    "seen_by_DMA_within_1km": 0.211,
+    "seen_by_DMA_within_2km": 0.237
+   }
+  },
+  "2026-12-17": {
+   "matched": {
+    "n": 468,
+    "seen_by_DMA_within_1km": 0.878,
+    "seen_by_DMA_within_2km": 0.891
+   },
+   "unmatched": {
+    "n": 161,
+    "seen_by_DMA_within_1km": 0.106,
+    "seen_by_DMA_within_2km": 0.13
+   }
+  },
+  "2026-12-18": {
+   "matched": {
+    "n": 287,
+    "seen_by_DMA_within_1km": 0.655,
+    "seen_by_DMA_within_2km": 0.655
+   },
+   "unmatched": {
+    "n": 23,
+    "seen_by_DMA_within_1km": 0.174,
+    "seen_by_DMA_within_2km": 0.217
+   }
+  },
+  "2026-12-20": {
+   "matched": {
+    "n": 339,
+    "seen_by_DMA_within_1km": 0.723,
+    "seen_by_DMA_within_2km": 0.752
+   },
+   "unmatched": {
+    "n": 29,
+    "seen_by_DMA_within_1km": 0.172,
+    "seen_by_DMA_within_2km": 0.276
+   }
+  },
+  "2026-12-22": {
+   "matched": {
+    "n": 271,
+    "seen_by_DMA_within_1km": 0.542,
+    "seen_by_DMA_within_2km": 0.557
+   },
+   "unmatched": {
+    "n": 45,
+    "seen_by_DMA_within_1km": 0.089,
+    "seen_by_DMA_within_2km": 0.156
+   }
+  }
+ },
+ "note": "Exploratory. Aggregates only; no vessel identifiers. GFW: Powered by Global Fishing Watch (CC BY-NC 4.0). DMA AIS open data."
+}
