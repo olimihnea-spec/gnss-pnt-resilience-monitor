@@ -1,0 +1,71 @@
+{
+ "zi": "2026-12-24",
+ "versiune": "v2",
+ "hex_banda": 57155,
+ "hex_banda_cu_PRII": 31494,
+ "hex_banda_cu_R": 290,
+ "avioane_defecte_excluse": 260,
+ "episoade": 15905,
+ "episoade_coroborate": 7750,
+ "episoade_cenzurate": 7101,
+ "refacere_mediana_s": 22.1,
+ "prag_PRII_degradare": 0.9,
+ "hex_validare": 20951,
+ "rosii_gpsjam": 180,
+ "AUC_PRII_vs_GPSJam": 0.979,
+ "PRII_median_rosu": 0.9,
+ "PRII_median_nerosu": 1.0,
+ "hex_verzi_gpsjam": 20420,
+ "alarma_falsa_zone_curate": 0.0036,
+ "niveluri_confirmare": {
+  "0": 28281,
+  "1": 2312,
+  "2": 571,
+  "3": 330
+ },
+ "ipoteze_respinse": 3148,
+ "continente": [
+  {
+   "continent": "Africa",
+   "celule": 385,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 0
+  },
+  {
+   "continent": "Asia",
+   "celule": 3580,
+   "PRII_median": 0.997,
+   "celule_PRII_sub_0_9": 116
+  },
+  {
+   "continent": "Europe",
+   "celule": 4325,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 54
+  },
+  {
+   "continent": "North America",
+   "celule": 10995,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 0
+  },
+  {
+   "continent": "Ocean/mare",
+   "celule": 9040,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 86
+  },
+  {
+   "continent": "Oceania",
+   "celule": 1254,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 0
+  },
+  {
+   "continent": "South America",
+   "celule": 1915,
+   "PRII_median": 1.0,
+   "celule_PRII_sub_0_9": 0
+  }
+ ]
+}
