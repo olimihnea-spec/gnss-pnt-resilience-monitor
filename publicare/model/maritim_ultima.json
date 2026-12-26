@@ -1,15 +1,15 @@
 {
  "model": "IsolationForest on AIS cell-hour aggregates (>= 3 vessels)",
- "days_available": 7,
- "latest_day": "2026-12-22",
- "train_days": 6,
- "train_cell_hours": 12143,
- "test_cell_hours": 2889,
+ "days_available": 8,
+ "latest_day": "2026-12-23",
+ "train_days": 7,
+ "train_cell_hours": 14069,
+ "test_cell_hours": 2788,
  "expected_false_alarm": 0.01,
- "anomalous_share_latest_day": 0.0087,
- "anomalous_cell_hours": 25,
- "anomalous_cells": 20,
+ "anomalous_share_latest_day": 0.005,
+ "anomalous_cell_hours": 14,
+ "anomalous_cells": 12,
  "flag": false,
  "status": "Exploratory. Flag = more than 3% anomalous cell-hours (three times the calibrated 1%) and at least 10 cell-hours. Aggregates only; no vessel identifiers; no attribution.",
- "run_date": "2026-12-25"
+ "run_date": "2026-12-26"
 }

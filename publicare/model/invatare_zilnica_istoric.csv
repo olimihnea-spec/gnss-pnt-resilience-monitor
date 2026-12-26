@@ -2,3 +2,4 @@ run_date,new_station_days,test_days,status,feature_station_days,latest_day,test_
 2026-12-23,0,7,waiting for data,,,,,,,
 2026-12-24,31,7,"waiting for data (need at least 200 clean training bins older than the test window, and test bins from the same stations)",31.0,2026-12-23,"[""2026-12-17"", ""2026-12-23""]",0.0,0.0,0.0,0.0
 2026-12-25,31,7,"waiting for data (need at least 200 clean training bins older than the test window, and test bins from the same stations)",62.0,2026-12-24,"[""2026-12-18"", ""2026-12-24""]",0.0,0.0,0.0,0.0
+2026-12-26,31,7,"waiting for data (need at least 200 clean training bins older than the test window, and test bins from the same stations)",93.0,2026-12-25,"[""2026-12-19"", ""2026-12-25""]",0.0,0.0,0.0,0.0

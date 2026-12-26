@@ -1,12 +1,12 @@
 {
- "run_date": "2026-12-25",
+ "run_date": "2026-12-26",
  "new_station_days": 31,
  "test_days": 7,
- "feature_station_days": 62,
- "latest_day": "2026-12-24",
+ "feature_station_days": 93,
+ "latest_day": "2026-12-25",
  "test_window": [
-  "2026-12-18",
-  "2026-12-24"
+  "2026-12-19",
+  "2026-12-25"
  ],
  "train_bins": 0,
  "train_stations": 0,
