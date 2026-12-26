@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "period_start": "2026-12-16",
  "planned_review": "2027-01-15",
  "note": "The log is extended as the exploration continues over 30 days; the research direction and the manuscript will be based on how these findings evolve over time. Entries are not rewritten: when a finding changes, a new dated entry is added.",
@@ -421,6 +421,17 @@
    "source": "Platform computation (publicare/gfw/a05_gfw_vs_prii_202612.json). Powered by Global Fishing Watch (CC BY-NC 4.0); ADS-B from adsb.lol. Aggregates only.",
    "status": "Measured - exploratory association, five days",
    "next": "More days (GFW monthly downloads; complete 19-21 Dec) to give the within-cell comparison enough power; same test at hourly resolution near the satellite pass."
+  },
+  {
+   "id": "F39",
+   "date": "2026-12-26",
+   "domain": "Maritime",
+   "kind": "Measured",
+   "title": "Vessels without AIS (GFW satellite radar) against GNSS degradation seen by aircraft (ADS-B PRII), November and 16-22 December 2026",
+   "finding": "Same method as F38, extended to 35 days (1-30 Nov; 16, 17, 18, 20, 22 Dec): 22,449 cell-days, 4,332 cells, 1,745 degraded cell-days (aircraft-weighted PRII below 0.9). (1) Between cells: share of detections without AIS 46.8% in degraded cell-days against 34.1% in the others; difference 95% CI 8.5-17.2 percentage points (bootstrap over cells, 2,000 resamples); Spearman PRII vs share -0.16. (2) Within the same cell (641 cells with both kinds of day): median difference 0.0; 292 cells higher and 301 lower on degraded days (sign test p = 0.74). November alone: 19,573 cell-days; between cells 46.2% against 34.4% (CI 7.8-16.3 points); within cells 261 higher and 272 lower (p = 0.67). Recorded as observed; no interpretation is drawn here. No source location and no attribution. Checks: December alone with the extended script reproduces F38 exactly; combined figures recomputed with a second implementation: identical (22,449; 4,332; 1,745; 46.8%; 34.1%); simple-mean within-cell variant: median 0.0, 288 higher, 306 lower.",
+   "source": "Platform computation (publicare/gfw/a05_gfw_vs_prii_202611-12.json). Powered by Global Fishing Watch (CC BY-NC 4.0); ADS-B from adsb.lol. Aggregates only.",
+   "status": "Measured - exploratory, 35 days",
+   "next": "GFW vs DMA (a04) over the same period after its second-method check; complete 19-21 Dec with a new GFW download."
   }
  ]
 }

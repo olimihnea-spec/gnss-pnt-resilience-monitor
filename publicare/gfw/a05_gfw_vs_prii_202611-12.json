@@ -1,0 +1,103 @@
+{
+ "method": "H3 res.4 cell-days with >=3 GFW SAR detections and >=10 ADS-B aircraft; degraded = aircraft-weighted PRII < 0.9",
+ "days": [
+  "2026-11-01",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-22",
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-20",
+  "2026-12-22"
+ ],
+ "cell_days": 22449,
+ "cells": 4332,
+ "degraded_cell_days": 1745,
+ "between_cells": {
+  "share_without_AIS_degraded": 0.468,
+  "share_without_AIS_not_degraded": 0.341,
+  "difference_CI95_cell_bootstrap": [
+   0.085,
+   0.172
+  ],
+  "spearman_PRII_vs_share": -0.157
+ },
+ "within_cells": {
+  "cells_with_both_kinds_of_day": 641,
+  "median_difference_degraded_minus_not": 0.0,
+  "cells_higher_on_degraded_days": 292,
+  "cells_lower_on_degraded_days": 301
+ },
+ "by_continent": {
+  "Africa": {
+   "cell_days": 234,
+   "degraded": 10,
+   "share_deg": 0.518,
+   "share_not": 0.519
+  },
+  "Asia": {
+   "cell_days": 1324,
+   "degraded": 313,
+   "share_deg": 0.558,
+   "share_not": 0.395
+  },
+  "Europe": {
+   "cell_days": 1938,
+   "degraded": 40,
+   "share_deg": 0.316,
+   "share_not": 0.2
+  },
+  "North America": {
+   "cell_days": 354,
+   "degraded": 4,
+   "share_deg": 0.389,
+   "share_not": 0.482
+  },
+  "Ocean/mare": {
+   "cell_days": 18483,
+   "degraded": 1372,
+   "share_deg": 0.45,
+   "share_not": 0.342
+  },
+  "Oceania": {
+   "cell_days": 61,
+   "degraded": 3,
+   "share_deg": 0.281,
+   "share_not": 0.425
+  },
+  "South America": {
+   "cell_days": 55,
+   "degraded": 3,
+   "share_deg": 0.083,
+   "share_not": 0.514
+  }
+ },
+ "note": "Exploratory association, not causation; no source location, no attribution. Powered by Global Fishing Watch (CC BY-NC 4.0)."
+}
