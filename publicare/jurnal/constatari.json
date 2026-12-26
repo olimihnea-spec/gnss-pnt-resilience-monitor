@@ -432,6 +432,17 @@
    "source": "Platform computation (publicare/gfw/a05_gfw_vs_prii_202611-12.json). Powered by Global Fishing Watch (CC BY-NC 4.0); ADS-B from adsb.lol. Aggregates only.",
    "status": "Measured - exploratory, 35 days",
    "next": "GFW vs DMA (a04) over the same period after its second-method check; complete 19-21 Dec with a new GFW download."
+  },
+  {
+   "id": "F40",
+   "date": "2026-12-26",
+   "domain": "Maritime",
+   "kind": "Measured",
+   "title": "GFW satellite radar detections against the Danish AIS archive (DMA), November and 16-22 December 2026",
+   "finding": "Same method as F37, extended to 35 days (1-30 Nov; 16, 17, 18, 20, 22 Dec; 19 and 21 Dec skipped, no AIS matching in the GFW source): 17,172 Sentinel-1 detections inside DMA coverage (H3 res.4 cells with at least 3 DMA vessels that day). Detections matched to AIS by GFW (15,007): a DMA position within 1 km and 10 min for 70.8%, within 2 km for 72.6%. Detections without AIS according to GFW (2,165): 15.4% within 1 km, 21.7% within 2 km; by length: under 30 m 8.6% / 15.5% (1,319), 30-60 m 11.1% / 17.3% (341), over 60 m 36.0% / 41.0% (505). Random points in the same cells at the same times: 6.1% within 1 km (17,172 points). Recorded as observed; no interpretation is drawn here. Checks: December alone with the extended script reproduces F37 exactly; second implementation (BallTree, minute windows): identical counts (17,172; 15,007; 2,165), 70.8% and 15.3% within 1 km.",
+   "source": "Platform computation (publicare/gfw/a04_gfw_vs_dma_202611-12.json). Powered by Global Fishing Watch (CC BY-NC 4.0); Danish Maritime Authority open AIS data. Aggregates only; no vessel identifiers.",
+   "status": "Measured - exploratory, 35 days",
+   "next": "Complete 19-21 Dec with a new GFW download (early January 2027)."
   }
  ]
 }

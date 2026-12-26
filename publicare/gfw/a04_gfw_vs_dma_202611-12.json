@@ -1,0 +1,494 @@
+{
+ "method": "For each GFW SAR detection inside DMA coverage: any DMA AIS position within R km and +-10 min",
+ "days": {
+  "2026-11-01": "470 SAR detections inside DMA coverage (223 cells)",
+  "2026-11-02": "566 SAR detections inside DMA coverage (188 cells)",
+  "2026-11-03": "480 SAR detections inside DMA coverage (227 cells)",
+  "2026-11-04": "659 SAR detections inside DMA coverage (290 cells)",
+  "2026-11-05": "984 SAR detections inside DMA coverage (302 cells)",
+  "2026-11-06": "838 SAR detections inside DMA coverage (268 cells)",
+  "2026-11-07": "529 SAR detections inside DMA coverage (264 cells)",
+  "2026-11-08": "431 SAR detections inside DMA coverage (239 cells)",
+  "2026-11-09": "457 SAR detections inside DMA coverage (209 cells)",
+  "2026-11-10": "408 SAR detections inside DMA coverage (186 cells)",
+  "2026-11-11": "658 SAR detections inside DMA coverage (207 cells)",
+  "2026-11-12": "535 SAR detections inside DMA coverage (186 cells)",
+  "2026-11-13": "368 SAR detections inside DMA coverage (170 cells)",
+  "2026-11-14": "345 SAR detections inside DMA coverage (198 cells)",
+  "2026-11-15": "376 SAR detections inside DMA coverage (204 cells)",
+  "2026-11-16": "295 SAR detections inside DMA coverage (175 cells)",
+  "2026-11-17": "581 SAR detections inside DMA coverage (185 cells)",
+  "2026-11-18": "512 SAR detections inside DMA coverage (173 cells)",
+  "2026-11-19": "478 SAR detections inside DMA coverage (181 cells)",
+  "2026-11-20": "328 SAR detections inside DMA coverage (178 cells)",
+  "2026-11-21": "299 SAR detections inside DMA coverage (178 cells)",
+  "2026-11-22": "323 SAR detections inside DMA coverage (176 cells)",
+  "2026-11-23": "528 SAR detections inside DMA coverage (173 cells)",
+  "2026-11-24": "701 SAR detections inside DMA coverage (186 cells)",
+  "2026-11-25": "378 SAR detections inside DMA coverage (189 cells)",
+  "2026-11-26": "336 SAR detections inside DMA coverage (195 cells)",
+  "2026-11-27": "423 SAR detections inside DMA coverage (214 cells)",
+  "2026-11-28": "498 SAR detections inside DMA coverage (222 cells)",
+  "2026-11-29": "624 SAR detections inside DMA coverage (203 cells)",
+  "2026-11-30": "737 SAR detections inside DMA coverage (216 cells)",
+  "2026-12-16": "404 SAR detections inside DMA coverage (218 cells)",
+  "2026-12-17": "629 SAR detections inside DMA coverage (200 cells)",
+  "2026-12-18": "310 SAR detections inside DMA coverage (197 cells)",
+  "2026-12-19": "skipped: no AIS matching in GFW source",
+  "2026-12-20": "368 SAR detections inside DMA coverage (196 cells)",
+  "2026-12-21": "skipped: no AIS matching in GFW source",
+  "2026-12-22": "316 SAR detections inside DMA coverage (190 cells)"
+ },
+ "by_gfw_category": {
+  "matched_to_AIS_by_GFW": {
+   "n": 15007,
+   "seen_by_DMA_within_1km": 0.708,
+   "seen_by_DMA_within_2km": 0.726
+  },
+  "unmatched_by_GFW": {
+   "n": 2165,
+   "seen_by_DMA_within_1km": 0.154,
+   "seen_by_DMA_within_2km": 0.217
+  }
+ },
+ "by_length_unmatched": {
+  "<30 m": {
+   "n": 1319,
+   "seen_by_DMA_within_1km": 0.086,
+   "seen_by_DMA_within_2km": 0.155
+  },
+  "30-60 m": {
+   "n": 341,
+   "seen_by_DMA_within_1km": 0.111,
+   "seen_by_DMA_within_2km": 0.173
+  },
+  ">60 m": {
+   "n": 505,
+   "seen_by_DMA_within_1km": 0.36,
+   "seen_by_DMA_within_2km": 0.41
+  }
+ },
+ "by_day": {
+  "2026-11-01": {
+   "matched": {
+    "n": 415,
+    "seen_by_DMA_within_1km": 0.867,
+    "seen_by_DMA_within_2km": 0.889
+   },
+   "unmatched": {
+    "n": 55,
+    "seen_by_DMA_within_1km": 0.2,
+    "seen_by_DMA_within_2km": 0.291
+   }
+  },
+  "2026-11-02": {
+   "matched": {
+    "n": 499,
+    "seen_by_DMA_within_1km": 0.854,
+    "seen_by_DMA_within_2km": 0.858
+   },
+   "unmatched": {
+    "n": 67,
+    "seen_by_DMA_within_1km": 0.119,
+    "seen_by_DMA_within_2km": 0.224
+   }
+  },
+  "2026-11-03": {
+   "matched": {
+    "n": 404,
+    "seen_by_DMA_within_1km": 0.458,
+    "seen_by_DMA_within_2km": 0.485
+   },
+   "unmatched": {
+    "n": 76,
+    "seen_by_DMA_within_1km": 0.039,
+    "seen_by_DMA_within_2km": 0.092
+   }
+  },
+  "2026-11-04": {
+   "matched": {
+    "n": 562,
+    "seen_by_DMA_within_1km": 0.582,
+    "seen_by_DMA_within_2km": 0.614
+   },
+   "unmatched": {
+    "n": 97,
+    "seen_by_DMA_within_1km": 0.062,
+    "seen_by_DMA_within_2km": 0.113
+   }
+  },
+  "2026-11-05": {
+   "matched": {
+    "n": 849,
+    "seen_by_DMA_within_1km": 0.689,
+    "seen_by_DMA_within_2km": 0.708
+   },
+   "unmatched": {
+    "n": 135,
+    "seen_by_DMA_within_1km": 0.141,
+    "seen_by_DMA_within_2km": 0.207
+   }
+  },
+  "2026-11-06": {
+   "matched": {
+    "n": 710,
+    "seen_by_DMA_within_1km": 0.813,
+    "seen_by_DMA_within_2km": 0.854
+   },
+   "unmatched": {
+    "n": 128,
+    "seen_by_DMA_within_1km": 0.164,
+    "seen_by_DMA_within_2km": 0.242
+   }
+  },
+  "2026-11-07": {
+   "matched": {
+    "n": 468,
+    "seen_by_DMA_within_1km": 0.788,
+    "seen_by_DMA_within_2km": 0.821
+   },
+   "unmatched": {
+    "n": 61,
+    "seen_by_DMA_within_1km": 0.164,
+    "seen_by_DMA_within_2km": 0.197
+   }
+  },
+  "2026-11-08": {
+   "matched": {
+    "n": 383,
+    "seen_by_DMA_within_1km": 0.614,
+    "seen_by_DMA_within_2km": 0.632
+   },
+   "unmatched": {
+    "n": 48,
+    "seen_by_DMA_within_1km": 0.146,
+    "seen_by_DMA_within_2km": 0.167
+   }
+  },
+  "2026-11-09": {
+   "matched": {
+    "n": 373,
+    "seen_by_DMA_within_1km": 0.397,
+    "seen_by_DMA_within_2km": 0.424
+   },
+   "unmatched": {
+    "n": 84,
+    "seen_by_DMA_within_1km": 0.083,
+    "seen_by_DMA_within_2km": 0.095
+   }
+  },
+  "2026-11-10": {
+   "matched": {
+    "n": 349,
+    "seen_by_DMA_within_1km": 0.567,
+    "seen_by_DMA_within_2km": 0.599
+   },
+   "unmatched": {
+    "n": 59,
+    "seen_by_DMA_within_1km": 0.085,
+    "seen_by_DMA_within_2km": 0.119
+   }
+  },
+  "2026-11-11": {
+   "matched": {
+    "n": 587,
+    "seen_by_DMA_within_1km": 0.744,
+    "seen_by_DMA_within_2km": 0.763
+   },
+   "unmatched": {
+    "n": 71,
+    "seen_by_DMA_within_1km": 0.169,
+    "seen_by_DMA_within_2km": 0.197
+   }
+  },
+  "2026-11-12": {
+   "matched": {
+    "n": 505,
+    "seen_by_DMA_within_1km": 0.844,
+    "seen_by_DMA_within_2km": 0.85
+   },
+   "unmatched": {
+    "n": 30,
+    "seen_by_DMA_within_1km": 0.367,
+    "seen_by_DMA_within_2km": 0.433
+   }
+  },
+  "2026-11-13": {
+   "matched": {
+    "n": 337,
+    "seen_by_DMA_within_1km": 0.887,
+    "seen_by_DMA_within_2km": 0.896
+   },
+   "unmatched": {
+    "n": 31,
+    "seen_by_DMA_within_1km": 0.29,
+    "seen_by_DMA_within_2km": 0.387
+   }
+  },
+  "2026-11-14": {
+   "matched": {
+    "n": 309,
+    "seen_by_DMA_within_1km": 0.686,
+    "seen_by_DMA_within_2km": 0.712
+   },
+   "unmatched": {
+    "n": 36,
+    "seen_by_DMA_within_1km": 0.306,
+    "seen_by_DMA_within_2km": 0.333
+   }
+  },
+  "2026-11-15": {
+   "matched": {
+    "n": 323,
+    "seen_by_DMA_within_1km": 0.43,
+    "seen_by_DMA_within_2km": 0.458
+   },
+   "unmatched": {
+    "n": 53,
+    "seen_by_DMA_within_1km": 0.151,
+    "seen_by_DMA_within_2km": 0.189
+   }
+  },
+  "2026-11-16": {
+   "matched": {
+    "n": 225,
+    "seen_by_DMA_within_1km": 0.578,
+    "seen_by_DMA_within_2km": 0.587
+   },
+   "unmatched": {
+    "n": 70,
+    "seen_by_DMA_within_1km": 0.243,
+    "seen_by_DMA_within_2km": 0.257
+   }
+  },
+  "2026-11-17": {
+   "matched": {
+    "n": 531,
+    "seen_by_DMA_within_1km": 0.702,
+    "seen_by_DMA_within_2km": 0.712
+   },
+   "unmatched": {
+    "n": 50,
+    "seen_by_DMA_within_1km": 0.16,
+    "seen_by_DMA_within_2km": 0.3
+   }
+  },
+  "2026-11-18": {
+   "matched": {
+    "n": 469,
+    "seen_by_DMA_within_1km": 0.866,
+    "seen_by_DMA_within_2km": 0.872
+   },
+   "unmatched": {
+    "n": 43,
+    "seen_by_DMA_within_1km": 0.209,
+    "seen_by_DMA_within_2km": 0.326
+   }
+  },
+  "2026-11-19": {
+   "matched": {
+    "n": 422,
+    "seen_by_DMA_within_1km": 0.893,
+    "seen_by_DMA_within_2km": 0.905
+   },
+   "unmatched": {
+    "n": 56,
+    "seen_by_DMA_within_1km": 0.107,
+    "seen_by_DMA_within_2km": 0.286
+   }
+  },
+  "2026-11-20": {
+   "matched": {
+    "n": 303,
+    "seen_by_DMA_within_1km": 0.802,
+    "seen_by_DMA_within_2km": 0.822
+   },
+   "unmatched": {
+    "n": 25,
+    "seen_by_DMA_within_1km": 0.24,
+    "seen_by_DMA_within_2km": 0.36
+   }
+  },
+  "2026-11-21": {
+   "matched": {
+    "n": 259,
+    "seen_by_DMA_within_1km": 0.602,
+    "seen_by_DMA_within_2km": 0.633
+   },
+   "unmatched": {
+    "n": 40,
+    "seen_by_DMA_within_1km": 0.15,
+    "seen_by_DMA_within_2km": 0.15
+   }
+  },
+  "2026-11-22": {
+   "matched": {
+    "n": 280,
+    "seen_by_DMA_within_1km": 0.525,
+    "seen_by_DMA_within_2km": 0.546
+   },
+   "unmatched": {
+    "n": 43,
+    "seen_by_DMA_within_1km": 0.256,
+    "seen_by_DMA_within_2km": 0.372
+   }
+  },
+  "2026-11-23": {
+   "matched": {
+    "n": 473,
+    "seen_by_DMA_within_1km": 0.791,
+    "seen_by_DMA_within_2km": 0.801
+   },
+   "unmatched": {
+    "n": 55,
+    "seen_by_DMA_within_1km": 0.218,
+    "seen_by_DMA_within_2km": 0.273
+   }
+  },
+  "2026-11-24": {
+   "matched": {
+    "n": 609,
+    "seen_by_DMA_within_1km": 0.856,
+    "seen_by_DMA_within_2km": 0.864
+   },
+   "unmatched": {
+    "n": 92,
+    "seen_by_DMA_within_1km": 0.217,
+    "seen_by_DMA_within_2km": 0.272
+   }
+  },
+  "2026-11-25": {
+   "matched": {
+    "n": 325,
+    "seen_by_DMA_within_1km": 0.794,
+    "seen_by_DMA_within_2km": 0.809
+   },
+   "unmatched": {
+    "n": 53,
+    "seen_by_DMA_within_1km": 0.113,
+    "seen_by_DMA_within_2km": 0.283
+   }
+  },
+  "2026-11-26": {
+   "matched": {
+    "n": 312,
+    "seen_by_DMA_within_1km": 0.795,
+    "seen_by_DMA_within_2km": 0.801
+   },
+   "unmatched": {
+    "n": 24,
+    "seen_by_DMA_within_1km": 0.25,
+    "seen_by_DMA_within_2km": 0.25
+   }
+  },
+  "2026-11-27": {
+   "matched": {
+    "n": 351,
+    "seen_by_DMA_within_1km": 0.425,
+    "seen_by_DMA_within_2km": 0.444
+   },
+   "unmatched": {
+    "n": 72,
+    "seen_by_DMA_within_1km": 0.042,
+    "seen_by_DMA_within_2km": 0.056
+   }
+  },
+  "2026-11-28": {
+   "matched": {
+    "n": 430,
+    "seen_by_DMA_within_1km": 0.514,
+    "seen_by_DMA_within_2km": 0.53
+   },
+   "unmatched": {
+    "n": 68,
+    "seen_by_DMA_within_1km": 0.118,
+    "seen_by_DMA_within_2km": 0.206
+   }
+  },
+  "2026-11-29": {
+   "matched": {
+    "n": 544,
+    "seen_by_DMA_within_1km": 0.719,
+    "seen_by_DMA_within_2km": 0.733
+   },
+   "unmatched": {
+    "n": 80,
+    "seen_by_DMA_within_1km": 0.163,
+    "seen_by_DMA_within_2km": 0.25
+   }
+  },
+  "2026-11-30": {
+   "matched": {
+    "n": 670,
+    "seen_by_DMA_within_1km": 0.801,
+    "seen_by_DMA_within_2km": 0.812
+   },
+   "unmatched": {
+    "n": 67,
+    "seen_by_DMA_within_1km": 0.239,
+    "seen_by_DMA_within_2km": 0.343
+   }
+  },
+  "2026-12-16": {
+   "matched": {
+    "n": 366,
+    "seen_by_DMA_within_1km": 0.475,
+    "seen_by_DMA_within_2km": 0.516
+   },
+   "unmatched": {
+    "n": 38,
+    "seen_by_DMA_within_1km": 0.211,
+    "seen_by_DMA_within_2km": 0.237
+   }
+  },
+  "2026-12-17": {
+   "matched": {
+    "n": 468,
+    "seen_by_DMA_within_1km": 0.878,
+    "seen_by_DMA_within_2km": 0.891
+   },
+   "unmatched": {
+    "n": 161,
+    "seen_by_DMA_within_1km": 0.106,
+    "seen_by_DMA_within_2km": 0.13
+   }
+  },
+  "2026-12-18": {
+   "matched": {
+    "n": 287,
+    "seen_by_DMA_within_1km": 0.655,
+    "seen_by_DMA_within_2km": 0.655
+   },
+   "unmatched": {
+    "n": 23,
+    "seen_by_DMA_within_1km": 0.174,
+    "seen_by_DMA_within_2km": 0.217
+   }
+  },
+  "2026-12-20": {
+   "matched": {
+    "n": 339,
+    "seen_by_DMA_within_1km": 0.723,
+    "seen_by_DMA_within_2km": 0.752
+   },
+   "unmatched": {
+    "n": 29,
+    "seen_by_DMA_within_1km": 0.172,
+    "seen_by_DMA_within_2km": 0.276
+   }
+  },
+  "2026-12-22": {
+   "matched": {
+    "n": 271,
+    "seen_by_DMA_within_1km": 0.542,
+    "seen_by_DMA_within_2km": 0.557
+   },
+   "unmatched": {
+    "n": 45,
+    "seen_by_DMA_within_1km": 0.089,
+    "seen_by_DMA_within_2km": 0.156
+   }
+  }
+ },
+ "note": "Exploratory. Aggregates only; no vessel identifiers. GFW: Powered by Global Fishing Watch (CC BY-NC 4.0). DMA AIS open data."
+}
