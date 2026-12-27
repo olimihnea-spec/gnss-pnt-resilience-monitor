@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "period_start": "2026-12-16",
  "planned_review": "2027-01-15",
  "note": "The log is extended as the exploration continues over 30 days; the research direction and the manuscript will be based on how these findings evolve over time. Entries are not rewritten: when a finding changes, a new dated entry is added.",
@@ -443,6 +443,17 @@
    "source": "Platform computation (publicare/gfw/a04_gfw_vs_dma_202611-12.json). Powered by Global Fishing Watch (CC BY-NC 4.0); Danish Maritime Authority open AIS data. Aggregates only; no vessel identifiers.",
    "status": "Measured - exploratory, 35 days",
    "next": "Complete 19-21 Dec with a new GFW download (early January 2027)."
+  },
+  {
+   "id": "F41",
+   "date": "2026-12-27",
+   "domain": "Method",
+   "kind": "Pre-registration",
+   "title": "Replication of the M4 confirmatory test pre-registered (M4R), data 28 Dec 2026 - 31 Mar 2027",
+   "finding": "The M4 confirmatory analysis ran automatically once on 27 December 2026 at 09:46 local time, after its minimum was reached on three data days (24-26 December 2026); its result has not been opened by the authors (planned opening: 16 January 2027). A replication (M4R) was pre-registered the same day, before its data exist: same hypotheses H1-H3, thresholds and frozen code (md13 byte-identical, called by the wrapper md14); new and disjoint data window 28 December 2026 - 31 March 2027; fixed-date stopping rule (one run at the first daily run after 31 March 2027); adequacy minimum raised to 100 event bins, 30 event station-days and 10 stations. Until then only counts are published (publicare/model/replicare/m4_confirmare_stare.json).",
+   "source": "OSF Registries https://osf.io/kwcdb (registered 27 Dec 2026, 09:05 UTC; DOI 10.17605/OSF.IO/KWCDB); publicare/metoda/05_preregistration_M4R.md.",
+   "status": "Registered - collecting (counts only)",
+   "next": "Open the M4 result on 16 January 2027; M4R runs automatically on 1 April 2027."
   }
  ]
 }

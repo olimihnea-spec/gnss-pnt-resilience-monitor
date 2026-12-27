@@ -1,6 +1,6 @@
 # Pre-registration: replication of the confirmatory test of the two-layer integrity method (M4R)
 
-**Date of registration:** to be filled in at deposit (27 December 2026). Written before any replication data exist: the replication data are aircraft and ground-station data from **28 December 2026 to 31 March 2027**.
+**Date of registration:** 27 December 2026. Deposited on **OSF Registries** (template "OSF Preregistration") at 11:05 local time (09:05 UTC; "Date registered" on OSF): https://osf.io/kwcdb. The six frozen code files and this document are archived in that registration. License CC BY 4.0. Registration DOI: [10.17605/OSF.IO/KWCDB](https://doi.org/10.17605/OSF.IO/KWCDB). Written before any replication data exist: the replication data are aircraft and ground-station data from **28 December 2026 to 31 March 2027**.
 **Author:** Oliviu-Mihnea Gămulescu, "Constantin Brâncuși" University of Târgu Jiu, Romania.
 **Original registration:** M4, OSF Registries, 23 December 2026, https://osf.io/ky67d, DOI [10.17605/OSF.IO/KY67D](https://doi.org/10.17605/OSF.IO/KY67D). This file is version-controlled in the platform's public GitHub repository.
 
