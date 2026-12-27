@@ -1,0 +1,54 @@
+{
+ "measures": {
+  "H1_false_model_alarm_on_real_interference": {
+   "value": 0.33,
+   "ci95": [
+    0.136,
+    0.8
+   ]
+  },
+  "H2a_icac_false_model_alarm_on_real_interference": {
+   "value": 0.01,
+   "ci95": [
+    0.0,
+    0.3
+   ]
+  },
+  "H2b_icac_weight_faults_detected": {
+   "value": 0.569,
+   "ci95": [
+    0.486,
+    0.611
+   ]
+  },
+  "H3_canary_accuracy": {
+   "value": 0.517,
+   "ci95": [
+    0.269,
+    0.966
+   ]
+  }
+ },
+ "verdicts": {
+  "H1": "inconclusive",
+  "H2": "inconclusive",
+  "H3": "inconclusive"
+ },
+ "share_non_finite_test": 0.062,
+ "test_scenarios": 750,
+ "test_station_days": 46,
+ "thresholds": {
+  "H1": 0.3,
+  "H2_false": 0.1,
+  "H2_detect": 0.5,
+  "H3": 0.75
+ },
+ "counts": {
+  "event_bins": 354,
+  "event_station_days": 13,
+  "event_stations": 6,
+  "clean_bins": 12454
+ },
+ "run_date": "2026-12-27",
+ "underpowered": false
+}
