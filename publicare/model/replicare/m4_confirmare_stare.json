@@ -1,0 +1,17 @@
+{
+ "run_date": "2026-12-27",
+ "data_from": "2026-12-28",
+ "stop_date": "2027-03-31",
+ "counts": {
+  "event_bins": 0,
+  "event_station_days": 0,
+  "event_stations": 0,
+  "clean_bins": 0
+ },
+ "minimum": {
+  "event_bins": 1000000000,
+  "event_station_days": 1000000000,
+  "event_stations": 3
+ },
+ "status": "collecting (counts only; no outcome computed)"
+}
