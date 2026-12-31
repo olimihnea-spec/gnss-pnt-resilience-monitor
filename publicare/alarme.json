@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "recent_days": 3,
- "overall": "green",
+ "overall": "yellow",
  "domains": {
   "aerial": {
-   "level": "green",
-   "reason": "Degraded cells within the usual range of the previous 7 days.",
-   "data_day": "2026-12-29"
+   "level": "yellow",
+   "reason": "More degraded cells than usual: Europe: 330 cells with PRII < 0.9 (7-day median 218)",
+   "data_day": "2026-12-30"
   },
   "maritime": {
    "level": "gray",
-   "reason": "Latest AIS day 2026-12-26 is older than 3 days (AIS pilot collected 16-20 Dec 2026).",
-   "data_day": "2026-12-26"
+   "reason": "Latest AIS day 2026-12-27 is older than 3 days (AIS pilot collected 16-20 Dec 2026).",
+   "data_day": "2026-12-27"
   },
   "terrestrial": {
    "level": "green",
